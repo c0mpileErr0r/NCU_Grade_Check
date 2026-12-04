@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0",
+  "program": {
+    "college": "管理學院",
+    "department": "企業管理學系",
+    "applicableAdmissionYear": 114,
+    "title": "管理學院企業管理學系應修科目表 114學年度入學新生適用"
+  },
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/310/472406402.pdf",
+    "originalFile": "BA_114.pdf",
+    "pageCount": 1,
+    "notes": "依原始 PDF 表格整理；原 PDF 備註欄右側文字有截斷，相關內容已標示待確認。"
+  },
+  "creditSummary": {
+    "commonRequiredCredits": 25,
+    "collegeRequiredCredits": 30,
+    "departmentRequiredCredits": 42,
+    "listedRequiredCredits": 97,
+    "minimumGraduationCredits": 128,
+    "minimumElectiveCourses": 5,
+    "minimumElectiveCredits": 14
+  },
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5,
+      "recommendedTerms": ["一年級上學期"]
+    },
+    {
+      "name": "外文",
+      "credits": 6,
+      "creditByTerm": [
+        { "term": "一年級上學期", "credits": 3 },
+        { "term": "一年級下學期", "credits": 3 }
+      ],
+      "notes": ["新生外文課程可從三種外文課程中任選一種。"]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "notes": ["原表各學期欄位標示為 0 學分。"]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "notes": ["原表標示為 0 學分。"]
+    },
+    {
+      "name": "通識課程（含核心必修、選修科目）",
+      "credits": 14,
+      "notes": ["通識核心必修四大領域中至少須修習一個領域。"]
+    }
+  ],
+  "collegeRequiredCourses": [
+    {
+      "name": "經濟學",
+      "credits": 6,
+      "components": [
+        { "courseCode": "MT1011", "credits": 3, "term": "一年級上學期" },
+        { "courseCode": "MT1012", "credits": 3, "term": "一年級下學期" }
+      ]
+    },
+    {
+      "name": "企業概論",
+      "credits": 3,
+      "components": [
+        { "courseCode": "MT1021", "credits": 3, "term": "一年級上學期" }
+      ]
+    },
+    {
+      "name": "會計學",
+      "credits": 6,
+      "components": [
+        { "courseCode": "MT1031", "credits": 3, "term": "一年級上學期" },
+        { "courseCode": "MT1032", "credits": 3, "term": "一年級下學期" }
+      ]
+    },
+    {
+      "name": "統計學",
+      "credits": 6,
+      "components": [
+        { "courseCode": "MT2041", "credits": 3, "term": "二年級上學期" },
+        { "courseCode": "MT2042", "credits": 3, "term": "二年級下學期" }
+      ]
+    },
+    {
+      "name": "程式設計：Python",
+      "credits": 3,
+      "components": [
+        { "courseCode": "MT1051", "credits": 3, "term": "一年級上學期" }
+      ]
+    },
+    {
+      "name": "微積分",
+      "credits": 6,
+      "components": [
+        { "courseCode": "MA1005", "credits": 3, "term": "一年級上學期" },
+        { "courseCode": "MA1006", "credits": 3, "term": "一年級下學期" }
+      ]
+    }
+  ],
+  "departmentRequiredCourses": [
+    { "name": "管理學", "credits": 3, "courseCode": "BA1003", "term": "一年級下學期" },
+    { "name": "財務管理", "credits": 3, "courseCode": "BA2000", "term": "二年級上學期" },
+    { "name": "行銷管理", "credits": 3, "courseCode": "BA2030", "term": "二年級上學期" },
+    { "name": "管理數學", "credits": 3, "courseCode": "BA2004", "term": "二年級上學期" },
+    { "name": "組織行為", "credits": 3, "courseCode": "BA2015", "term": "二年級上學期" },
+    { "name": "作業研究", "credits": 3, "courseCode": "BA2014", "term": "二年級下學期" },
+    { "name": "人力資源管理", "credits": 3, "courseCode": "BA3005", "term": "二年級下學期" },
+    { "name": "資訊管理", "credits": 3, "courseCode": "BA3004", "term": "二年級下學期" },
+    { "name": "生產與作業管理", "credits": 3, "courseCode": "BA3001", "term": "二年級下學期" },
+    { "name": "民法概要", "credits": 3, "courseCode": "BA3000", "term": "三年級上學期" },
+    { "name": "成本會計", "credits": 3, "courseCode": "BA2016", "term": "三年級上學期" },
+    { "name": "商事法", "credits": 3, "courseCode": "BA3003", "term": "三年級下學期" },
+    { "name": "策略管理", "credits": 3, "courseCode": "BA4002", "term": "四年級上學期" },
+    { "name": "企管專題", "credits": 3, "courseCode": "BA4086", "term": "四年級下學期" }
+  ],
+  "graduationConditions": [
+    {
+      "name": "最低畢業學分",
+      "minimumCredits": 128
+    },
+    {
+      "name": "選修科目",
+      "minimumCourses": 5,
+      "minimumCredits": 14,
+      "visibleDetails": "原表可辨識文字：其中三門 8 學分須選自以本系課號所開授之選修課程；後續選修範圍文字於 PDF 右側遭截斷，請查原始公告確認。",
+      "needsConfirmation": true
+    },
+    {
+      "name": "外系同名必修課抵修",
+      "visibleDetails": "原表指出，在本系以外之學系修讀同名稱、同學分之必修課程，須事前提出抵修申請；完整程序文字遭截斷。",
+      "needsConfirmation": true
+    },
+    {
+      "name": "雙主修",
+      "visibleDetails": "依本校學生修讀雙主修辦法辦理；原表另列條件文字於 PDF 右側遭截斷。",
+      "needsConfirmation": true
+    }
+  ],
+  "generalNotes": [
+    "共同科目修習及其他畢業條件，請見應修科目表注意事項。",
+    "選修「進修英文」取得之學分，不列入本系之畢業學分總數。",
+    "上述各科目以在本系修課為限；外系同名同學分必修課之抵修須事前申請，完整規定待確認。",
+    "原表標示院、系訂必修科目合計 97 學分，最低畢業學分為 128 學分。"
+  ]
+}
