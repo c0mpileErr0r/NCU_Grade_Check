@@ -1,0 +1,32 @@
+NCU Course Offerings
+Semester: 1151
+Course code prefix: HE
+Retrieved: 2026-12-02 (Asia/Taipei)
+Course rows: 2
+Source pages: See sources.csv
+50001
+HE1003-*
+跨域綜整(三)
+Interdisciplinarity(Ⅲ)
+單維彰
+0
+ThuZ/A-106
+必修
+半
+30
+分發條件
+課程綱要
+
+50002
+HE2001-*
+人生實驗室-職涯決策與人生設計
+Life Lab: Career Decision and Life Design
+授課教師王芬瑛
+王芬瑛
+2
+Mon56/TR-A204
+選修
+半
+30
+分發條件
+課程綱要
