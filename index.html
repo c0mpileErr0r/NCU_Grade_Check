@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172f4d">
+  <meta name="description" content="中央大學學生自助修業進度檢核與課程規劃工具">
+  <title>中央畢業審查系統</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
+    <div class="login-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-spark">✳</div><div class="art-book">NCU</div></div>
+    <div class="login-panel">
+      <a class="brand brand-dark" href="#"><span class="brand-mark">NCU</span><span><b>中央大學</b><small>畢業審查系統</small></span></a>
+      <div class="login-copy"><span class="eyebrow">STUDY PLANNER</span><h1 id="loginTitle">掌握修業進度，<br>規劃每一步。</h1><p>整合已確認的修課紀錄、修業規則與開課資料，提供個人化的進度檢視和排課參考。</p></div>
+      <div class="login-facts"><span><i class="fact-icon">✓</i> 修業進度一覽</span><span><i class="fact-icon">⌑</i> 課表條件規劃</span><span><i class="fact-icon">◎</i> 資料來源可追溯</span></div>
+      <button id="signInButton" class="button button-google"><span class="google-g" aria-hidden="true">G</span>以 Google 帳號登入 <span class="mock-tag">模擬</span></button>
+      <p class="login-note">此版本以示範帳號模擬 Google 登入；資料只儲存在目前瀏覽器。</p>
+      <div class="login-disclaimer"><b>使用前請留意</b><p>本系統為學生自助參考工具，不驗證校籍、不代替校方正式審定，也不保留選課名額。請勿輸入密碼或敏感個資。</p></div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark">NCU</span><span><b>中央畢業審查</b><small>STUDENT PORTAL</small></span></a>
+      <div class="nav-caption">學習工具</div>
+      <nav class="primary-nav" aria-label="主要導覽">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span>總覽</button>
+        <button class="nav-item" data-page="audit"><span class="nav-icon">◫</span>修業進度</button>
+        <button class="nav-item" data-page="planner"><span class="nav-icon">▦</span>排課規劃</button>
+        <button class="nav-item" data-page="records"><span class="nav-icon">▤</span>修課紀錄</button>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◉</span>個人資料</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note"><span class="note-spark">✳</span><b>規劃是第一步</b><p>所有結果皆依目前載入資料計算，實際修業情形以校方公告與審定為準。</p></div>
+      <div class="sidebar-user"><span class="avatar" id="sideAvatar">學</span><span class="user-identity"><b id="sideUserName">示範學生</b><small>學生使用者</small></span><button class="icon-button" id="sideSignOut" aria-label="登出" title="登出">↗</button></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar"><button id="mobileMenu" class="icon-button mobile-menu" aria-label="開啟選單">☰</button><div class="breadcrumb"><span>學生專區</span><span class="crumb-sep">/</span><b id="pageCrumb">總覽</b></div><div class="topbar-right"><span class="mock-pill"><i></i>模擬資料模式</span><span class="topbar-divider"></span><button id="topProfile" class="top-user"><span class="avatar" id="topAvatar">學</span><span id="topUserName">示範學生</span><span class="chevron">⌄</span></button></div></header>
+      <main id="mainContent" class="main-content">
+        <div class="global-alert"><span class="alert-icon">i</span><span><b id="globalNoticeTitle">自助參考結果</b><span id="globalNoticeText">　不等同校方正式畢業審定；資料不完整時會標示「待確認」。</span></span></div>
+
+        <section class="page-view" id="page-overview">
+          <div class="page-heading"><div><div class="eyebrow">YOUR ACADEMIC JOURNEY</div><h1>學習總覽</h1><p>先確認個人資料與修課紀錄，再查看修業進度及排課規劃。</p></div><span class="status-pill status-pending" id="overviewStatus">尚未建立資料</span></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">已確認修課紀錄</span><span class="stat-icon icon-blue">▤</span></div><div class="stat-number" id="statRecords">0 <small>筆</small></div><div class="stat-foot" id="statCredits">累計 0 學分</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">修業進度狀態</span><span class="stat-icon icon-mint">◉</span></div><div class="stat-number stat-word" id="statAudit">待確認</div><div class="stat-foot" id="statAuditNote">請先完成個人資料</div></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-label">本學期開課資料</span><span class="stat-icon icon-gold">▦</span></div><div class="stat-number">2,148 <small>班</small></div><div class="stat-foot">1152 學期 · 擷取於 2026-12-02</div></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel next-step-panel"><div class="panel-heading"><div><span class="eyebrow">NEXT STEP</span><h2>完成你的修業設定</h2></div><span class="step-indicator">01 / 03</span></div><div class="step-list" id="stepList"></div><button class="button button-primary" id="continueSetup">前往個人資料 <span>→</span></button></article>
+            <article class="panel overview-side"><div class="panel-heading"><div><span class="eyebrow">DATA STATUS</span><h2>資料狀態</h2></div><span class="status-dot"></span></div><div class="data-line"><span class="data-check">✓</span><div><b>1152 開課資料</b><small>100 份來源檔 · 2,148 班次</small></div><span class="mini-badge badge-ok">已載入</span></div><div class="data-line"><span class="data-wait">!</span><div><b>修業規則</b><small id="overviewRuleSummary">完成個人資料後套用對應版本</small></div><span class="mini-badge badge-wait" id="overviewRuleBadge">待確認</span></div><div class="source-note">課程資料為靜態擷取內容；不代表即時開課或剩餘名額。</div></article>
+          </div>
+          <article class="panel quick-actions"><div class="panel-heading"><div><span class="eyebrow">GET STARTED</span><h2>快速前往</h2></div></div><div class="quick-links"><button data-go="records"><span>＋</span><b>輸入修課紀錄</b><small>貼上文字，逐筆確認</small><i>→</i></button><button data-go="audit"><span>◫</span><b>檢視修業進度</b><small>查看已完成與待確認項目</small><i>→</i></button><button data-go="planner"><span>▦</span><b>規劃課表</b><small>設定學分上限與避開時段</small><i>→</i></button></div></article>
+        </section>
+
+        <section class="page-view" id="page-profile" hidden>
+          <div class="page-heading"><div><div class="eyebrow">STUDENT PROFILE</div><h1>個人資料</h1><p>選擇你的系所與入學年度，系統會依此尋找適用的修業規則。</p></div><span class="status-pill status-pending" id="profileSaveStatus">尚未儲存</span></div>
+          <form id="profileForm" class="panel form-panel">
+            <div class="panel-heading"><div><h2>基本修業資料</h2><p>帶有 <span class="required-star">*</span> 的欄位為必填。</p></div><span class="secure-label">▣ 僅儲存於此瀏覽器</span></div>
+            <div class="form-grid"><label class="form-field"><span>系所 <i>*</i></span><select id="departmentId" required><option value="">請選擇系所</option><option value="BA">企業管理學系（BA）</option><option value="OTHER">其他系所（規則待匯入）</option></select><small>目前僅載入 114 入學年企管系規則，其他系所／年度會標示待確認。</small></label><label class="form-field"><span>入學學年 <i>*</i></span><select id="entryYear" required><option value="">請選擇入學學年</option><option value="112">112 學年度</option><option value="113">113 學年度</option><option value="114">114 學年度</option><option value="115">115 學年度</option></select><small>只套用相同入學年度資料；不會跨年回退。</small></label><label class="form-field full-field"><span>其他系所名稱 <i id="otherDepartmentRequired" hidden>*</i></span><input id="otherDepartmentName" maxlength="80" placeholder="若選擇其他系所，請輸入系所名稱"><small>這項資料用來辨識個人設定；沒有對應規則時，檢核結果仍會待確認。</small></label></div>
+            <div class="subsection-heading"><div><h3>已申請學程</h3><p>新增已申請的輔系、微學程、領域專長或學分學程。</p></div><button type="button" id="addProgram" class="button button-outline button-small">＋ 新增學程</button></div>
+            <div id="programList" class="program-list"></div>
+            <div class="form-footer"><span>登入帳號不代表已驗證中央大學校籍。</span><button class="button button-primary" type="submit">儲存個人資料 <span>→</span></button></div>
+          </form>
+          <article class="panel danger-panel"><div><h3>刪除個人資料</h3><p>刪除本瀏覽器中的個人資料、已確認修課紀錄及排課偏好；此操作無法復原。</p></div><button id="deleteData" class="button button-danger-outline">刪除我的資料</button></article>
+        </section>
+
+        <section class="page-view" id="page-records" hidden>
+          <div class="page-heading"><div><div class="eyebrow">COURSE RECORDS</div><h1>修課紀錄</h1><p>貼上成績紀錄文字，檢查辨識結果並逐筆確認後才會用於修業檢核。</p></div><span class="status-pill status-info">瀏覽器端解析</span></div>
+          <article class="panel privacy-callout"><span class="callout-icon">⌑</span><div><b>原始貼上文字不會保存</b><p>解析只在目前瀏覽器進行；只有你確認的結構化修課資料會存入本機模擬資料。</p></div></article>
+          <article class="panel paste-panel"><div class="panel-heading"><div><h2>貼上修課紀錄</h2><p>每列放一筆紀錄；系統會優先辨識課號、學期、學分及修習狀態。</p></div><button id="clearPaste" class="text-button" type="button">清空</button></div><textarea id="transcriptInput" rows="7" placeholder="例如：\nBA1003-A　管理學　1142　3 學分　已完成\nMA1002-B　微積分　1151　4 學分　修習中"></textarea><div class="paste-footer"><span>可使用空白或 Tab 分隔欄位。未辨識的內容請在下方手動修正。</span><button id="parseButton" class="button button-primary" type="button">辨識紀錄 <span>→</span></button></div></article>
+          <div id="parseMessage" class="inline-message" hidden></div>
+          <section id="draftSection" class="records-section" hidden><div class="section-heading"><div><h2>待確認紀錄 <span id="draftCount" class="count-bubble">0</span></h2><p>請補齊必填欄位；未確認的資料不會納入檢核。</p></div><button id="confirmAll" class="button button-primary button-small" type="button">確認有效紀錄</button></div><div id="draftList" class="record-list"></div></section>
+          <section class="records-section"><div class="section-heading"><div><h2>已確認紀錄 <span id="savedCount" class="count-bubble">0</span></h2><p>只有已確認資料會計入已完成學分；修習中／已選上僅供參考或固定時段。</p></div></div><div id="savedRecords" class="record-list"></div></section>
+        </section>
+
+        <section class="page-view" id="page-audit" hidden>
+          <div class="page-heading"><div><div class="eyebrow">DEGREE PROGRESS</div><h1>修業進度</h1><p>逐項查看已確認紀錄依目前載入規則的計算狀態與來源依據。</p></div><span class="status-pill status-pending" id="auditStatus">待確認</span></div>
+          <div id="auditPrerequisite" class="panel empty-state" hidden><div class="empty-illustration">◫</div><h2>先完成個人修業資料</h2><p>選擇系所及入學年度後，系統才能尋找相符的規則版本。</p><button class="button button-primary" data-go="profile">設定個人資料 <span>→</span></button></div>
+          <div id="auditContent">
+            <div class="audit-summary-grid"><article class="panel audit-summary-main"><div class="audit-state-row"><span class="status-orb">!</span><div><span class="eyebrow">SELF CHECK STATUS</span><h2 id="auditHeadline">待確認</h2><p id="auditSubhead">資料載入後顯示結果</p></div></div><div class="credit-progress"><div class="progress-caption"><span>已確認學分</span><b id="creditProgressLabel">0 / — 學分</b></div><div class="progress-track"><span id="creditProgressBar"></span></div><small>僅為最低畢業學分的部分計算，不代表完整畢業資格。</small></div></article><article class="panel rule-version-card"><div class="panel-heading"><div><span class="eyebrow">APPLIED RULE</span><h2>適用規則版本</h2></div><span class="mini-badge badge-wait" id="ruleVersionBadge">待確認</span></div><div id="ruleVersionDetails" class="rule-meta"></div></article></div>
+            <article class="panel rule-warning" id="ruleWarning"><span class="callout-icon">!</span><div><b>計算結果仍有待確認項目</b><p id="ruleWarningText">規則資料將在設定個人資料後載入。</p></div></article>
+            <div class="progress-list-heading"><div><h2>修業要求明細</h2><p>每一項都可展開查看紀錄與規則依據。</p></div><span id="requirementCount" class="muted-count">0 項</span></div><div id="requirementList" class="requirement-list"></div>
+            <article class="disclaimer-card"><b>自助參考，正式結果以校方審定為準。</b><p>課程抵免、例外條件及未載入的規則不會由系統自行推定。同一修課紀錄的學分只計算一次。</p></article>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-planner" hidden>
+          <div class="page-heading"><div><div class="eyebrow">COURSE PLANNER</div><h1>排課規劃</h1><p>設定學分與時段條件，依已匯入開課班次產生可行的排課參考。</p></div><span class="status-pill status-info">1152 學期</span></div>
+          <article class="panel data-banner"><span class="data-banner-icon">▦</span><div><b>開課資料</b><p>1152 學期 · 2,148 班次 · 擷取日期 2026-12-02 · 來源檔及擷取日可於結果中查看</p></div><span class="mini-badge badge-ok">100 份檔案</span><button id="retryCourseData" class="button button-outline button-small" type="button" hidden>重新載入</button></article>
+          <div id="courseDataMessage" class="inline-error" hidden></div>
+          <div class="planner-layout"><div class="planner-main-column">
+            <article class="panel planner-settings"><div class="panel-heading"><div><h2>排課條件</h2><p>調整限制後，重新產生最多 5 組候選。</p></div><span class="settings-icon">⚙</span></div><div class="planner-form-grid"><label class="form-field"><span>規劃學期 <i>*</i></span><select id="plannerTerm"><option value="1152">1152 學期（唯一可用資料）</option></select></label><label class="form-field"><span>學分上限 <i>*</i></span><div class="input-suffix"><input id="creditLimit" type="number" min="1" max="30" step="1" value="18" inputmode="numeric"><span>學分</span></div></label></div><div class="subsection-heading avoid-heading"><div><h3>避開星期／節次</h3><p>選取不方便上課的節次。</p></div><button id="clearAvoid" class="text-button" type="button">清除選取</button></div><div class="avoid-grid" id="avoidGrid"></div><div class="fixed-heading"><div><h3>固定課程</h3><p>只有 1152 學期已選上／修習中的紀錄會占用時段。</p></div><span id="fixedCount" class="mini-badge badge-info">0 門</span></div><div id="fixedList" class="fixed-list"></div><div class="planner-actions"><span id="plannerSaveNote">條件會儲存在目前瀏覽器。</span><button id="generatePlans" class="button button-primary">產生排課組合 <span>→</span></button></div></article>
+          </div><aside class="planner-side-column"><article class="panel planner-info"><div class="planner-info-icon">i</div><h3>規劃結果怎麼看？</h3><ul><li>只列入開課狀態及分發條件可判讀的班次。</li><li>課表必須符合避開時段、固定課程與學分上限。</li><li>資料沒有即時名額；結果不保證能選上。</li></ul><div class="planner-info-foot">所有排課建議只供自助規劃，不會送出選課。</div><a class="official-portal-link" href="https://course.ncu.edu.tw/" target="_blank" rel="noopener noreferrer">前往校方選課系統 ↗</a></article><article class="panel planner-data-card"><span class="eyebrow">SOURCE DATA</span><h3>資料範圍</h3><div class="source-stat"><b id="eligibleCount">—</b><span>可納入一般候選</span></div><div class="source-stat"><b id="notOpenCount">—</b><span>不開放初選</span></div><div class="source-stat"><b id="uncertainCount">—</b><span>時段／分發待確認</span></div><small>名額欄為原始資料，非即時剩餘名額。</small></article></aside></div>
+          <section id="planResults" class="plan-results" hidden><div class="section-heading"><div><div class="eyebrow">SCHEDULE OPTIONS</div><h2>排課組合</h2><p id="planResultCaption">依目前條件計算。</p></div><span class="status-pill status-info" id="planCount">0 組</span></div><div id="planList" class="plan-list"></div><details class="excluded-details"><summary>查看未納入班次與原因 <span id="excludedCount">0</span></summary><div id="excludedList" class="excluded-list"></div></details><div class="planner-disclaimer">資料擷取自 2026-12-02，靜態資料不代表目前開課、剩餘名額或保證選上。</div></section>
+        </section>
+      </main>
+      <footer class="app-footer"><span>中央大學畢業審查系統 <span class="footer-sep">·</span> 學生自助參考工具</span><span>資料來源與規則版本會隨檢核結果一併顯示</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirmDialog" class="confirm-dialog"><form method="dialog"><div class="dialog-mark">!</div><h2 id="dialogTitle">請確認</h2><p id="dialogMessage"></p><div class="dialog-actions"><button class="button button-outline" value="cancel">取消</button><button id="dialogConfirm" class="button button-danger" value="confirm">確認刪除</button></div></form></dialog>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
