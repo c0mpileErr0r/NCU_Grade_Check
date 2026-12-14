@@ -1,3 +1,5 @@
+import { evaluateDistributionEligibility } from './distribution-service.js?v=distribution-eligibility-1';
+
 export const baseCourseCode = (value = '') => String(value).trim().toUpperCase().split('-')[0];
 
 export async function loadCourseData() {
@@ -20,14 +22,20 @@ export function groupCourseCatalog(offerings = []) {
   return groups;
 }
 
-export function explainExclusion(course) {
+export function explainExclusion(course, distributionContext = {}) {
   const reasons = [];
   if (course.offeringStatus === '不開放初選') reasons.push('不開放初選');
   else if (course.offeringStatus !== '開放初選') reasons.push('開課狀態未確認');
   if (course.timeStatus !== '可解析' || !course.meetingSlots?.length) reasons.push('上課時段需人工確認');
-  if (course.distributionStatus === '待確認') reasons.push('分發條件需人工確認');
+  if (hasWeekendMeeting(course)) reasons.push('週末課程不納入排課');
+  const distribution = evaluateDistributionEligibility(course, distributionContext);
+  if (distribution.status !== 'eligible') reasons.push(distribution.reason);
   if (!Number.isFinite(course.credits) || course.credits < 0) reasons.push('學分資料無效');
   return reasons;
 }
 
-export function isPlannerEligible(course) { return explainExclusion(course).length === 0; }
+export function hasWeekendMeeting(course) {
+  return (course.meetingSlots ?? []).some((meeting) => [6, 7].includes(Number(meeting.weekday)));
+}
+
+export function isPlannerEligible(course, distributionContext = {}) { return explainExclusion(course, distributionContext).length === 0; }

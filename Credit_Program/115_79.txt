@@ -1,0 +1,95 @@
+NCU Credit Program Selection Rules
+Academic year: 115
+Source: https://course.ncu.edu.tw/static/file/14/1014/img/356/115_79.pdf
+Pages: 2
+
+--- 第 1 頁 ---
+1 
+ 
+「人工智慧技術應用」國際學分學程選修辦法(79) 
+(The International Program in Application of Artificial Intelligence 
+Technology) 
+114.6.17 資工系課程委員會通過 
+114.9.4 院課程委員會議通過 
+114.10.08 教務會議通過 
+115.5.5 資工系課程委員會修訂通過 
+115.5.7 院課程委員會議修訂通過 
+115.06.10 教務會議通過 
+一、為因應人工智慧技術與應用的快速發展 ，並隨著發展人工智慧已成為國際趨勢 ， 且為高科技產業
+核心領域與學術研究重點之一 ，本學程依據本校學分學程設置辦法設立 「人工智慧技術應用國際
+學分學程」 （以下簡稱本學程） 。 
+二、本學程整合資訊電機學院之資料科學、資料分析、資料探勘及相關領域課程，旨在培育具備大數
+據分析與應用能力之專業人才；凡本校學生均得依規定選修本學程。  
+三、本校學生依本辦法修習本學程課程達十五學分 （含） 以上，且須至少修畢二門基礎課程及三門進
+階課程者，視為修畢本學程，並於成績單加註「修畢人工智慧技術應用國際學分學程」 ，並頒發
+學分學程證明書。  
+四、本學程之課程規定如下： 
+類別 課程名稱 課號 學分數 備註 
+基礎課程 
+資料科學導論/資料科學 CE6143/ 
+CO6063 3 
+至少選修 2 門 
+人工智慧 CE6020 3 
+Python 教育資料探勘實作 NL7045 3 
+資訊工程概論 CE2013 3 
+機器學習 CE6102 3 
+進階課程 
+電腦視覺原理及應用簡介 CE3060 3 
+至少選修 3 門 
+深度學習介紹 CE6146 3 
+AI 代理系統之設計與開發 CE8014 3 
+自然語言處理 CE7024 3 
+社群媒體探勘 CE7066 3 
+資訊安全與隱私概論 CE6168 3 
+五、本辦法經學程設置單位及院級之課程委員會議審議通過，再提送校課程委員會及教務會議通過
+後實施，修正時亦同。
+
+--- 第 2 頁 ---
+2 
+ 
+Regulations for The International Program in Application of 
+Artificial Intelligence Technology  
+Approved by the Department of Computer Science & Information Engineering Curriculum Committee on November 11, 2025 
+Approved by the College of Electrical Engineering & Computer Science on November 13, 2025 
+Approved by the University Curriculum Committee on December. 3, 2025 
+Approved at the NCU Academic Affairs Meeting on December 17, 2025 
+Revised and approved by the Department of Computer Science & Information Engineering Curriculum Committee on May 5, 2026 
+Revised and approved by the College of Electrical Engineering & Computer Science on on May 7, 2026 
+Adopted after amendment by the Academic Affairs Meeting  on June 10,2026 
+1. Advanced studies in Artificial Intelligence (AI) are among the most exciting directions for student learning 
+and academic research today. The College of Electrical Engineering and Computer Science (EECS) offers 
+a specialized program that brings together outstanding courses in AI, Machine Learning, and Data Mining 
+to cultivate students interested in AI research and related careers. 
+2. The program in Artificial Intelligence aims to develop students’ professional skills and research 
+capabilities in the field of AI. All students enrolled in the university are eligible to apply for this program. 
+3. Requirements: To complete the program, students must successfully earn at least 5 course units, including 
+at least 2 courses from the Fundamental Courses category and at least 3 courses from the Advanced 
+Courses category. Students who satisfy these requirements will receive an official certificate issued by the 
+university. 
+4. Program Structure and Course Requirements are as follows. 
+Type Course Name Course No. Units Note 
+Fundamental 
+Courses 
+Introduction to Data Science/ Data Science CE6143/ CO6063 3 
+Select at least 
+two courses 
+Artificial Intelligence CE6020 3 
+Educational Data Mining Using Python NL7045 3 
+Introduction to Computer Science and 
+Information Engineering CE2013 3 
+Machine Learning CE6102 3 
+Advanced 
+Courses 
+Introduction to Computer Vision and Its 
+Applications CE3060 3 
+Select at least 
+three courses 
+Introduction to Deep Learning CE6146 3 
+Agentic AI: Foundations and Development CE8014 3 
+Natural Language Processing CE7024 3 
+Social Media Mining CE7066 3 
+Introduction to Information Security and 
+Privacy CE6168 3 
+5. These regulations shall be implemented upon approval by the Program Committee and the College 
+Curriculum Committee, followed by ratification by the University Curriculum Committee and the 
+Academic Affairs Meeting. Any future amendments shall follow the same procedure.

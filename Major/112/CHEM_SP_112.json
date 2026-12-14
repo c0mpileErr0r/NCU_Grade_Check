@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.0",
+  "abbreviation": "CHEM_SP",
+  "academicYear": 112,
+  "unitName": "化學領域專長[1150610修訂版]",
+  "documentTitle": "理學院 理學院學士班化學領域應修科目表",
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/212046596.pdf",
+    "downloadedSourceName": "212046596.pdf",
+    "stagedPdfFile": "CM_112_02.pdf",
+    "pdfRemovedAfterJsonCreation": true,
+    "pageCount": 1
+  },
+  "extraction": {
+    "method": "pdfplumber text and table extraction",
+    "status": "text_extracted"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "理學院 理學院學士班化學領域應修科目表\n(112學年度入學新生適用)\n學分數\n科目 課名及課號 第一學年 第二學年 第三學年 第四學年\n上 下 上 下 上 下 上 下\n領域 分析化學 CM2021 / CM2022 3 4\n專長 有機化學 CM2031 / CM2032 4 4\n第一 物理化學 CM3041 / CM3042 4 4\n領域 二擇一組\n無機化學 CM3051 / CM3052 3 3\n專長\n必修 分析與有機化學實驗 CM2081 / CM2082 3 3\n生物化學 (I) / (II) CM3067/CM3068 3 3\n高分子化學產業 / II CM4033 / CM4034 1 1\n過渡金屬化學 CM4035 3\n儀器分析 CM6025 4\n有機光譜分析 CM6034 3\n有機化學特論 CM6036 2\n領域\n計算化學 CM6054 3\n專長\n共軛高分子化學與應用 CM6069 3\n選修\n奈米材料結構 CM6075 3\n環境化學 (I) / (II) CM6028 / CM6029 2/2\n高等分析化學 CM6021 3\n高等有機化學 CM6031 3\n高等物理化學 CM6041 3\n高等無機化學 CM6051 3\n1 第一領域專長需修習至少33學分(必修27-29學分)。\n備\n2 第二領域專長需修習至少20學分(必修15學分)。\n註 若修習並通過「第一領域專長必修」之「物理化學」或「無機化學」任一組課程後，其餘學分得列入化學領域專長選修學\n3\n分。\n\\",
+      "tables": [
+        [
+          [
+            "理學院 理學院學士班化學領域應修科目表\n(112學年度入學新生適用)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "科目",
+            null,
+            "課名及課號",
+            null,
+            "學分數",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            "第一學年",
+            null,
+            "第二學年",
+            null,
+            "第三學年",
+            null,
+            "第四學年",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下"
+          ],
+          [
+            "領域\n專長",
+            null,
+            "分析化學 CM2021 / CM2022",
+            null,
+            "",
+            "",
+            "3",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            null,
+            "有機化學 CM2031 / CM2032",
+            null,
+            "",
+            "",
+            "4",
+            "4",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "第一\n領域\n專長\n必修",
+            null,
+            "二擇一組",
+            "物理化學 CM3041 / CM3042",
+            "",
+            "",
+            "",
+            "",
+            "4",
+            "4",
+            "",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "無機化學 CM3051 / CM3052",
+            "",
+            "",
+            "",
+            "",
+            "3",
+            "3",
+            "",
+            ""
+          ],
+          [
+            null,
+            null,
+            "分析與有機化學實驗 CM2081 / CM2082",
+            null,
+            "",
+            "",
+            "3",
+            "3",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "領域\n專長\n選修",
+            null,
+            "生物化學 (I) / (II) CM3067/CM3068",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            "3",
+            "",
+            ""
+          ],
+          [
+            null,
+            null,
+            "高分子化學產業 / II CM4033 / CM4034",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1",
+            "1"
+          ],
+          [
+            null,
+            null,
+            "過渡金屬化學 CM4035",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "儀器分析 CM6025",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "4",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "有機光譜分析 CM6034",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "有機化學特論 CM6036",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "2",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "計算化學 CM6054",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "共軛高分子化學與應用 CM6069",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "奈米材料結構 CM6075",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "環境化學 (I) / (II) CM6028 / CM6029",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "2/2",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "高等分析化學 CM6021",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "高等有機化學 CM6031",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "高等物理化學 CM6041",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "高等無機化學 CM6051",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            "備\n註",
+            "1",
+            "第一領域專長需修習至少33學分(必修27-29學分)。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "2",
+            "第二領域專長需修習至少20學分(必修15學分)。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "3",
+            "若修習並通過「第一領域專長必修」之「物理化學」或「無機化學」任一組課程後，其餘學分得列入化學領域專長選修學\n分。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    }
+  ],
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5
+    },
+    {
+      "name": "外文",
+      "credits": 6
+    },
+    {
+      "name": "通識課程（含核心必修與通識選修）",
+      "credits": 14,
+      "notes": [
+        "共14學分，包含核心必修與通識選修，涵蓋人文與思想、自然科學、應用科學、社會思潮與現象四大領域。",
+        "核心必修至少須修習1個領域（依各學系規定）；核心必修超修學分可抵通識選修，通識選修不得抵核心必修。",
+        "通識選修建議跨領域選課：理工、地科、資電、生醫學院優先選修人文與思想、社會思潮與現象；文、管理、客家學院優先選修自然科學、應用科學。",
+        "自主學習微課程通過後，至多計入通識選修2學分。"
+      ]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "requiredSemesters": 5,
+      "notes": [
+        "必修5學期，0學分。"
+      ]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "requiredSemesters": 2,
+      "notes": [
+        "必修2學期，課號不得重複，0學分。"
+      ]
+    }
+  ]
+}

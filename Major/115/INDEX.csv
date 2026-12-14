@@ -1,0 +1,51 @@
+﻿pdfFile,jsonFile,abbreviation,coursePrefix,pageLabel,sourceUrl,pageCount,bytes,prefixBasis,conversionStatus
+CL_115.pdf,CL_115.json,CL,CL,中國文學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/906824067.pdf,1,82962,課號英文字首（文件內出現次數最多）,text_extracted
+EL_115.pdf,ENG_115.json,ENG,EL,英美語文學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/500649507.pdf,1,134710,課號英文字首（文件內出現次數最多）,text_extracted
+FR_115.pdf,FLL_115.json,FLL,FR,法國語文學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/145656399.pdf,1,95280,課號英文字首（文件內出現次數最多）,text_extracted
+IL_115.pdf,IPLA_115.json,IPLA,IL,文學院學士班,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/518506883.pdf,3,105312,課號英文字首（文件內出現次數最多）,text_extracted
+MA_115_01.pdf,MATH_MS_115.json,MATH_MS,MA,數學系 (數學科學 組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/453992717.pdf,1,76744,課號英文字首（文件內出現次數最多）,text_extracted
+MA_115_02.pdf,MATH_SCDS_115.json,MATH_SCDS,MA,數學系 (計算與資料科學組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/746507438.pdf,1,77409,課號英文字首（文件內出現次數最多）,text_extracted
+PH_115_01.pdf,PHYS_115.json,PHYS,PH,物理學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/479411241.pdf,1,168587,課號英文字首（文件內出現次數最多）,text_extracted
+CM_115_01.pdf,CHEM_115.json,CHEM,CM,化學學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/346206791.pdf,1,75274,課號英文字首（文件內出現次數最多）,text_extracted
+OS_115_01.pdf,OP_115.json,OP,OS,光電科學與工程學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/377574411.pdf,1,82795,課號英文字首（文件內出現次數最多）,text_extracted
+JS_115.pdf,JSP_115.json,JSP,JS,理學院學士班,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/568979643.pdf,1,167258,課號英文字首（文件內出現次數最多）,text_extracted
+MA_115_03.pdf,MATH_SP_115.json,MATH_SP,MA,數學領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/435748891.pdf,1,68560,課號英文字首（文件內出現次數最多）,text_extracted
+CM_115_02.pdf,CHEM_SP_115.json,CHEM_SP,CM,化學領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/737408689.pdf,1,76104,課號英文字首（文件內出現次數最多）,text_extracted
+OS_115_02.pdf,OP_SP_115.json,OP_SP,OS,光電科學與工程領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/496301445.pdf,1,58438,課號英文字首（文件內出現次數最多）,text_extracted
+LS_115_01.pdf,LS_SP_115.json,LS_SP,LS,生命科學領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/139368804.pdf,1,66450,課號英文字首（文件內出現次數最多）,text_extracted
+BM_115_01.pdf,BSE_SP_115.json,BSE_SP,BM,生醫科學與工程 領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/470714939.pdf,1,78657,課號英文字首（文件內出現次數最多）,text_extracted
+PH_115_02.pdf,PHYS_SP_115.json,PHYS_SP,PH,物理領域專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/249312994.pdf,1,69308,課號英文字首（文件內出現次數最多）,text_extracted
+CI_115_01.pdf,CE_115.json,CE,CI,土木工程學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/488872261.pdf,1,116199,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_01.pdf,ME_OM_115.json,ME_OM,ME,機械工程學系 (光機電工程組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/766512299.pdf,2,232922,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_02.pdf,ME_AMPM_115.json,ME_AMPM,ME,機械工程學系 (先進材料與精密製造組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/769126069.pdf,3,237362,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_03.pdf,ME_ISSE_115.json,ME_ISSE,ME,機械工程學系(智慧系統與永續能源組),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/653730890.pdf,2,236941,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_04.pdf,ME_ASIP_115.json,ME_ASIP,ME,機械工程學系(前瞻半導體國際組),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/496022181.pdf,2,180210,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_05.pdf,ME_CM_115.json,ME_CM,ME,機械工程學系 課程地圖,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/801606499.pdf,1,522235,系所名稱推定（課程地圖未抽取到課號）,text_extracted
+CH_115_01.pdf,CME_115.json,CME,CH,化學工程與材料工程學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/651975566.pdf,2,141312,課號英文字首（文件內出現次數最多）,text_extracted
+EI_115.pdf,IPE_115.json,IPE,EI,工學院學士班[1150930修訂版],https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/871301856.pdf,2,101432,課號英文字首（文件內出現次數最多）,text_extracted
+ME_115_06.pdf,IM_SP_115.json,IM_SP,ME,智慧機械專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/174506928.pdf,2,128397,課號英文字首（文件內出現次數最多）,text_extracted
+CH_115_02.pdf,EM_SP_115.json,EM_SP,CH,能源材料專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/124603699.pdf,1,72482,課號英文字首（文件內出現次數最多）,text_extracted
+CI_115_02.pdf,SDP_SP_115.json,SDP_SP,CI,永續防災專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/484565660.pdf,2,122126,課號英文字首（文件內出現次數最多）,text_extracted
+CH_115_03.pdf,GT_SP_115.json,GT_SP,CH,綠色科技專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/372899414.pdf,1,75399,課號英文字首（文件內出現次數最多）,text_extracted
+BA_115.pdf,BA_115.json,BA,BA,企業管理學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/461717212.pdf,1,89068,課號英文字首（文件內出現次數最多）,text_extracted
+IM_115.pdf,IM_115.json,IM,IM,資訊管理學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/465871625.pdf,1,84897,課號英文字首（文件內出現次數最多）,text_extracted
+FM_115.pdf,FIN_115.json,FIN,FM,財務金融學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/657983460.pdf,1,90290,課號英文字首（文件內出現次數最多）,text_extracted
+EC_115.pdf,ECON_115.json,ECON,EC,經濟學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/538172646.pdf,1,108540,課號英文字首（文件內出現次數最多）,text_extracted
+CO_115_01.pdf,EECS_EQ_115.json,EECS_EQ,CO,資電學院各系等同課程對照表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/543703057.pdf,1,125896,課號英文字首（文件內出現次數最多）,text_extracted
+EE_115_01.pdf,EE_115.json,EE,EE,電機工程學系 (含課程流程表 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/306922019.pdf,7,603752,課號英文字首（文件內出現次數最多）,text_extracted
+CE_115_01.pdf,CSIE_115.json,CSIE,CE,資訊工程學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/327274484.pdf,1,110011,課號英文字首（文件內出現次數最多）,text_extracted
+EE_115_02.pdf,COMME_115.json,COMME,EE,通訊工程學系 (含課程流程表 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/350502994.pdf,6,357385,課號英文字首（文件內出現次數最多）,text_extracted
+CE_115_02.pdf,IP_EECS_115.json,IP_EECS,CE,資訊電機學院 學士班[1150930修訂版],https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/556918859.pdf,1,203940,課號英文字首（文件內出現次數最多）,text_extracted
+EE_115_03.pdf,EE_SP_115.json,EE_SP,EE,電機工程專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/582483517.pdf,1,74709,課號英文字首（文件內出現次數最多）,text_extracted
+CE_115_03.pdf,CSIE_SP_115.json,CSIE_SP,CE,資訊工程專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/677307272.pdf,1,109218,課號英文字首（文件內出現次數最多）,text_extracted
+CO_115_02.pdf,COMME_SP_115.json,COMME_SP,CO,通訊工程專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/130852954.pdf,1,90644,課號英文字首（文件內出現次數最多）,text_extracted
+CE_115_04.pdf,NE_SP_115.json,NE_SP,CE,網路工程專長,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/676077203.pdf,1,248686,課號英文字首（文件內出現次數最多）,text_extracted
+AP_115.pdf,AS_115.json,AS,AP,大氣科學學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/860342863.pdf,1,107636,課號英文字首（文件內出現次數最多）,text_extracted
+GP_115_01.pdf,ES_115.json,ES,GP,地球科學學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/649516511.pdf,1,107016,課號英文字首（文件內出現次數最多）,text_extracted
+SS_115.pdf,SSE_115.json,SSE,SS,太空科學與工程學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/918496985.pdf,1,113658,課號英文字首（文件內出現次數最多）,text_extracted
+GP_115_02.pdf,BPES_115.json,BPES,GP,地科院 學士班,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/955940110.pdf,2,191189,課號英文字首（文件內出現次數最多）,text_extracted
+HK_115_01.pdf,HLSS_HSP_115.json,HLSS_HSP,HK,客家語文暨社會科學學系 (客家社會及政策組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/101274633.pdf,1,97146,課號英文字首（文件內出現次數最多）,text_extracted
+HK_115_02.pdf,HLSS_HLC_115.json,HLSS_HLC,HK,客家語文暨社會科學學系 (客家語文及傳播組 ),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/321365145.pdf,1,97211,課號英文字首（文件內出現次數最多）,text_extracted
+LG_115.pdf,LG_115.json,LG,LG,法律與政府學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/734038434.pdf,1,81619,課號英文字首（文件內出現次數最多）,text_extracted
+LS_115_02.pdf,LS_115.json,LS,LS,生命科學系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/307189846.pdf,2,113589,課號英文字首（文件內出現次數最多）,text_extracted
+BM_115_02.pdf,BSE_115.json,BSE,BM,生醫科學與工程學 系,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/794399332.pdf,2,164769,課號英文字首（文件內出現次數最多）,text_extracted

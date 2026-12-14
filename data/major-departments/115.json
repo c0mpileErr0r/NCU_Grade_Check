@@ -1,0 +1,240 @@
+[
+  {
+    "entryYear": 115,
+    "departmentId": "AS",
+    "departmentName": "大氣科學學系",
+    "programType": "department",
+    "file": "Major/115/AS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "BA",
+    "departmentName": "企業管理學系",
+    "programType": "department",
+    "file": "Major/115/BA_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "BPES",
+    "departmentName": "地科院 學士班",
+    "programType": "department",
+    "file": "Major/115/BPES_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "BSE",
+    "departmentName": "生醫科學與工程學 系",
+    "programType": "department",
+    "file": "Major/115/BSE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "CE",
+    "departmentName": "土木工程學系",
+    "programType": "department",
+    "file": "Major/115/CE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "CHEM",
+    "departmentName": "化學學系",
+    "programType": "department",
+    "file": "Major/115/CHEM_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "CL",
+    "departmentName": "中國文學系",
+    "programType": "department",
+    "file": "Major/115/CL_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "CME",
+    "departmentName": "化學工程與材料工程學系",
+    "programType": "department",
+    "file": "Major/115/CME_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "COMME",
+    "departmentName": "通訊工程學系 (含課程流程表 )",
+    "programType": "department",
+    "file": "Major/115/COMME_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "CSIE",
+    "departmentName": "資訊工程學系",
+    "programType": "department",
+    "file": "Major/115/CSIE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ECON",
+    "departmentName": "經濟學系",
+    "programType": "department",
+    "file": "Major/115/ECON_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "EE",
+    "departmentName": "電機工程學系 (含課程流程表 )",
+    "programType": "department",
+    "file": "Major/115/EE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ENG",
+    "departmentName": "英美語文學系",
+    "programType": "department",
+    "file": "Major/115/ENG_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ES",
+    "departmentName": "地球科學學系",
+    "programType": "department",
+    "file": "Major/115/ES_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "FIN",
+    "departmentName": "財務金融學系",
+    "programType": "department",
+    "file": "Major/115/FIN_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "FLL",
+    "departmentName": "法國語文學系",
+    "programType": "department",
+    "file": "Major/115/FLL_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "HLSS_HLC",
+    "departmentName": "客家語文暨社會科學學系 (客家語文及傳播組 )",
+    "programType": "department",
+    "file": "Major/115/HLSS_HLC_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "HLSS_HSP",
+    "departmentName": "客家語文暨社會科學學系 (客家社會及政策組 )",
+    "programType": "department",
+    "file": "Major/115/HLSS_HSP_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "IM",
+    "departmentName": "資訊管理學系",
+    "programType": "department",
+    "file": "Major/115/IM_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "IP_EECS",
+    "departmentName": "資訊電機學院 學士班[1150930修訂版]",
+    "programType": "department",
+    "file": "Major/115/IP_EECS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "IPE",
+    "departmentName": "工學院學士班[1150930修訂版]",
+    "programType": "department",
+    "file": "Major/115/IPE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "IPLA",
+    "departmentName": "文學院學士班",
+    "programType": "department",
+    "file": "Major/115/IPLA_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "JSP",
+    "departmentName": "理學院學士班",
+    "programType": "department",
+    "file": "Major/115/JSP_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "LG",
+    "departmentName": "法律與政府學系",
+    "programType": "department",
+    "file": "Major/115/LG_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "LS",
+    "departmentName": "生命科學系",
+    "programType": "department",
+    "file": "Major/115/LS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "MATH_MS",
+    "departmentName": "數學系 (數學科學 組 )",
+    "programType": "department",
+    "file": "Major/115/MATH_MS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "MATH_SCDS",
+    "departmentName": "數學系 (計算與資料科學組 )",
+    "programType": "department",
+    "file": "Major/115/MATH_SCDS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ME_AMPM",
+    "departmentName": "機械工程學系 (先進材料與精密製造組 )",
+    "programType": "department",
+    "file": "Major/115/ME_AMPM_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ME_ASIP",
+    "departmentName": "機械工程學系(前瞻半導體國際組)",
+    "programType": "department",
+    "file": "Major/115/ME_ASIP_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ME_ISSE",
+    "departmentName": "機械工程學系(智慧系統與永續能源組)",
+    "programType": "department",
+    "file": "Major/115/ME_ISSE_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "ME_OM",
+    "departmentName": "機械工程學系 (光機電工程組 )",
+    "programType": "department",
+    "file": "Major/115/ME_OM_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "OP",
+    "departmentName": "光電科學與工程學系",
+    "programType": "department",
+    "file": "Major/115/OP_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "PHYS",
+    "departmentName": "物理學系",
+    "programType": "department",
+    "file": "Major/115/PHYS_115.json"
+  },
+  {
+    "entryYear": 115,
+    "departmentId": "SSE",
+    "departmentName": "太空科學與工程學系",
+    "programType": "department",
+    "file": "Major/115/SSE_115.json"
+  }
+]

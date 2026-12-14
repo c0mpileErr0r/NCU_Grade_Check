@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1.0",
+  "abbreviation": "EE_SP",
+  "academicYear": 112,
+  "unitName": "電機工程專長",
+  "documentTitle": "資訊電機學院學士班 電機工程 專長領域應修科目表(112學年度入學新生適用-附表一)",
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/602592706.pdf",
+    "downloadedSourceName": "602592706.pdf",
+    "stagedPdfFile": "EE_112_03.pdf",
+    "pdfRemovedAfterJsonCreation": true,
+    "pageCount": 1
+  },
+  "extraction": {
+    "method": "pdfplumber text and table extraction",
+    "status": "text_extracted"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "資訊電機學院學士班 電機工程 專長領域應修科目表(112學年度入學新生適用-附表一)\n學分數\n科目 課名及課號 第一學年 第二學年 第三學年 第四學年\n上 下 上 下 上 下 上 下\n工程數學-微分方程/工程數\n學-微分方程/工程數學 3 (已列為院訂必選)\nEE1010/CO2011/CE1006\n電路學I/電路學I\n3 (已列為院訂必選)\nEE2002/CO2001\n電路學II EE2011 3\n電子學I EE2001 3\n電子學II EE2009 3\n必修學分\n(30) 電磁學I EE2004 3\n電磁學II EE2015 3\n工程數學-複變/ 工程數學-\n3\n複變函數 EE2030 /CO2013\n信號與系統/訊號與系統\n3\nEE3009/CO3004\n電子電路實驗I EE2027 1\n電子電路實驗II EE2028 1\n電子電路實驗III EE3047 1\n1.實驗群組(必選6學分，且須跨二類別之課程) ，課程詳見電機系及通訊系課程列表。\n2.*記號課程(必選15學分，且至少須跨二類別之課程) ，課程詳見電機系及通訊系課程列表。\n備註\n3.選擇本專長領域者，應修習並通過必修30學分、Δ實驗群組課程(至少6學分，且須跨電子、固態、系統與\n生醫、電波類別中之二類別課程)、電機、通訊課程流程中*記號課程(至少15學分，且至少須跨電子、固態、\n系統與生醫、電波類別中之二類別課程)。\n12-22-1",
+      "tables": [
+        [
+          [
+            "資訊電機學院學士班 電機工程 專長領域應修科目表(112學年度入學新生適用-附表一)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "科目",
+            "課名及課號",
+            "學分數",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "第一學年",
+            null,
+            "第二學年",
+            null,
+            "第三學年",
+            null,
+            "第四學年",
+            null
+          ],
+          [
+            null,
+            null,
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下"
+          ],
+          [
+            "必修學分\n(30)",
+            "工程數學-微分方程/工程數\n學-微分方程/工程數學\nEE1010/CO2011/CE1006",
+            "3 (已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電路學I/電路學I\nEE2002/CO2001",
+            "3 (已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電路學II EE2011",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子學I EE2001",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子學II EE2009",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電磁學I EE2004",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電磁學II EE2015",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "工程數學-複變/ 工程數學-\n複變函數 EE2030 /CO2013",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "信號與系統/訊號與系統\nEE3009/CO3004",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子電路實驗I EE2027",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子電路實驗II EE2028",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子電路實驗III EE3047",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "備註",
+            "1.實驗群組(必選6學分，且須跨二類別之課程) ，課程詳見電機系及通訊系課程列表。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "2.*記號課程(必選15學分，且至少須跨二類別之課程) ，課程詳見電機系及通訊系課程列表。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "3.選擇本專長領域者，應修習並通過必修30學分、Δ實驗群組課程(至少6學分，且須跨電子、固態、系統與\n生醫、電波類別中之二類別課程)、電機、通訊課程流程中*記號課程(至少15學分，且至少須跨電子、固態、\n系統與生醫、電波類別中之二類別課程)。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    }
+  ],
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5
+    },
+    {
+      "name": "外文",
+      "credits": 6
+    },
+    {
+      "name": "通識課程（含核心必修與通識選修）",
+      "credits": 14,
+      "notes": [
+        "共14學分，包含核心必修與通識選修，涵蓋人文與思想、自然科學、應用科學、社會思潮與現象四大領域。",
+        "核心必修至少須修習1個領域（依各學系規定）；核心必修超修學分可抵通識選修，通識選修不得抵核心必修。",
+        "通識選修建議跨領域選課：理工、地科、資電、生醫學院優先選修人文與思想、社會思潮與現象；文、管理、客家學院優先選修自然科學、應用科學。",
+        "自主學習微課程通過後，至多計入通識選修2學分。"
+      ]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "requiredSemesters": 5,
+      "notes": [
+        "必修5學期，0學分。"
+      ]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "requiredSemesters": 2,
+      "notes": [
+        "必修2學期，課號不得重複，0學分。"
+      ]
+    }
+  ]
+}

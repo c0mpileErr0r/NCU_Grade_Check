@@ -1,0 +1,387 @@
+{
+  "university": "國立中央大學",
+  "datasetTitle": "微學程列表",
+  "retrieved": "2026-12-08",
+  "sourcePage": "https://course.ncu.edu.tw/p/412-1014-1239.php?Lang=zh-tw",
+  "programCount": 18,
+  "programs": [
+    {
+      "programNo": 1,
+      "code": "0001",
+      "name": "智慧永續生活微學程",
+      "listingLabel": "1. 智慧永續生活微學程",
+      "responsibleUnit": "課務組",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0001.pdf",
+      "coursePlanLinkTitle": "智慧永續微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0001.txt",
+      "additionalInfoUrl": "https://course.ncu.edu.tw/p/412-1014-2065.php?Lang=zh-tw",
+      "additionalInfoTextFile": "other_info_2065.txt",
+      "additionalInfoPageTitle": "智慧永續生活微學程簡介",
+      "additionalInfoPageTitleMismatch": false
+    },
+    {
+      "programNo": 2,
+      "code": "0002",
+      "name": "智慧數據分析與應用微學程",
+      "listingLabel": "2. 智慧數據分析與應用微學程",
+      "responsibleUnit": "課務組",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0002.pdf",
+      "coursePlanLinkTitle": "智慧數據分析與應用微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0002.txt",
+      "additionalInfoUrl": "https://course.ncu.edu.tw/p/412-1014-2066.php?Lang=zh-tw",
+      "additionalInfoTextFile": "other_info_2066.txt",
+      "additionalInfoPageTitle": "智慧數據分析應用微學程簡介",
+      "additionalInfoPageTitleMismatch": true
+    },
+    {
+      "programNo": 3,
+      "code": "0006",
+      "name": "社會探索微學程",
+      "listingLabel": "3. 社會探索微學程",
+      "responsibleUnit": "通識教育中心",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0006.pdf",
+      "coursePlanLinkTitle": "社會探索微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0006.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 4,
+      "code": "0007",
+      "name": "創造力微學程",
+      "listingLabel": "4. 創造力微學程",
+      "responsibleUnit": "通識教育中心",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0007.pdf",
+      "coursePlanLinkTitle": "創造力微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0007.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 5,
+      "code": "0014",
+      "name": "跨領域榮譽微學程",
+      "listingLabel": "5. 跨領域榮譽微學程",
+      "responsibleUnit": "通識教育中心",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0014.pdf",
+      "coursePlanLinkTitle": "跨領域榮譽微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0014.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 6,
+      "code": "0013",
+      "name": "DEI 多元共融微學程",
+      "listingLabel": "6. DEI 多元共融微學程",
+      "responsibleUnit": "亞洲影響力衡量與管理研究總中心",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0013.pdf",
+      "coursePlanLinkTitle": "DEI 多元共融微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0013.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 7,
+      "code": "0003",
+      "name": "電影研究與實務微學程",
+      "listingLabel": "7. 電影研究與實務微學程",
+      "responsibleUnit": "文學院學士班",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0003.pdf",
+      "coursePlanLinkTitle": "電影研究與實務微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0003.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 8,
+      "code": "0004",
+      "name": "科技.藝術與社會微學程",
+      "listingLabel": "8. 科技.藝術與社會微學程",
+      "responsibleUnit": "文學院學士班",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0004.pdf",
+      "coursePlanLinkTitle": "科技.藝術與社會微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0004.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 9,
+      "code": "0005",
+      "name": "藝術與視覺文化微學程",
+      "listingLabel": "9. 藝術與視覺文化微學程",
+      "responsibleUnit": "藝術學研究所",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0005.pdf",
+      "coursePlanLinkTitle": "藝術與視覺文化微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0005.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 10,
+      "code": "0008",
+      "name": "永續淨零科技微學程",
+      "listingLabel": "10. 永續淨零科技微學程",
+      "responsibleUnit": "工學院",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0008.pdf",
+      "coursePlanLinkTitle": "永續淨零科技微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0008.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 11,
+      "code": "0012",
+      "name": "人工智慧工程應用微學程",
+      "listingLabel": "11. 人工智慧工程應用微學程",
+      "responsibleUnit": "工學院",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0012.pdf",
+      "coursePlanLinkTitle": "人工智慧工程應用微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0012.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 12,
+      "code": "0009",
+      "name": "認識永續水資源微學程",
+      "listingLabel": "12. 認識永續水資源微學程",
+      "responsibleUnit": "地球科學學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0009.pdf",
+      "coursePlanLinkTitle": "認識永續水資源微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0009.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 13,
+      "code": "0010",
+      "name": "測地與遙測微學程",
+      "listingLabel": "13. 測地與遙測微學程",
+      "responsibleUnit": "地球科學學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0010.pdf",
+      "coursePlanLinkTitle": "測地與遙測微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0010.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 14,
+      "code": "0011",
+      "name": "地表地球化學循環微學程",
+      "listingLabel": "14. 地表地球化學循環微學程",
+      "responsibleUnit": "地球科學學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0011.pdf",
+      "coursePlanLinkTitle": "地表地球化學循環微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0011.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 15,
+      "code": "0015",
+      "name": "高資產與永續財富管理微學程",
+      "listingLabel": "15. 高資產與永續財富管理微學程",
+      "responsibleUnit": "財務金融學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0015.pdf",
+      "coursePlanLinkTitle": "高資產與永續財富管理微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0015.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 16,
+      "code": "0016",
+      "name": "氫能診斷技術微學程",
+      "listingLabel": "16. 氫能診斷技術微學程",
+      "responsibleUnit": "機械工程學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0016.pdf",
+      "coursePlanLinkTitle": "氫能診斷技術微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0016.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 17,
+      "code": "0017",
+      "name": "電解產氫微學程",
+      "listingLabel": "17. 電解產氫微學程",
+      "responsibleUnit": "機械工程學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0017.pdf",
+      "coursePlanLinkTitle": "電解產氫微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0017.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    },
+    {
+      "programNo": 18,
+      "code": "0018",
+      "name": "智慧通訊技術微學程",
+      "listingLabel": "18. 智慧通訊技術微學程",
+      "responsibleUnit": "通訊工程學系",
+      "coursePlanUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/316/0018.pdf",
+      "coursePlanLinkTitle": "智慧通訊技術微學程課程規劃PDF(另開新視窗)",
+      "coursePlanTextFile": "0018.txt",
+      "additionalInfoUrl": "",
+      "additionalInfoTextFile": ""
+    }
+  ],
+  "coursePlanDocuments": {
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0001.pdf": {
+      "file": "0001.txt",
+      "pages": 2,
+      "extractedCharacters": 1370,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0002.pdf": {
+      "file": "0002.txt",
+      "pages": 2,
+      "extractedCharacters": 1423,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0006.pdf": {
+      "file": "0006.txt",
+      "pages": 1,
+      "extractedCharacters": 736,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0007.pdf": {
+      "file": "0007.txt",
+      "pages": 1,
+      "extractedCharacters": 805,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0014.pdf": {
+      "file": "0014.txt",
+      "pages": 2,
+      "extractedCharacters": 965,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0013.pdf": {
+      "file": "0013.txt",
+      "pages": 1,
+      "extractedCharacters": 705,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0003.pdf": {
+      "file": "0003.txt",
+      "pages": 3,
+      "extractedCharacters": 1085,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0004.pdf": {
+      "file": "0004.txt",
+      "pages": 1,
+      "extractedCharacters": 888,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0005.pdf": {
+      "file": "0005.txt",
+      "pages": 1,
+      "extractedCharacters": 786,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0008.pdf": {
+      "file": "0008.txt",
+      "pages": 2,
+      "extractedCharacters": 1580,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0012.pdf": {
+      "file": "0012.txt",
+      "pages": 1,
+      "extractedCharacters": 846,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0009.pdf": {
+      "file": "0009.txt",
+      "pages": 1,
+      "extractedCharacters": 765,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0010.pdf": {
+      "file": "0010.txt",
+      "pages": 1,
+      "extractedCharacters": 761,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0011.pdf": {
+      "file": "0011.txt",
+      "pages": 1,
+      "extractedCharacters": 854,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0015.pdf": {
+      "file": "0015.txt",
+      "pages": 1,
+      "extractedCharacters": 873,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0016.pdf": {
+      "file": "0016.txt",
+      "pages": 1,
+      "extractedCharacters": 1036,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0017.pdf": {
+      "file": "0017.txt",
+      "pages": 1,
+      "extractedCharacters": 978,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/316/0018.pdf": {
+      "file": "0018.txt",
+      "pages": 1,
+      "extractedCharacters": 930,
+      "textExtracted": true
+    }
+  },
+  "additionalInformationPages": {
+    "https://course.ncu.edu.tw/p/412-1014-2065.php?Lang=zh-tw": {
+      "pageTitle": "智慧永續生活微學程簡介",
+      "htmlFile": "other_info_2065.html",
+      "textFile": "other_info_2065.txt",
+      "links": [
+        {
+          "text": "Portal",
+          "url": "https://portal.ncu.edu.tw/"
+        },
+        {
+          "text": "★免修列表參考",
+          "url": "https://course.ncu.edu.tw/static/file/14/1014/img/394232718.pdf"
+        },
+        {
+          "text": "",
+          "url": "https://course.ncu.edu.tw/static/file/14/1014/img/316/634424417.pdf"
+        },
+        {
+          "text": "隱私權政策聲明",
+          "url": "https://www.cc.ncu.edu.tw/p/412-1033-159.php"
+        }
+      ]
+    },
+    "https://course.ncu.edu.tw/p/412-1014-2066.php?Lang=zh-tw": {
+      "pageTitle": "智慧數據分析應用微學程簡介",
+      "htmlFile": "other_info_2066.html",
+      "textFile": "other_info_2066.txt",
+      "links": [
+        {
+          "text": "Portal",
+          "url": "https://portal.ncu.edu.tw/"
+        },
+        {
+          "text": "★免修列表參考",
+          "url": "https://course.ncu.edu.tw/static/file/14/1014/img/394232718.pdf"
+        },
+        {
+          "text": "",
+          "url": "https://course.ncu.edu.tw/static/file/14/1014/img/316/634424417.pdf"
+        },
+        {
+          "text": "隱私權政策聲明",
+          "url": "https://www.cc.ncu.edu.tw/p/412-1033-159.php"
+        }
+      ]
+    }
+  }
+}

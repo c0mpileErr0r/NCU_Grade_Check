@@ -1,0 +1,267 @@
+{
+  "schemaVersion": "1.0",
+  "abbreviation": "NE_SP",
+  "academicYear": 113,
+  "unitName": "網路工程專長",
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/237/887650870.pdf",
+    "downloadedSourceName": "887650870.pdf",
+    "stagedPdfFile": "CE_113_04.pdf",
+    "pdfRemovedAfterJsonCreation": true,
+    "pageCount": 1
+  },
+  "extraction": {
+    "method": "pdfplumber text and table extraction",
+    "status": "text_extracted"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "資訊電機學院學士班 網路工程 專長領域應修科目表(113學年度入學新生適用-附表四)\n學分數\n科目 課名及課號 第一學年 第二學年 第三學年 第四學年\n上 下 上 下 上 下 上 下\n計算機概論 II CE1002 3 (已列為院訂必選)\n計算機實習 II CE1004 1(已列為院訂必選)\n離散數學 CE2003 3(已列為院訂必選)\n機率/機率/機率與統計\n3\nCO3003/EE4020/CE2006\n資料結構\n3\nCO2012/CE2002/EE2007\n微算機原理/微算機原理與\n實作/組合語言與系統程式 3\n必修學分 CO3006/EE3046/CE2012\n(31)\n網路概論/計算機網路\n3\nCO3005/CE3007\n作業系統CE3002 3\n計算機組織/計算機組織/計\n算機組織 3\nCO3020/CE3001/EE3035\n信號與系統/訊號與系統\n3\nEE3009/CO3004\n演算法/演算法\n3\nCE3005/CO2014\n1.選擇本專長領域者，應修習並通過必修31學分、資通訊與電通訊實驗群組Δ課程至少6學分、及資電學院開授\n備註 課程至少21學分。\n2.資通訊與電通訊實驗群組Δ課程詳見電機系及通訊系課程列表。\n12-22-4",
+      "tables": [
+        [
+          [
+            "資訊電機學院學士班 網路工程 專長領域應修科目表(113學年度入學新生適用-附表四)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "科目",
+            "課名及課號",
+            "學分數",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "第一學年",
+            null,
+            "第二學年",
+            null,
+            "第三學年",
+            null,
+            "第四學年",
+            null
+          ],
+          [
+            null,
+            null,
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下"
+          ],
+          [
+            "必修學分\n(31)",
+            "計算機概論 II CE1002",
+            "3 (已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "計算機實習 II CE1004",
+            "1(已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "離散數學 CE2003",
+            "3(已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "機率/機率/機率與統計\nCO3003/EE4020/CE2006",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "資料結構\nCO2012/CE2002/EE2007",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "微算機原理/微算機原理與\n實作/組合語言與系統程式\nCO3006/EE3046/CE2012",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "網路概論/計算機網路\nCO3005/CE3007",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "作業系統CE3002",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "計算機組織/計算機組織/計\n算機組織\nCO3020/CE3001/EE3035",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "信號與系統/訊號與系統\nEE3009/CO3004",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "演算法/演算法\nCE3005/CO2014",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "1.選擇本專長領域者，應修習並通過必修31學分、資通訊與電通訊實驗群組Δ課程至少6學分、及資電學院開授\n課程至少21學分。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "2.資通訊與電通訊實驗群組Δ課程詳見電機系及通訊系課程列表。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    }
+  ],
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5
+    },
+    {
+      "name": "外文",
+      "credits": 6
+    },
+    {
+      "name": "通識課程（含核心必修與通識選修）",
+      "credits": 14,
+      "notes": [
+        "共14學分，包含核心必修與通識選修，涵蓋人文與思想、自然科學、應用科學、社會思潮與現象四大領域。",
+        "核心必修至少須修習1個領域（依各學系規定）；核心必修超修學分可抵通識選修，通識選修不得抵核心必修。",
+        "通識選修建議跨領域選課：理工、地科、資電、生醫學院優先選修人文與思想、社會思潮與現象；文、管理、客家學院優先選修自然科學、應用科學。",
+        "自主學習微課程通過後，至多計入通識選修2學分。"
+      ]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "requiredSemesters": 5,
+      "notes": [
+        "必修5學期，0學分。"
+      ]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "requiredSemesters": 2,
+      "notes": [
+        "必修2學期，課號不得重複，0學分。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "university": "國立中央大學",
+  "academicYear": 114,
+  "datasetTitle": "國立中央大學各輔系(所)應修科目及規定目次表",
+  "retrieved": "2026-12-08",
+  "sourcePage": "https://pdc.adm.ncu.edu.tw/p/426-1019-10.php?Lang=zh-tw",
+  "minorCount": 31,
+  "uniqueDocumentCount": 30,
+  "minors": [
+    {
+      "name": "中國文學系",
+      "college": "文學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/911326338.pdf",
+      "requirementsTextFile": "911326338.txt"
+    },
+    {
+      "name": "英美語文學系",
+      "college": "文學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/278805965.pdf",
+      "requirementsTextFile": "278805965.txt"
+    },
+    {
+      "name": "法國語文學系[1150610修訂版]",
+      "college": "文學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/455412661.pdf",
+      "requirementsTextFile": "455412661.txt"
+    },
+    {
+      "name": "數學系(數學科學組)",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/439615423.pdf",
+      "requirementsTextFile": "439615423.txt"
+    },
+    {
+      "name": "數學系(計算與資料科學組)",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/548723746.pdf",
+      "requirementsTextFile": "548723746.txt"
+    },
+    {
+      "name": "物理學系",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/458951452.pdf",
+      "requirementsTextFile": "458951452.txt"
+    },
+    {
+      "name": "物理系碩士班",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/152512695.pdf",
+      "requirementsTextFile": "152512695.txt"
+    },
+    {
+      "name": "化學學系",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/299684187.pdf",
+      "requirementsTextFile": "299684187.txt"
+    },
+    {
+      "name": "光電科學與工程學系",
+      "college": "理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/800004054.pdf",
+      "requirementsTextFile": "800004054.txt"
+    },
+    {
+      "name": "土木工程學系",
+      "college": "工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/205594629.pdf",
+      "requirementsTextFile": "205594629.txt"
+    },
+    {
+      "name": "化學工程與材料工程學系",
+      "college": "工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/519857473.pdf",
+      "requirementsTextFile": "519857473.txt"
+    },
+    {
+      "name": "機械工程學系（光機電工程組）",
+      "college": "工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/880068827.pdf",
+      "requirementsTextFile": "880068827.txt"
+    },
+    {
+      "name": "機械工程學系（先進材料與精密製造組）",
+      "college": "工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/880068827.pdf",
+      "requirementsTextFile": "880068827.txt"
+    },
+    {
+      "name": "機械工程學系（設計與分析組）",
+      "college": "工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/916259766.pdf",
+      "requirementsTextFile": "916259766.txt"
+    },
+    {
+      "name": "企業管理學系",
+      "college": "管理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/413597157.pdf",
+      "requirementsTextFile": "413597157.txt"
+    },
+    {
+      "name": "資訊管理學系",
+      "college": "管理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/398181145.pdf",
+      "requirementsTextFile": "398181145.txt"
+    },
+    {
+      "name": "財務金融學系",
+      "college": "管理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/475602002.pdf",
+      "requirementsTextFile": "475602002.txt"
+    },
+    {
+      "name": "經濟學系",
+      "college": "管理學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/625374061.pdf",
+      "requirementsTextFile": "625374061.txt"
+    },
+    {
+      "name": "電機工程學系",
+      "college": "資電學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/113312921.pdf",
+      "requirementsTextFile": "113312921.txt"
+    },
+    {
+      "name": "資訊工程學系",
+      "college": "資電學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/208503716.pdf",
+      "requirementsTextFile": "208503716.txt"
+    },
+    {
+      "name": "通訊工程學系",
+      "college": "資電學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/213645818.pdf",
+      "requirementsTextFile": "213645818.txt"
+    },
+    {
+      "name": "大氣科學學系",
+      "college": "地球學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/413166411.pdf",
+      "requirementsTextFile": "413166411.txt"
+    },
+    {
+      "name": "地球科學學系",
+      "college": "地球學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/248678835.pdf",
+      "requirementsTextFile": "248678835.txt"
+    },
+    {
+      "name": "太空科學與工程學系",
+      "college": "地球學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/658642184.pdf",
+      "requirementsTextFile": "658642184.txt"
+    },
+    {
+      "name": "地球科學學院院學士班",
+      "college": "地球學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/668963289.pdf",
+      "requirementsTextFile": "668963289.txt"
+    },
+    {
+      "name": "客家語文暨社會科學學系-政䇿組",
+      "college": "客家院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/615521313.pdf",
+      "requirementsTextFile": "615521313.txt"
+    },
+    {
+      "name": "客家語文暨社會科學學系-語傳組",
+      "college": "客家院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/300766250.pdf",
+      "requirementsTextFile": "300766250.txt"
+    },
+    {
+      "name": "客家語文暨社會科學學-碩士班",
+      "college": "客家院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/303361471.pdf",
+      "requirementsTextFile": "303361471.txt"
+    },
+    {
+      "name": "法律與政府研究所",
+      "college": "客家院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/802855055.pdf",
+      "requirementsTextFile": "802855055.txt"
+    },
+    {
+      "name": "生命科學系",
+      "college": "生醫理工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/838560417.pdf",
+      "requirementsTextFile": "838560417.txt"
+    },
+    {
+      "name": "生醫科學與工程學系",
+      "college": "生醫理工學院",
+      "requirementsUrl": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/542626164.pdf",
+      "requirementsTextFile": "542626164.txt"
+    }
+  ],
+  "documents": {
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/113312921.pdf": {
+      "file": "113312921.txt",
+      "pages": 1,
+      "extractedCharacters": 380,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/152512695.pdf": {
+      "file": "152512695.txt",
+      "pages": 1,
+      "extractedCharacters": 357,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/205594629.pdf": {
+      "file": "205594629.txt",
+      "pages": 1,
+      "extractedCharacters": 821,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/208503716.pdf": {
+      "file": "208503716.txt",
+      "pages": 1,
+      "extractedCharacters": 408,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/213645818.pdf": {
+      "file": "213645818.txt",
+      "pages": 1,
+      "extractedCharacters": 420,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/248678835.pdf": {
+      "file": "248678835.txt",
+      "pages": 1,
+      "extractedCharacters": 612,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/278805965.pdf": {
+      "file": "278805965.txt",
+      "pages": 1,
+      "extractedCharacters": 600,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/299684187.pdf": {
+      "file": "299684187.txt",
+      "pages": 1,
+      "extractedCharacters": 827,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/300766250.pdf": {
+      "file": "300766250.txt",
+      "pages": 1,
+      "extractedCharacters": 722,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/303361471.pdf": {
+      "file": "303361471.txt",
+      "pages": 1,
+      "extractedCharacters": 783,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/398181145.pdf": {
+      "file": "398181145.txt",
+      "pages": 1,
+      "extractedCharacters": 850,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/413166411.pdf": {
+      "file": "413166411.txt",
+      "pages": 1,
+      "extractedCharacters": 546,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/413597157.pdf": {
+      "file": "413597157.txt",
+      "pages": 1,
+      "extractedCharacters": 754,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/439615423.pdf": {
+      "file": "439615423.txt",
+      "pages": 1,
+      "extractedCharacters": 420,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/455412661.pdf": {
+      "file": "455412661.txt",
+      "pages": 1,
+      "extractedCharacters": 473,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/458951452.pdf": {
+      "file": "458951452.txt",
+      "pages": 1,
+      "extractedCharacters": 483,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/475602002.pdf": {
+      "file": "475602002.txt",
+      "pages": 1,
+      "extractedCharacters": 1353,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/519857473.pdf": {
+      "file": "519857473.txt",
+      "pages": 1,
+      "extractedCharacters": 818,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/542626164.pdf": {
+      "file": "542626164.txt",
+      "pages": 1,
+      "extractedCharacters": 846,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/548723746.pdf": {
+      "file": "548723746.txt",
+      "pages": 1,
+      "extractedCharacters": 472,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/615521313.pdf": {
+      "file": "615521313.txt",
+      "pages": 1,
+      "extractedCharacters": 738,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/625374061.pdf": {
+      "file": "625374061.txt",
+      "pages": 2,
+      "extractedCharacters": 1469,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/658642184.pdf": {
+      "file": "658642184.txt",
+      "pages": 1,
+      "extractedCharacters": 393,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/668963289.pdf": {
+      "file": "668963289.txt",
+      "pages": 1,
+      "extractedCharacters": 452,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/800004054.pdf": {
+      "file": "800004054.txt",
+      "pages": 1,
+      "extractedCharacters": 425,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/802855055.pdf": {
+      "file": "802855055.txt",
+      "pages": 1,
+      "extractedCharacters": 763,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/838560417.pdf": {
+      "file": "838560417.txt",
+      "pages": 1,
+      "extractedCharacters": 629,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/880068827.pdf": {
+      "file": "880068827.txt",
+      "pages": 1,
+      "extractedCharacters": 564,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/911326338.pdf": {
+      "file": "911326338.txt",
+      "pages": 1,
+      "extractedCharacters": 849,
+      "textExtracted": true
+    },
+    "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/311/916259766.pdf": {
+      "file": "916259766.txt",
+      "pages": 1,
+      "extractedCharacters": 497,
+      "textExtracted": true
+    }
+  }
+}

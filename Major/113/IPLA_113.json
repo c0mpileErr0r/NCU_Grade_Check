@@ -1,0 +1,918 @@
+{
+  "schemaVersion": "1.0",
+  "abbreviation": "IPLA",
+  "academicYear": 113,
+  "unitName": "文學院學士班",
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/237/707771203.pdf",
+    "downloadedSourceName": "707771203.pdf",
+    "stagedPdfFile": "AR_113.pdf",
+    "pdfRemovedAfterJsonCreation": true,
+    "pageCount": 3
+  },
+  "extraction": {
+    "method": "pdfplumber text and table extraction",
+    "status": "text_extracted"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "文學院學士班應修科目表（113學年度入學新生適用）\n學分數\n科目 課名及課號 第一學年 第二學年 第三學年 第四學年\n上 下 上 下 上 下 上 下\n國文 5\n共 外文 3 3\n同\n體育課程 0 0 0 0 0\n必\n修 服務學習課程 0 0\n通識課程(含核心必修、選修科目) 14\n哲學概論 PD1101 3\n基 史學導論 HI1901 3\n12\n礎\n學 藝術與視覺文化導論 AR1001 3\n課\n分\n程 影像與敘事分析 IL1003 3\n人文與科技發展 IL1002 3\n專 45 哲思方法PD2203 3\n業 學\n中國哲學當代詮釋 PD2303 3\n課 分\n程 中國思想史 PD2304 3\n形上學 PD2202 3\n「哲 科技、藝術與社會導論 IL2601 3\n學思\n西方哲學史 PD4401 3\n維與\n經典 當代西方思潮 PD4402 3\n詮 倫理學與實踐哲學 PD4203 3\n釋」\n現象學與詮釋學 PD6606 3\n主修\n課群 中國哲學經典詮釋 PD6360 3\n西方哲學經典詮釋 PD6610 3\n宗教哲學與生命教育 PD5150 3\n人文應用專題：哲學裡的實境遊戲 PD4101 3\n兒童哲學 PD6140 3\n台灣近代史 HI2901 3\n東亞區域史 HI2902 3\n中國近現代史 HI2903 3\n中國的身體與醫藥文化史 HI2904 3\n「知 中國思想史 PD2304 3\n識傳\n科技、藝術與社會導論 IL2601 3\n統與\n歷史 數位人文與歷史學 HI4902 3\n應 博物館歷史學 HI4904 3\n用」\n影視史學 HI4905 3\n主修\n課群 歷史導覽 HI4906 3\n臺灣社會經濟史 HI4908 3\n12-4-1",
+      "tables": [
+        [
+          [
+            "文學院學士班應修科目表（113學年度入學新生適用）",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "科目",
+            "課名及課號",
+            null,
+            null,
+            "學分數",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            "第一學年",
+            null,
+            "第二學年",
+            null,
+            "第三學年",
+            null,
+            "第四學年",
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下"
+          ],
+          [
+            "共\n同\n必\n修",
+            "國文",
+            null,
+            null,
+            "5",
+            null,
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "外文",
+            null,
+            null,
+            "3",
+            "3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "體育課程",
+            null,
+            null,
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "",
+            "",
+            ""
+          ],
+          [
+            null,
+            "服務學習課程",
+            null,
+            null,
+            "0",
+            "0",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "通識課程(含核心必修、選修科目)",
+            null,
+            null,
+            "14",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "基\n礎\n課\n程",
+            "12\n學\n分",
+            "哲學概論 PD1101",
+            null,
+            "3",
+            null,
+            "",
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "史學導論 HI1901",
+            null,
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "藝術與視覺文化導論 AR1001",
+            null,
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "影像與敘事分析 IL1003",
+            null,
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "人文與科技發展 IL1002",
+            null,
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "「哲\n學思\n維與\n經典\n詮\n釋」\n主修\n課群",
+            "哲思方法PD2203",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國哲學當代詮釋 PD2303",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國思想史 PD2304",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "形上學 PD2202",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "科技、藝術與社會導論 IL2601",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "西方哲學史 PD4401",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "當代西方思潮 PD4402",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "倫理學與實踐哲學 PD4203",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "現象學與詮釋學 PD6606",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國哲學經典詮釋 PD6360",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "西方哲學經典詮釋 PD6610",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "宗教哲學與生命教育 PD5150",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：哲學裡的實境遊戲 PD4101",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "兒童哲學 PD6140",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "台灣近代史 HI2901",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "東亞區域史 HI2902",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國近現代史 HI2903",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國的身體與醫藥文化史 HI2904",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "中國思想史 PD2304",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "科技、藝術與社會導論 IL2601",
+            "3",
+            null,
+            null,
+            null,
+            "",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "數位人文與歷史學 HI4902",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "博物館歷史學 HI4904",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "影視史學 HI4905",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "歷史導覽 HI4906",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null,
+            "臺灣社會經濟史 HI4908",
+            "",
+            null,
+            null,
+            null,
+            "3",
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 2,
+      "text": "專 45\n業 學\n課 分\n程\n「知\n識傳\n統與\n歷史\n應\n用」\n主修\n課群\n近代臺灣與東亞專題HI6010 3\n公眾史學的理論與實作 HI6058 3\n人文應用專題：歷史學微策展 HI4909 3\n中國美術史 AR1002 3\n東亞藝術研究入門 AR2001 3\n近代西方藝術 AR2002 3\n明清藝術 AR2003 3\n攝影與文化 AR2004 3\n「藝\n術與 科技、藝術與社會導論 IL2601 3\n視覺\n亞洲藝術專題 AR4001 3\n文\n藝術與社會 AR4002 3\n化」\n主修 亞洲藝術交流與比較 AR4003 3\n課群\n當代藝術思潮 AR4004 3\n藝術的跨域實驗 AR4005 3\n藝術理論與批評 AR4006 3\n人文應用專題：美術館歷史與實務 AR4007 3\n人文應用專題：展覽策畫 AR4008 3\n臺灣電影 IL2401 3\n電影史 IL2402 3\n世界電影 IL2403 3\n華語電影與文學 CL2068 3\n影像敘事、感知與視覺文化FR2052 3\n「影\n經典改寫與新編 CL3137 3\n像與\n敘 文學與劇場 EL2084 3\n事」 法語國家電影與文化FR4068 3\n主修\n動態影像拍攝剪輯 IL4401 3\n課群\n電影、科技與未來想像 IL4402 3\n電影研究專題 IL4405 3\n影視史學 HI4905 3\n人文應用專題：電影策展 IL4406 3\n人文應用專題：電影行銷實務 IL4407 3\n人文應用專題：哲學裡的實境遊戲 PD4101 3\n人文應用專題：歷史學微策展 HI4909 3\n應\n6\n用 人文應用專題：美術館歷史與實務 AR4007 3\n學\n課 人文應用專題：展覽策畫 AR4008 3\n分\n程\n人文應用專題：電影策展 IL4406 3\n人文應用專題：電影行銷實務 IL4407 3\n備 一、共同必修\n(一) 共同必修課程選修規定及應注意事項參見本校相關辦法。\n(二) 本班學生必修之外文課程可修習下列任一類課程：\n註 1. 「大一英文」人文社會課群6學分。\n12-4-2",
+      "tables": [
+        [
+          [
+            null,
+            null,
+            null,
+            "近代臺灣與東亞專題HI6010",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "公眾史學的理論與實作 HI6058",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：歷史學微策展 HI4909",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "「藝\n術與\n視覺\n文\n化」\n主修\n課群",
+            "中國美術史 AR1002",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "東亞藝術研究入門 AR2001",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "近代西方藝術 AR2002",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "明清藝術 AR2003",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "攝影與文化 AR2004",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "科技、藝術與社會導論 IL2601",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "亞洲藝術專題 AR4001",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "藝術與社會 AR4002",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "亞洲藝術交流與比較 AR4003",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "當代藝術思潮 AR4004",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "藝術的跨域實驗 AR4005",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "藝術理論與批評 AR4006",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：美術館歷史與實務 AR4007",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：展覽策畫 AR4008",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "「影\n像與\n敘\n事」\n主修\n課群",
+            "臺灣電影 IL2401",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "電影史 IL2402",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "世界電影 IL2403",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "華語電影與文學 CL2068",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "影像敘事、感知與視覺文化FR2052",
+            "3",
+            ""
+          ],
+          [
+            null,
+            null,
+            null,
+            "經典改寫與新編 CL3137",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "文學與劇場 EL2084",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "法語國家電影與文化FR4068",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "動態影像拍攝剪輯 IL4401",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "電影、科技與未來想像 IL4402",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "電影研究專題 IL4405",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "影視史學 HI4905",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：電影策展 IL4406",
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            null,
+            "人文應用專題：電影行銷實務 IL4407",
+            "",
+            "3"
+          ],
+          [
+            "應\n用\n課\n程",
+            "6\n學\n分",
+            "人文應用專題：哲學裡的實境遊戲 PD4101",
+            null,
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "人文應用專題：歷史學微策展 HI4909",
+            null,
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "人文應用專題：美術館歷史與實務 AR4007",
+            null,
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "人文應用專題：展覽策畫 AR4008",
+            null,
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "人文應用專題：電影策展 IL4406",
+            null,
+            "",
+            "3"
+          ],
+          [
+            null,
+            null,
+            "人文應用專題：電影行銷實務 IL4407",
+            null,
+            "",
+            "3"
+          ]
+        ]
+      ]
+    },
+    {
+      "page": 3,
+      "text": "2. 英文系開設之其他英文課程6學分（不含本學士班專業課群內開授之課程）。\n3. 語言中心開設或認定之初級第二外語課程，但同一外語課程必須修滿6學分。\n(三) 選修「進修英文」取得之學分，不列入本班之畢業學分總數。\n(四)通識核心必修四大領域中至少須修習一個領域。\n二、班訂應修\n(一) 最低畢業學分數為128學分。\n(二) 基礎課程至少選修並通過12學分。\n(三) 應用課程之「人文應用專題」至少選修並通過6學分。\n(四) 專業課程至少選修 45 學分，任一主修課群修滿 27 學分（含該課群基礎課程）者\n，畢業證書加註該主修課群專長領域（以兩個專長領域為限）：\n1. 「哲學思維與經典詮釋」主修課群：哲學 Philosophy\n2. 「知識傳統與歷史應用」主修課群：歷史 History\n3. 「藝術與視覺文化」主修課群：藝術史 Art History\n4. 「影像與敘事」主修課群：影像與敘事 Image and Narrative\n三、學分採計：\n(一) 其他(不在表列之)哲學研究所課程(課號PD)，得採計為「哲學思維與經典詮釋」主修\n課群學分。\n(二) 其他(不在表列之)歷史研究所課程(課號HI)，得採計為「知識傳統與歷史應用」主修\n課群學分。\n(三) 「藝術史實務第二專長」及其他（不在表列之）藝術學研究所課程(課號AR)，得採計\n為「藝術與視覺文化」主修課群學分。\n(四) 其他(不在表列之)中文系、英文系、法文系相關課程，經班主任同意後，得採計為\n「影像與敘事」主修課群學分。\n(五)本班、文學院各系所及通識教育中心開設之課程，課名中凡有「電影研究專題」或\n「電影研究」或「電影專題」者，得採計為「影像與敘事」主修課群學分。\n(六) 經班主任認可者之校內外大學部及研究所課程，得採計指定之專業課程或應用課程\n學分。\n(七) 專業課程之科目名稱相同者，不得跨主修課群重複採計。\n12-4-3",
+      "tables": []
+    }
+  ],
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5
+    },
+    {
+      "name": "外文",
+      "credits": 6
+    },
+    {
+      "name": "通識課程（含核心必修與通識選修）",
+      "credits": 14,
+      "notes": [
+        "共14學分，包含核心必修與通識選修，涵蓋人文與思想、自然科學、應用科學、社會思潮與現象四大領域。",
+        "核心必修至少須修習1個領域（依各學系規定）；核心必修超修學分可抵通識選修，通識選修不得抵核心必修。",
+        "通識選修建議跨領域選課：理工、地科、資電、生醫學院優先選修人文與思想、社會思潮與現象；文、管理、客家學院優先選修自然科學、應用科學。",
+        "自主學習微課程通過後，至多計入通識選修2學分。"
+      ]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "requiredSemesters": 5,
+      "notes": [
+        "必修5學期，0學分。"
+      ]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "requiredSemesters": 2,
+      "notes": [
+        "必修2學期，課號不得重複，0學分。"
+      ]
+    }
+  ]
+}

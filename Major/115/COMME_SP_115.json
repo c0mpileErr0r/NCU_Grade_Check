@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "1.0",
+  "abbreviation": "COMME_SP",
+  "academicYear": 115,
+  "unitName": "通訊工程專長",
+  "source": {
+    "url": "https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/419/130852954.pdf",
+    "pdfFile": "CO_115_02.pdf",
+    "pageCount": 1
+  },
+  "extraction": {
+    "method": "pdfplumber text and table extraction",
+    "status": "text_extracted"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "資訊電機學院學士班 通訊工程 專長領域應修科目表(115學年度入學新生適用-附表三)\n學分數\n科目 課名及課號 第一學年 第二學年 第三學年 第四學年\n上 下 上 下 上 下 上 下\n機率/機率/機率與統計\n3\nCO3003/EE4020/CE2006\n訊號與系統/信號與系統\n3\nCO3004/EE3009\n電路學I/電路學I EE2002 /\n3(已列為院訂必選)\nCO2001\n工程數學-複變函數/工程數\n3\n學-複變 CO2013/EE2030\n通訊原理I/通訊原理\n必修學分 3\nCO3007/EE3004\n(26)\n通訊原理II/通訊系統\n3\nCO3008/EE4013\n通訊實驗I CO3001 1\n通訊實驗II CO3002 1\n工程數學-微分方程/工程數\n學-微分方程/工程數學 3(已列為院訂必選)\nEE1010/CO2011/CE1006\n電子學I CO2005/EE2001 3\n1.選擇本專長領域者，應修習並通過必修26學分、資通訊與電通訊實驗群組Δ課程至少6學分，電機、通訊課程\n流程中*記號課程至少12學分，及資電學院開授課程15學分(不包括前述實驗群組的6學分，及*記號課程的12學\n備註\n分)。\n2. *記號課程(必選12學分)，課程詳見電機系及通訊系課程列表。\n12-22-3",
+      "tables": [
+        [
+          [
+            "資訊電機學院學士班 通訊工程 專長領域應修科目表(115學年度入學新生適用-附表三)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            "科目",
+            "課名及課號",
+            "學分數",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "第一學年",
+            null,
+            "第二學年",
+            null,
+            "第三學年",
+            null,
+            "第四學年",
+            null
+          ],
+          [
+            null,
+            null,
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下",
+            "上",
+            "下"
+          ],
+          [
+            "必修學分\n(26)",
+            "機率/機率/機率與統計\nCO3003/EE4020/CE2006",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "訊號與系統/信號與系統\nCO3004/EE3009",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電路學I/電路學I EE2002 /\nCO2001",
+            "3(已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "工程數學-複變函數/工程數\n學-複變 CO2013/EE2030",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "通訊原理I/通訊原理\nCO3007/EE3004",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "通訊原理II/通訊系統\nCO3008/EE4013",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "通訊實驗I CO3001",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "通訊實驗II CO3002",
+            "1",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "工程數學-微分方程/工程數\n學-微分方程/工程數學\nEE1010/CO2011/CE1006",
+            "3(已列為院訂必選)",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "電子學I CO2005/EE2001",
+            "3",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "1.選擇本專長領域者，應修習並通過必修26學分、資通訊與電通訊實驗群組Δ課程至少6學分，電機、通訊課程\n流程中*記號課程至少12學分，及資電學院開授課程15學分(不包括前述實驗群組的6學分，及*記號課程的12學\n分)。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            "2. *記號課程(必選12學分)，課程詳見電機系及通訊系課程列表。",
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        ]
+      ]
+    }
+  ],
+  "commonRequirements": [
+    {
+      "name": "國文",
+      "credits": 5
+    },
+    {
+      "name": "外文",
+      "credits": 6
+    },
+    {
+      "name": "通識課程（含核心必修與通識選修）",
+      "credits": 14,
+      "notes": [
+        "共14學分，包含核心必修與通識選修，涵蓋人文與思想、自然科學、應用科學、社會思潮與現象四大領域。",
+        "核心必修至少須修習1個領域（依各學系規定）；核心必修超修學分可抵通識選修，通識選修不得抵核心必修。",
+        "通識選修建議跨領域選課：理工、地科、資電、生醫學院優先選修人文與思想、社會思潮與現象；文、管理、客家學院優先選修自然科學、應用科學。",
+        "自主學習微課程通過後，至多計入通識選修2學分。"
+      ]
+    },
+    {
+      "name": "體育課程",
+      "credits": 0,
+      "requiredSemesters": 5,
+      "notes": [
+        "必修5學期，0學分。"
+      ]
+    },
+    {
+      "name": "服務學習課程",
+      "credits": 0,
+      "requiredSemesters": 2,
+      "notes": [
+        "必修2學期，課號不得重複，0學分。"
+      ]
+    }
+  ]
+}

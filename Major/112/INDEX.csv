@@ -1,0 +1,48 @@
+﻿jsonFile,abbreviation,pageLabel,documentTitle,sourceUrl,sourcePdfName,coursePrefix,prefixBasis,pageCount,conversionStatus,pdfDeletedAfterVerification
+CL_112.json,CL,中國文學系[1131225修訂版],文學院 中國文學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/435027882.pdf,CL_112.pdf,CL,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+ENG_112.json,ENG,英美語文學系,文學院 英美語文學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/164990869.pdf,EL_112.pdf,EL,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+FLL_112.json,FLL,法國語文學系,文學院 法國語文學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/549753011.pdf,FR_112.pdf,FR,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+IPLA_112.json,IPLA,文學院學士班[1121227修訂版],112.11.22文學院學士班課程委員會議修正通過,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/349304031.pdf,AR_112.pdf,AR,課號英文字首（文件內出現次數最多）,3,text_extracted,yes
+MATH_MS_112.json,MATH_MS,數學系(數學科學組)[1120927修訂版],理學院 數學系應修科目表（112學年度入學新生適用）- 數學科學組,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/844846061.pdf,MA_112_01.pdf,MA,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+MATH_SCDS_112.json,MATH_SCDS,數學系(計算與資料科學組),理學院 數學系應修科目表（112學年度入學新生適用）- 計算與資料科學組,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/751740702.pdf,MA_112_02.pdf,MA,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+PHYS_112.json,PHYS,物理學系[1140604修訂版],理學院 物理學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/835392490.pdf,PH_112_01.pdf,PH,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+CHEM_112.json,CHEM,化學學系,理學院 化學學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/862133061.pdf,CM_112_01.pdf,CM,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+OP_112.json,OP,光電科學與工程領域專長,理學院 光電科學與工程學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/160900004.pdf,OS_112_01.pdf,OS,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+JSP_112.json,JSP,理學院學士班[1150930修訂版],理學院 理學院學士班應修科目表(112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/828720739.pdf,MT_112.pdf,MT,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+MATH_SP_112.json,MATH_SP,數學領域專長[1130605修訂版],理學院 理學院學士班數學領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/358619481.pdf,MA_112_03.pdf,MA,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+PHYS_SP_112.json,PHYS_SP,物理領域專長[1150930修訂版],理學院 理學院學士班物理領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/771248344.pdf,PH_112_02.pdf,PH,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+CHEM_SP_112.json,CHEM_SP,化學領域專長[1150610修訂版],理學院 理學院學士班化學領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/212046596.pdf,CM_112_02.pdf,CM,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+OP_SP_112.json,OP_SP,光電科學與工程領域專長,理學院 理學院學士班光電領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/763388020.pdf,OS_112_02.pdf,OS,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+LS_SP_112.json,LS_SP,生命科學領域專長,理學院 理學院學士班生命科學領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/453348472.pdf,LS_112_01.pdf,LS,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+BSE_SP_112.json,BSE_SP,生醫領域專長[1140305修訂版],理學院 理學院學士班生醫領域應修科目表,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/486002954.pdf,BM_112_01.pdf,BM,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+CE_112.json,CE,土木工程學系[1150311修訂版],工學院 土木工程學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/889241820.pdf,CI_112_01.pdf,CI,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+ME_OM_112.json,ME_OM,機械工程學系(光機電工程組)[1150311修訂版],工學院 機械工程學系應修科目表(光機電工程組)112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/246150052.pdf,ME_112_01.pdf,ME,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+ME_AMPM_112.json,ME_AMPM,機械工程學系(先進材料與精密製造組)[1150311修訂版],工學院機械工程學系應修科目表(先進材料與精密製造組)112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/904344212.pdf,ME_112_02.pdf,ME,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+ME_DA_112.json,ME_DA,機械工程學系(設計與分析組)[1150311修訂版],工學院 機械工程學系應修科目表(設計與分析組）112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/422433344.pdf,ME_112_03.pdf,ME,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+ME_CM_112.json,ME_CM,機械工程學系課程地圖[1150930修訂版],領域課程,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/228730474.pdf,ME_112_04.pdf,ME,系所名稱推定,1,text_extracted,yes
+CME_112.json,CME,化學工程與材料工程學系[1121227修訂版],工學院 化學工程與材料工程學系應修科目表(112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/418335267.pdf,CH_112_01.pdf,CH,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+IPE_112.json,IPE,工學院學士班[1150930修訂版],工學院學士班應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/649274719.pdf,EI_112.pdf,EI,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+IM_SP_112.json,IM_SP,智慧機械專長[1130605修訂版],工學院學士班 智慧機械 專長領域應修科目表(112學年度入學新生適用-附表1）追溯,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/356981963.pdf,ME_112_05.pdf,ME,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+EM_SP_112.json,EM_SP,能源材料專長,工學院學士班 能源材料 專長領域應修科目表(112學年度入學新生適用-附表2）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/439182680.pdf,CH_112_02.pdf,CH,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+SDP_SP_112.json,SDP_SP,永續防災專長,工學院學士班 永續防災 專長領域應修科目表(112學年度入學新生適用-附表3）追溯,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/198166357.pdf,CI_112_02.pdf,CI,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+GT_SP_112.json,GT_SP,綠色科技專長,工學院學士班 綠色科技 專長領域應修科目表(112學年度入學新生適用-附表4）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/873001490.pdf,CH_112_03.pdf,CH,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+BA_112.json,BA,企業管理學系,管理學院 企業管理學系應修科目表 112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/160415659.pdf,BA_112.pdf,BA,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+IM_112.json,IM,資訊管理學系[1120927修訂版],管理學院 資訊管理學系應修科目表 112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/707832120.pdf,IM_112.pdf,IM,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+FIN_112.json,FIN,財務金融學系,管理學院 財務金融學系應修科目表 112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/691151336.pdf,FM_112.pdf,FM,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+ECON_112.json,ECON,經濟學系,管理學院 經濟學系應修科目表 112學年度入學新生適用,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/178355815.pdf,EC_112.pdf,EC,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+EECS_EQ_112.json,EECS_EQ,資電學院各系等同課程對照表,領域課程,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/601075187.pdf,EECS_112.pdf,EECS,系所名稱推定,1,text_extracted,yes
+EE_112.json,EE,電機工程學系(含課程流程表),資訊電機學院 電機工程學系(112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/356634218.pdf,EE_112_01.pdf,EE,課號英文字首（文件內出現次數最多）,6,text_extracted,yes
+CSIE_112.json,CSIE,資訊工程學系,資訊電機學院 資訊工程學系(112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/656880245.pdf,CE_112_01.pdf,CE,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+COMME_112.json,COMME,通訊工程學系(含課程流程表),資訊電機學院 通訊工程學系 (112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/881126832.pdf,EE_112_02.pdf,EE,課號英文字首（文件內出現次數最多）,6,text_extracted,yes
+IP_EECS_112.json,IP_EECS,資訊電機學院學士班,資訊電機學院學士班應修科目表(112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/330/211884090.pdf,CE_112_02.pdf,CE,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+EE_SP_112.json,EE_SP,電機工程專長,資訊電機學院學士班 電機工程 專長領域應修科目表(112學年度入學新生適用-附表一),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/602592706.pdf,EE_112_03.pdf,EE,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+CSIE_SP_112.json,CSIE_SP,資訊工程專長,資訊電機學院學士班 資訊工程 專長領域應修科目表(112學年度入學新生適用-附表二),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/428581534.pdf,CE_112_03.pdf,CE,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+COMME_SP_112.json,COMME_SP,通訊工程專長,資訊電機學院學士班 通訊工程 專長領域應修科目表(112學年度入學新生適用-附表三),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/619214059.pdf,CO_112.pdf,CO,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+NE_SP_112.json,NE_SP,網路工程專長,資訊電機學院學士班 網路工程 專長領域應修科目表(112學年度入學新生適用-附表四),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/609456319.pdf,CE_112_04.pdf,CE,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+AS_112.json,AS,大氣科學學系[1130605修訂版],地球科學學院 大氣科學學系應修科目表 (112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/124974435.pdf,AP_112.pdf,AP,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+ES_112.json,ES,地球科學學系[1131225修訂版],地球科學學院 地球科學學系應修科目表 (112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/825747022.pdf,GP_112_01.pdf,GP,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+SSE_112.json,SSE,太空科學與工程學系,地球科學學院 太空科學與工程學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/122146568.pdf,SS_112.pdf,SS,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+BPES_112.json,BPES,地科院學士班(含課號對照表),地球科學學院 院學士班 (112學年度入學新生適用),https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/830151671.pdf,GP_112_02.pdf,GP,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+HLSS_112.json,HLSS,客家語文暨社會科學學系[1131225修訂版],客家學院 客家語文暨社會科學學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/381715193.pdf,HK_112.pdf,HK,課號英文字首（文件內出現次數最多）,1,text_extracted,yes
+LS_112.json,LS,生命科學系[1121227修訂版],生醫理工學院 生命科學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/353621416.pdf,LS_112_02.pdf,LS,課號英文字首（文件內出現次數最多）,2,text_extracted,yes
+BSE_112.json,BSE,生醫科學與工程學系[1131225修訂版],生醫理工學院 生醫科學與工程學系應修科目表（112學年度入學新生適用）,https://pdc.adm.ncu.edu.tw/static/file/19/1019/img/331/820320518.pdf,BM_112_02.pdf,BM,課號英文字首（文件內出現次數最多）,2,text_extracted,yes

@@ -1,0 +1,776 @@
+{
+  "university": "國立中央大學",
+  "academicYear": 115,
+  "retrieved": "2026-12-07",
+  "sourcePage": "https://course.ncu.edu.tw/p/412-1014-2059.php?Lang=zh-tw",
+  "programCount": 44,
+  "uniqueRuleDocumentCount": 40,
+  "programs": [
+    {
+      "name": "「人工智慧探索應用」學分學程",
+      "unit": "臺灣大專院校人工智慧學程聯盟TAICA",
+      "programUrl": "https://sites.google.com/view/taica-ncu",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "校內AI學程委員會",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_72-75.pdf",
+      "selectionRulesTextFile": "text/115_72-75.txt"
+    },
+    {
+      "name": "「人工智慧工業應用」學分學程",
+      "unit": "臺灣大專院校人工智慧學程聯盟TAICA",
+      "programUrl": "https://sites.google.com/view/taica-ncu",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "校內AI學程委員會",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_72-75.pdf",
+      "selectionRulesTextFile": "text/115_72-75.txt"
+    },
+    {
+      "name": "「人工智慧自然語言技術」學分學程",
+      "unit": "臺灣大專院校人工智慧學程聯盟TAICA",
+      "programUrl": "https://sites.google.com/view/taica-ncu",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "校內AI學程委員會",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_72-75.pdf",
+      "selectionRulesTextFile": "text/115_72-75.txt"
+    },
+    {
+      "name": "「人工智慧視覺技術應用」學分學程",
+      "unit": "臺灣大專院校人工智慧學程聯盟TAICA",
+      "programUrl": "https://sites.google.com/view/taica-ncu",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "校內AI學程委員會",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_72-75.pdf",
+      "selectionRulesTextFile": "text/115_72-75.txt"
+    },
+    {
+      "name": "「人工智慧資訊安全技術」學分學程",
+      "unit": "臺灣大專院校人工智慧學程聯盟TAICA",
+      "programUrl": "https://sites.google.com/view/taica-ncu",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "校內AI學程委員會",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_72-75.pdf",
+      "selectionRulesTextFile": "text/115_72-75.txt"
+    },
+    {
+      "name": "「前瞻半導體」學分學程",
+      "unit": "教務處",
+      "programUrl": "https://course.ncu.edu.tw/p/412-1014-2515.php?Lang=zh-tw#ncu-semiconductor",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_77.pdf",
+      "applicationUnit": "教務處課務組",
+      "contact": "課務組組長",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_77.pdf",
+      "selectionRulesTextFile": "text/115_77.txt"
+    },
+    {
+      "name": "「天文」學分學程",
+      "unit": "理學院",
+      "programUrl": "https://www.astro.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_24.pdf",
+      "applicationUnit": "天文所",
+      "contact": "天文所所長",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_24.pdf",
+      "selectionRulesTextFile": "text/115_24.txt"
+    },
+    {
+      "name": "「統計」學分學程",
+      "unit": "理學院",
+      "programUrl": "https://w2.math.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_47.pdf",
+      "applicationUnit": "數學系",
+      "contact": "數學系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_47.pdf",
+      "selectionRulesTextFile": "text/115_47.txt"
+    },
+    {
+      "name": "「量子技術」學分學程",
+      "unit": "理學院",
+      "programUrl": "https://www.science.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_65.pdf",
+      "applicationUnit": "理學院",
+      "contact": "理學院院辦",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_65.pdf",
+      "selectionRulesTextFile": "text/115_65.txt"
+    },
+    {
+      "name": "「企業管理」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://ba.mgt.ncu.edu.tw/coursea.php?tid=5",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_01.pdf",
+      "applicationUnit": "企管系",
+      "contact": "企管系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_01.pdf",
+      "selectionRulesTextFile": "text/115_01.txt"
+    },
+    {
+      "name": "「電子商務(EC)」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://im.mgt.ncu.edu.tw/course/rule",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_34.pdf",
+      "applicationUnit": "資管系",
+      "contact": "資管系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_34.pdf",
+      "selectionRulesTextFile": "text/115_34.txt"
+    },
+    {
+      "name": "「會計」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://fm.mgt.ncu.edu.tw/zh-TW/category/course#2020-03-31%2016:35:33",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_03.pdf",
+      "applicationUnit": "財金系",
+      "contact": "財金系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_03.pdf",
+      "selectionRulesTextFile": "text/115_03.txt"
+    },
+    {
+      "name": "「財務金融」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://fm.mgt.ncu.edu.tw/zh-TW/category/course#2020-03-31%2016:35:33",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_02.pdf",
+      "applicationUnit": "財金系",
+      "contact": "財金系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_02.pdf",
+      "selectionRulesTextFile": "text/115_02.txt"
+    },
+    {
+      "name": "「財務工程」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://fm.mgt.ncu.edu.tw/zh-TW/category/course#2020-03-31%2016:35:33",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_26.pdf",
+      "applicationUnit": "財金系",
+      "contact": "財金系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_26.pdf",
+      "selectionRulesTextFile": "text/115_26.txt"
+    },
+    {
+      "name": "「金融科技」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://fm.mgt.ncu.edu.tw/zh-TW/category/course#2020-03-31%2016:35:33",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_62.pdf",
+      "applicationUnit": "財金系",
+      "contact": "財金系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_62.pdf",
+      "selectionRulesTextFile": "text/115_62.txt"
+    },
+    {
+      "name": "「企業資源規劃」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://erp.mgt.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_14.pdf",
+      "applicationUnit": "ERP中心",
+      "contact": "ERP中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_14.pdf",
+      "selectionRulesTextFile": "text/115_14.txt"
+    },
+    {
+      "name": "「商業智慧與分析」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://erp.mgt.ncu.edu.tw/index/main.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_49.pdf",
+      "applicationUnit": "ERP中心",
+      "contact": "ERP中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_49.pdf",
+      "selectionRulesTextFile": "text/115_49.txt"
+    },
+    {
+      "name": "「社會企業與社會創新」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://sbc.mgt.ncu.edu.tw/teaching/course/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_64.pdf",
+      "applicationUnit": "尤努斯社會企業中心",
+      "contact": "中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_64.pdf",
+      "selectionRulesTextFile": "text/115_64.txt"
+    },
+    {
+      "name": "「影響力衡量與管理」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://aiimm.mgt.ncu.edu.tw/education/program/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_67.pdf",
+      "applicationUnit": "影響力管理與衡量研究中心",
+      "contact": "中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_67.pdf",
+      "selectionRulesTextFile": "text/115_67.txt"
+    },
+    {
+      "name": "「菁英領導elite」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://mgt.ncu.edu.tw/zh-TW/article/news/2023-08-08%2011:06:35",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_69.pdf",
+      "applicationUnit": "管理學院",
+      "contact": "中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_69.pdf",
+      "selectionRulesTextFile": "text/115_69.txt"
+    },
+    {
+      "name": "「EMI 全球視野跨域菁英學程」學分學程",
+      "unit": "管理學院",
+      "programUrl": "https://mgt.ncu.edu.tw/zh-TW/article/news/2026-11-03%2014:30:21",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_85.pdf",
+      "applicationUnit": "管理學院EMI 辦公室",
+      "contact": "管理學院EMI執行長",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_85.pdf",
+      "selectionRulesTextFile": "text/115_85.txt"
+    },
+    {
+      "name": "「創意與創業」學分學程",
+      "unit": "資電學院",
+      "programUrl": "https://www.ceecs.ncu.edu.tw/Course.aspx",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_46.pdf",
+      "applicationUnit": "資電學院",
+      "contact": "資電學院副院長",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_46.pdf",
+      "selectionRulesTextFile": "text/115_46.txt"
+    },
+    {
+      "name": "「巨量資料分析」學分學程",
+      "unit": "資電學院",
+      "programUrl": "https://www.csie.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_51.pdf",
+      "applicationUnit": "資工系",
+      "contact": "資工系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_51.pdf",
+      "selectionRulesTextFile": "text/115_51.txt"
+    },
+    {
+      "name": "「人工智慧技術應用國際」學分學程",
+      "unit": "資電學院",
+      "programUrl": "https://www.csie.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_79.pdf",
+      "applicationUnit": "資工系",
+      "contact": "資工系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_79.pdf",
+      "selectionRulesTextFile": "text/115_79.txt"
+    },
+    {
+      "name": "「大數據國際」學分學程",
+      "unit": "資電學院",
+      "programUrl": "https://www.csie.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_81.pdf",
+      "applicationUnit": "資工系",
+      "contact": "資工系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_81.pdf",
+      "selectionRulesTextFile": "text/115_81.txt"
+    },
+    {
+      "name": "「半導體」國際學分學程",
+      "unit": "資電學院",
+      "programUrl": "https://www2.ee.ncu.edu.tw/approach_table.html?type=1",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_76.pdf",
+      "applicationUnit": "電機系",
+      "contact": "電機系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_76.pdf",
+      "selectionRulesTextFile": "text/115_76.txt"
+    },
+    {
+      "name": "「地球科學資訊」學分學程",
+      "unit": "地科學院",
+      "programUrl": "https://www.gep.ncu.edu.tw/student?f1=4&f2=0",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_19.pdf",
+      "applicationUnit": "地科系",
+      "contact": "地科系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_19.pdf",
+      "selectionRulesTextFile": "text/115_19.txt"
+    },
+    {
+      "name": "「環境地球科學」學分學程",
+      "unit": "地科學院",
+      "programUrl": "https://www.atm.ncu.edu.tw/course_2.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_20.pdf",
+      "applicationUnit": "大氣系",
+      "contact": "大氣系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_20.pdf",
+      "selectionRulesTextFile": "text/115_20.txt"
+    },
+    {
+      "name": "「氣候與環境變遷」學分學程",
+      "unit": "地科學院",
+      "programUrl": "https://www.atm.ncu.edu.tw/course_2.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_48.pdf",
+      "applicationUnit": "大氣系",
+      "contact": "大氣系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_48.pdf",
+      "selectionRulesTextFile": "text/115_48.txt"
+    },
+    {
+      "name": "台灣聯合大學系統「太空科技與工程」學分學程",
+      "unit": "地科學院",
+      "programUrl": "https://www.ss.ncu.edu.tw/STEP.html",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_56.pdf",
+      "applicationUnit": "太空系",
+      "contact": "太空系主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_56.pdf",
+      "selectionRulesTextFile": "text/115_56.txt"
+    },
+    {
+      "name": "「認知神經科學」學分學程",
+      "unit": "生醫理工學院",
+      "programUrl": "https://icn.ncu.edu.tw/5-3-detail.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_50.pdf",
+      "applicationUnit": "認知所",
+      "contact": "認知所所長",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_50.pdf",
+      "selectionRulesTextFile": "text/115_50.txt"
+    },
+    {
+      "name": "「生科職涯」學分學程",
+      "unit": "生醫理工學院",
+      "programUrl": "https://nculs.in.ncu.edu.tw/index.php/Course/more/id/143/cid/15.html",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_68.pdf",
+      "applicationUnit": "生科系",
+      "contact": "生科系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_68.pdf",
+      "selectionRulesTextFile": "text/115_68.txt"
+    },
+    {
+      "name": "「智慧生醫晶片」學分學程",
+      "unit": "生醫理工學院",
+      "programUrl": "https://ncu.edu.tw/dbse/tw/index.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_78.pdf",
+      "applicationUnit": "生醫系",
+      "contact": "生醫系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_78.pdf",
+      "selectionRulesTextFile": "text/115_78.txt"
+    },
+    {
+      "name": "「健康管理師」學分學程",
+      "unit": "生醫理工學院",
+      "programUrl": "https://ncu.edu.tw/dbse/tw/index.php",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_82.pdf",
+      "applicationUnit": "生醫系",
+      "contact": "生醫系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_82.pdf",
+      "selectionRulesTextFile": "text/115_82.txt"
+    },
+    {
+      "name": "「智慧製造」學分學程",
+      "unit": "工學院",
+      "programUrl": "https://www.me.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_66.pdf",
+      "applicationUnit": "機械系",
+      "contact": "機械系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_66.pdf",
+      "selectionRulesTextFile": "text/115_66.txt"
+    },
+    {
+      "name": "「前瞻PCB設備與製造」學分學程",
+      "unit": "工學院",
+      "programUrl": "https://www.me.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_83.pdf",
+      "applicationUnit": "機械系",
+      "contact": "機械系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_83.pdf",
+      "selectionRulesTextFile": "text/115_83.txt"
+    },
+    {
+      "name": "「前瞻PCB材料與製程」學分學程",
+      "unit": "工學院",
+      "programUrl": "https://www.cme.ncu.edu.tw/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_84.pdf",
+      "applicationUnit": "化材系",
+      "contact": "化材系主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_84.pdf",
+      "selectionRulesTextFile": "text/115_84.txt"
+    },
+    {
+      "name": "「跨領域社會參與」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_53.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "呂理德/賴守誠/吳忻怡",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_53.pdf",
+      "selectionRulesTextFile": "text/115_53.txt"
+    },
+    {
+      "name": "「敘事與數位實踐」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_55.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "通識中心主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_55.pdf",
+      "selectionRulesTextFile": "text/115_55.txt"
+    },
+    {
+      "name": "「國際事務」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_57.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "通識中心主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_57.pdf",
+      "selectionRulesTextFile": "text/115_57.txt"
+    },
+    {
+      "name": "「人工智慧跨域應用」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_58_59.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "通識中心主任",
+      "crossUniversityApplication": false,
+      "selectionRulesFile": "rules/115_58_59.pdf",
+      "selectionRulesTextFile": "text/115_58_59.txt"
+    },
+    {
+      "name": "「跨領域榮譽」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_63.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "通識中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_63.pdf",
+      "selectionRulesTextFile": "text/115_63.txt"
+    },
+    {
+      "name": "「法律與政治」學分學程",
+      "unit": "通識中心",
+      "programUrl": "https://cge.ncu.edu.tw/%E5%AD%B8%E5%88%86%E5%AD%B8%E7%A8%8B/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_70.pdf",
+      "applicationUnit": "通識中心",
+      "contact": "通識中心主任",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_70.pdf",
+      "selectionRulesTextFile": "text/115_70.txt"
+    },
+    {
+      "name": "「華語文教學」學分學程",
+      "unit": "語言中心",
+      "programUrl": "https://mandarin.lc.ncu.edu.tw/ChineseLanguageCenter/",
+      "selectionRulesUrl": "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_38.pdf",
+      "applicationUnit": "語言中心",
+      "contact": "李明懿",
+      "crossUniversityApplication": true,
+      "selectionRulesFile": "rules/115_38.pdf",
+      "selectionRulesTextFile": "text/115_38.txt"
+    }
+  ],
+  "documents": {
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_01.pdf": {
+      "file": "rules/115_01.pdf",
+      "textFile": "text/115_01.txt",
+      "pages": 1,
+      "extractedCharacters": 657,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_02.pdf": {
+      "file": "rules/115_02.pdf",
+      "textFile": "text/115_02.txt",
+      "pages": 2,
+      "extractedCharacters": 1339,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_03.pdf": {
+      "file": "rules/115_03.pdf",
+      "textFile": "text/115_03.txt",
+      "pages": 1,
+      "extractedCharacters": 919,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_14.pdf": {
+      "file": "rules/115_14.pdf",
+      "textFile": "text/115_14.txt",
+      "pages": 3,
+      "extractedCharacters": 3756,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_19.pdf": {
+      "file": "rules/115_19.pdf",
+      "textFile": "text/115_19.txt",
+      "pages": 2,
+      "extractedCharacters": 1631,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_20.pdf": {
+      "file": "rules/115_20.pdf",
+      "textFile": "text/115_20.txt",
+      "pages": 2,
+      "extractedCharacters": 1552,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_24.pdf": {
+      "file": "rules/115_24.pdf",
+      "textFile": "text/115_24.txt",
+      "pages": 2,
+      "extractedCharacters": 1241,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_26.pdf": {
+      "file": "rules/115_26.pdf",
+      "textFile": "text/115_26.txt",
+      "pages": 1,
+      "extractedCharacters": 1311,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_34.pdf": {
+      "file": "rules/115_34.pdf",
+      "textFile": "text/115_34.txt",
+      "pages": 1,
+      "extractedCharacters": 1158,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_38.pdf": {
+      "file": "rules/115_38.pdf",
+      "textFile": "text/115_38.txt",
+      "pages": 2,
+      "extractedCharacters": 1594,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_46.pdf": {
+      "file": "rules/115_46.pdf",
+      "textFile": "text/115_46.txt",
+      "pages": 2,
+      "extractedCharacters": 1918,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_47.pdf": {
+      "file": "rules/115_47.pdf",
+      "textFile": "text/115_47.txt",
+      "pages": 1,
+      "extractedCharacters": 990,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_48.pdf": {
+      "file": "rules/115_48.pdf",
+      "textFile": "text/115_48.txt",
+      "pages": 1,
+      "extractedCharacters": 1262,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_49.pdf": {
+      "file": "rules/115_49.pdf",
+      "textFile": "text/115_49.txt",
+      "pages": 3,
+      "extractedCharacters": 2572,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_50.pdf": {
+      "file": "rules/115_50.pdf",
+      "textFile": "text/115_50.txt",
+      "pages": 2,
+      "extractedCharacters": 2427,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_51.pdf": {
+      "file": "rules/115_51.pdf",
+      "textFile": "text/115_51.txt",
+      "pages": 2,
+      "extractedCharacters": 1369,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_53.pdf": {
+      "file": "rules/115_53.pdf",
+      "textFile": "text/115_53.txt",
+      "pages": 2,
+      "extractedCharacters": 1993,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_55.pdf": {
+      "file": "rules/115_55.pdf",
+      "textFile": "text/115_55.txt",
+      "pages": 1,
+      "extractedCharacters": 837,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_56.pdf": {
+      "file": "rules/115_56.pdf",
+      "textFile": "text/115_56.txt",
+      "pages": 1,
+      "extractedCharacters": 1061,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_57.pdf": {
+      "file": "rules/115_57.pdf",
+      "textFile": "text/115_57.txt",
+      "pages": 1,
+      "extractedCharacters": 1092,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_58_59.pdf": {
+      "file": "rules/115_58_59.pdf",
+      "textFile": "text/115_58_59.txt",
+      "pages": 2,
+      "extractedCharacters": 1912,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_62.pdf": {
+      "file": "rules/115_62.pdf",
+      "textFile": "text/115_62.txt",
+      "pages": 2,
+      "extractedCharacters": 1128,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_63.pdf": {
+      "file": "rules/115_63.pdf",
+      "textFile": "text/115_63.txt",
+      "pages": 2,
+      "extractedCharacters": 1632,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_64.pdf": {
+      "file": "rules/115_64.pdf",
+      "textFile": "text/115_64.txt",
+      "pages": 1,
+      "extractedCharacters": 1372,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_65.pdf": {
+      "file": "rules/115_65.pdf",
+      "textFile": "text/115_65.txt",
+      "pages": 2,
+      "extractedCharacters": 1315,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_66.pdf": {
+      "file": "rules/115_66.pdf",
+      "textFile": "text/115_66.txt",
+      "pages": 2,
+      "extractedCharacters": 1564,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_67.pdf": {
+      "file": "rules/115_67.pdf",
+      "textFile": "text/115_67.txt",
+      "pages": 2,
+      "extractedCharacters": 1169,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_68.pdf": {
+      "file": "rules/115_68.pdf",
+      "textFile": "text/115_68.txt",
+      "pages": 3,
+      "extractedCharacters": 2515,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_69.pdf": {
+      "file": "rules/115_69.pdf",
+      "textFile": "text/115_69.txt",
+      "pages": 2,
+      "extractedCharacters": 1381,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_70.pdf": {
+      "file": "rules/115_70.pdf",
+      "textFile": "text/115_70.txt",
+      "pages": 1,
+      "extractedCharacters": 1048,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_72-75.pdf": {
+      "file": "rules/115_72-75.pdf",
+      "textFile": "text/115_72-75.txt",
+      "pages": 4,
+      "extractedCharacters": 3229,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_76.pdf": {
+      "file": "rules/115_76.pdf",
+      "textFile": "text/115_76.txt",
+      "pages": 2,
+      "extractedCharacters": 2344,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_77.pdf": {
+      "file": "rules/115_77.pdf",
+      "textFile": "text/115_77.txt",
+      "pages": 10,
+      "extractedCharacters": 8054,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_78.pdf": {
+      "file": "rules/115_78.pdf",
+      "textFile": "text/115_78.txt",
+      "pages": 1,
+      "extractedCharacters": 683,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_79.pdf": {
+      "file": "rules/115_79.pdf",
+      "textFile": "text/115_79.txt",
+      "pages": 2,
+      "extractedCharacters": 3579,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_81.pdf": {
+      "file": "rules/115_81.pdf",
+      "textFile": "text/115_81.txt",
+      "pages": 2,
+      "extractedCharacters": 3002,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_82.pdf": {
+      "file": "rules/115_82.pdf",
+      "textFile": "text/115_82.txt",
+      "pages": 1,
+      "extractedCharacters": 934,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_83.pdf": {
+      "file": "rules/115_83.pdf",
+      "textFile": "text/115_83.txt",
+      "pages": 7,
+      "extractedCharacters": 5346,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_84.pdf": {
+      "file": "rules/115_84.pdf",
+      "textFile": "text/115_84.txt",
+      "pages": 7,
+      "extractedCharacters": 4996,
+      "textExtracted": true
+    },
+    "https://course.ncu.edu.tw/static/file/14/1014/img/356/115_85.pdf": {
+      "file": "rules/115_85.pdf",
+      "textFile": "text/115_85.txt",
+      "pages": 9,
+      "extractedCharacters": 14785,
+      "textExtracted": true
+    }
+  }
+}
