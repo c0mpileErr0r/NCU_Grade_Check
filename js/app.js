@@ -1,10 +1,10 @@
 import { authService } from './auth.js';
-import { demoRepository } from './data-store.js?v=records-offline-sync-2';
+import { demoRepository } from './data-store.js?v=cloud-user-data-1';
 import { baseCourseCode, isPlannerEligible, loadCourseData } from './course-service.js?v=distribution-eligibility-1';
 import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, requiredCoursesForTerm } from './rule-service.js?v=major-departments-on-demand-1';
 import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-gap-explanations-1';
 import { evaluateDistributionEligibility } from './distribution-service.js?v=distribution-eligibility-1';
-import { parseTranscript, validateRecord } from './records.js?v=tsv-4';
+import { parseTranscript, validateRecord } from './records.js?v=tsv-5';
 import { buildDepartmentOptions, cleanDepartmentName, parseDepartmentSelection, requiresClassSection, standardizeDepartmentSuffix } from './profile-options.js?v=department-name-1';
 import { loadProgramOptions } from './program-service.js';
 import { loadAppliedProgramProgress } from './program-rules.js?v=applied-program-progress-3';
@@ -19,7 +19,7 @@ const weekdays = [{ id: 1, name: '一' }, { id: 2, name: '二' }, { id: 3, name:
 const timetableWeekdays = weekdays.filter((day) => day.id <= 5);
 const periods = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C'];
 const state = {
-  user: null, profile: null, records: [], recordBook: null, importPreview: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', preferences: {}, programs: [],
+  user: null, profile: null, records: [], recordBook: null, importPreview: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', cloudDataError: '', preferences: {}, programs: [],
   programOptions: { minor: [], micro: [], expertise: [], credit: [] },
   page: 'overview', courseData: null, courseError: '', ruleIndex: [], ruleIndexError: '', ruleState: null,
   majorDepartmentsByYear: {}, majorDepartmentErrors: {}, majorDepartmentLoads: new Map(),
@@ -52,10 +52,10 @@ function showLogin() {
 }
 
 function renderStorageMode() {
-  $('#storageMode').textContent = state.cloudRecordsError
+  $('#storageMode').textContent = state.cloudDataError || state.cloudRecordsError
     ? '此瀏覽器已儲存・雲端待同步'
     : state.cloudRecordsSyncing ? '此瀏覽器已儲存・雲端同步中'
-    : state.cloudRecordsConfigured ? '此瀏覽器與雲端同步' : '儲存在此瀏覽器';
+    : state.cloudRecordsConfigured ? '個人資料、修課紀錄與排課偏好可同步雲端' : '資料儲存在此瀏覽器';
 }
 
 async function loadDataForUser() {
@@ -72,6 +72,7 @@ async function loadDataForUser() {
   state.cloudRecordsSyncing = false;
   state.cloudRecordsSyncPending = saved.cloudSyncPending === true;
   state.cloudRecordsError = saved.cloudError ?? '';
+  state.cloudDataError = saved.cloudDataError ?? '';
   renderStorageMode();
   state.preferences = saved.plannerPreferences ?? {};
   state.courseError = storageError;
@@ -594,9 +595,11 @@ async function savePlannerPreferences(showMessage = false) {
   const fixedRecordIds = [...$$('[data-fixed-id]:checked')].map((input) => input.dataset.fixedId);
   const preferences = { ...old, creditLimit, avoidSlots, fixedRecordIds, updatedAt: new Date().toISOString() };
   state.preferences['1152'] = preferences;
-  await demoRepository.savePlannerPreferences(state.user.uid, '1152', preferences);
+  const saved = await demoRepository.savePlannerPreferences(state.user.uid, '1152', preferences);
+  state.cloudDataError = saved.cloudError ?? '';
+  renderStorageMode();
   invalidatePlanResults();
-  if (showMessage) notify('排課條件已儲存');
+  if (showMessage) notify(state.cloudDataError ? '排課條件已儲存於此瀏覽器；雲端同步待確認' : '排課條件已儲存');
 }
 
 function syncRecordBookInBackground(uid, recordBook) {
@@ -793,7 +796,16 @@ async function handleClick(event) {
   if (copyButton) { await copyPlan(Number(copyButton.dataset.copyPlan)); return; }
   if (event.target.closest('#deleteData')) {
     const confirmed = await openConfirmDialog('刪除我的個人資料', '將刪除你的個人資料、修課紀錄與排課偏好，且無法復原。課程和規則資料不受影響。', '確認刪除');
-    if (confirmed) { await demoRepository.deletePersonalData(state.user.uid); state.profile = null; state.records = []; state.preferences = {}; state.plans = null; await refreshRules(); renderAll(); notify('個人資料已刪除'); }
+    if (confirmed) {
+      const result = await demoRepository.deletePersonalData(state.user.uid);
+      state.profile = null; state.records = []; state.recordBook = null; state.preferences = {}; state.plans = null;
+      state.cloudRecordsError = result.cloudError || '';
+      state.cloudDataError = result.cloudError || '';
+      state.cloudRecordsSyncPending = false; state.cloudRecordsSyncing = false;
+      renderStorageMode();
+      await refreshRules(); renderAll();
+      notify(result.cloudDeleted ? '個人資料已刪除' : `本機資料已刪除；${result.cloudError}`);
+    }
   }
 }
 
@@ -889,15 +901,18 @@ async function handleProfileSubmit(event) {
   const departmentName = departmentId === 'OTHER' ? $('#otherDepartmentName').value.trim() : option?.name || cleanDepartmentName(entry?.departmentName) || departmentId;
   if (departmentId === 'OTHER' && !departmentName) { notify('請填寫系所名稱'); $('#otherDepartmentName').focus(); return; }
   const appliedPrograms = state.programs.map((program) => ({ type: program.type, typeName: programTypes[program.type] ?? '學程', name: String(program.name ?? '').trim() }));
+  if (appliedPrograms.length > 100) { notify('已申請學程最多同步 100 項'); return; }
   if (appliedPrograms.some((program) => !program.name)) { notify('請補齊已申請學程名稱，或移除空白欄位'); return; }
   const updated = { departmentId, departmentName, classSection, entryYear, appliedPrograms, updatedAt: new Date().toISOString() };
   try {
-    await demoRepository.saveProfile(state.user.uid, updated);
+    const saved = await demoRepository.saveProfile(state.user.uid, updated);
     state.profile = updated;
+    state.cloudDataError = saved.cloudError ?? '';
+    renderStorageMode();
     invalidatePlanResults();
     await refreshRules();
     renderAll();
-    notify('個人資料已儲存');
+    notify(state.cloudDataError ? '個人資料已儲存於此瀏覽器；雲端同步待確認' : '個人資料已儲存');
   } catch { notify('資料儲存失敗，請稍後重試'); }
 }
 
@@ -912,12 +927,20 @@ function renderAll() {
 document.addEventListener('click', (event) => { handleClick(event).catch((error) => { console.error(error); notify('操作失敗，請重試'); }); });
 document.addEventListener('change', (event) => { handleChange(event).catch((error) => { console.error(error); notify('設定儲存失敗'); }); });
 window.addEventListener('online', () => {
-  if (!state.user || !state.cloudRecordsSyncPending || state.cloudRecordsSyncing) return;
-  state.cloudRecordsSyncing = true;
-  state.cloudRecordsError = '';
-  renderStorageMode();
-  renderRecords();
-  syncRecordBookInBackground(state.user.uid, state.recordBook);
+  if (!state.user) return;
+  const uid = state.user.uid;
+  void demoRepository.syncPendingUserData(uid).then((result) => {
+    if (state.user?.uid !== uid) return;
+    state.cloudDataError = result.cloudError ?? '';
+    renderStorageMode();
+  });
+  if (state.cloudRecordsSyncPending && !state.cloudRecordsSyncing) {
+    state.cloudRecordsSyncing = true;
+    state.cloudRecordsError = '';
+    renderStorageMode();
+    renderRecords();
+    syncRecordBookInBackground(uid, state.recordBook);
+  }
 });
 $('#transcriptText').addEventListener('input', (event) => {
   $('#parseTextButton').disabled = !event.currentTarget.value.trim();

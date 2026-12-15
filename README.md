@@ -24,16 +24,18 @@ python -m http.server 8000
 
 - `Major/` 收錄 112 至 115 入學年度的系所修業規則；只有找到相同入學年度與系所的規則時才會套用，不會自動以其他年度規則代替。
 - 輔系、微學程、學分學程及領域專長清單與規則來源分別收錄於 `Minor/`、`Micro_Program/`、`Credit_Program/` 和 `Fields_of_Specialty/`。各資料目錄的 README 說明其來源與更新方式。
-- 目前排課資料只有 1152 學期。`data/1152/offerings.json` 由 100 份來源文字檔整理，含 1,907 個班次，擷取日期為 2026-12-07。
+- 目前排課資料只有 1152 學期。`data/1152/offerings.json` 由 100 份來源文字檔整理，含 843 個班次，擷取日期為 2026-12-07。
 - 目前的排課預覽會暫時將所有班次視為「開放初選」；這是模擬假設，不代表校方的實際開放狀態。名額不是即時資料，排課結果不保證能選上。
 - 系定及院定必修會依目前可確認的規則優先安排；一般候選會檢查可判讀的分發條件、時段和避開節次。無法判讀或尚未確認的規則、抵免、替代課程及學程擇修條件仍需人工核對，介面可能標示「待確認」。
-- 修課紀錄以貼上文字方式匯入，辨識結果需先檢查再儲存。登入不會驗證校籍；請勿輸入密碼或不必要的敏感個資。
+- 修課紀錄以貼上文字方式匯入，辨識結果需先檢查再儲存。未知課號只會依目前收錄的 1152 學期開課資料判斷；其他學期尚無完整課程目錄。登入不會驗證校籍；請勿輸入密碼或不必要的敏感個資。
 
 ## 資料儲存與 Firebase
 
 預設使用瀏覽器 `localStorage` 儲存登入示範狀態、個人資料、修課紀錄及排課偏好。換瀏覽器或清除網站資料後，這些本機資料不會保留。
 
-若要啟用 Firebase，需在載入 `js/app.js` 前提供 `globalThis.NCU_FIREBASE_CONFIG`，內容包含 Firebase Web App 的 `apiKey`、`authDomain`、`projectId` 和 `appId`。設定完成後，登入使用 Firebase Google Authentication，修課紀錄同步至 Cloud Firestore 的 `users/{uid}/courseRecordBooks/current`；個人資料和排課偏好仍儲存在目前瀏覽器。請先在 Firebase 專案啟用 Google 登入、加入網站授權網域，並設定只允許使用者存取自己 UID 路徑的 Firestore 規則。Firebase SDK 透過 CDN 載入，因此啟用時需要網路連線。
+若要啟用 Firebase，需在載入 `js/app.js` 前提供 Firebase Web App 的 `apiKey`、`authDomain`、`projectId` 和 `appId`。登入使用 Firebase Google Authentication；Firestore 會同步個人資料、已申請學程、排課偏好及分筆修課紀錄，路徑位於 `users/{uid}/...`。使用者只可讀寫自己的 UID 路徑。Firestore 的規則原型放在 `firestore.rules`，部署前需在 Firebase Console 的「規則」分頁檢查並發布。Firebase SDK 透過 CDN 載入，因此啟用時需要網路連線。
+
+建立 Firestore 資料庫本身不會自動同步資料。還需要發布 `firestore.rules`，並把包含 Firebase 設定的版本部署至網站；手機和電腦必須登入同一個 Google 帳號，才會讀取相同 UID 下的資料。刪除個人資料會清除該 UID 下的個人資料、學程、所有學期排課偏好及修課紀錄。
 
 ## 更新資料
 

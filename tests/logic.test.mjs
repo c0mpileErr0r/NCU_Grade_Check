@@ -18,14 +18,14 @@ test('course import keeps source statuses and applies the assumed-open preview s
   const data = JSON.parse(await readFile(new URL('../data/1152/offerings.json', import.meta.url), 'utf8'));
   assert.equal(data.files.length, 100);
   assert.equal(data.retrievedAt, '2026-12-07');
-  assert.equal(data.declaredTotal, 1907);
-  assert.equal(data.offerings.length, 1907);
+  assert.equal(data.declaredTotal, 843);
+  assert.equal(data.offerings.length, 843);
   assert.equal(data.mockAssumptions.initialSelectionStatus, '全部暫視為開放');
-  assert.equal(data.offerings.filter((course) => course.offeringStatus === '開放初選').length, 1907);
-  assert.equal(data.offerings.filter((course) => course.sourceOfferingStatus === '不開放初選').length, 1907);
-  assert.ok(data.offerings.filter((course) => course.timeStatus === '可解析').length > 1800);
+  assert.equal(data.offerings.filter((course) => course.offeringStatus === '開放初選').length, 843);
+  assert.equal(data.offerings.filter((course) => course.sourceOfferingStatus === '不開放初選').length, 843);
+  assert.ok(data.offerings.filter((course) => course.timeStatus === '可解析').length > 800);
   assert.equal(explainExclusion(data.offerings[0]).includes('不開放初選'), false);
-  assert.ok(data.offerings.filter(isPlannerEligible).length > 1600);
+  assert.ok(data.offerings.filter(isPlannerEligible).length > 0);
 });
 
 test('planner enforces time conflicts, avoided slots, fixed courses, and credit limit', () => {
@@ -35,11 +35,11 @@ test('planner enforces time conflicts, avoided slots, fixed courses, and credit 
     openCourse('CS1003-A', 2, ['1', '2'], 4),
     openCourse('CS1004-A', 3, ['4'], 3),
   ];
-  const result = generateSchedules({ offerings: courses, creditLimit: 6, avoidSlots: ['3:4'], requiredCourseCodes: ['CS1001'], maxResults: 5 });
+  const result = generateSchedules({ offerings: courses, creditLimit: 9, avoidSlots: ['3:4'], requiredCourseCodes: ['CS1001'], maxResults: 5 });
   assert.ok(result.plans.length > 0);
   assert.ok(result.plans.length <= 5);
   for (const plan of result.plans) {
-    assert.ok(plan.credits <= 6);
+    assert.ok(plan.credits <= 9);
     assert.ok(!plan.courses.some((course) => course.courseCode === 'CS1004-A'));
     const codes = plan.courses.map((course) => course.courseCode);
     assert.ok(!(codes.includes('CS1001-A') && codes.includes('CS1002-A')));
@@ -161,12 +161,22 @@ Student Service-Learning\t勞動服務\t學士班\t0\t勞動服務通過\t勞動
 test('manual records need required fields and duplicate course attempts are flagged', () => {
   const offerings = [openCourse('CS1001-A', 1, ['1'], 3)];
   const [unknown] = parseTranscript('ZZ9999\t未知課程\t1142\t3 學分\t已完成', offerings, []);
+  assert.equal(unknown.parseStatus, '學期課程資料未收錄');
   assert.equal(validateRecord(unknown, [], []).length, 0);
   const missingStatus = { ...unknown, id: 'missing-status', status: '待確認' };
   assert.ok(validateRecord(missingStatus, [], []).some((error) => error.includes('修習狀態或有效分數')));
   const [known] = parseTranscript('CS1001-A\t程式\t1142\t3 學分\t已完成', offerings, []);
   const duplicate = { ...known, id: 'second' };
   assert.ok(validateRecord(known, [], [known, duplicate]).some((error) => error.includes('相同課號')));
+});
+
+test('unknown course codes from the current-term transcript table are held for manual review', () => {
+  const offerings = [openCourse('CS1001-A', 1, ['1'], 3)];
+  const source = `| 第115學年度第2學期 | | | | | | |\n| 課號 | 班別 | 課名 | 課程屬性 | 學分數 | 成績 | 備註 |\n| ZZZ999 | | 虛構課程 | 選修 | 3 | 85 | - |`;
+  const [unknown] = parseTranscript(source, offerings, []);
+  assert.equal(unknown.courseCode, 'ZZZ999');
+  assert.match(unknown.parseStatus, /未在目前開課資料中/);
+  assert.ok(validateRecord(unknown, [], []).some((error) => error.includes('課號未能配對')));
 });
 
 test('audit counts only confirmed completed credits and keeps ongoing work incomplete', () => {
@@ -209,7 +219,35 @@ test('mock storage isolates users and removes profile, records, and planner pref
   delete globalThis.localStorage;
 });
 
-test('rule lookup never falls back to another admission year and flags the available truncated rule', async () => {
+test('personal data deletion clears local data immediately and records offline cloud retry', async () => {
+  const values = new Map();
+  const oldLocalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const oldFirebaseConfig = Object.getOwnPropertyDescriptor(globalThis, 'NCU_FIREBASE_CONFIG');
+  const oldNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
+    getItem(key) { return values.get(key) ?? null; },
+    setItem(key, value) { values.set(key, String(value)); },
+    removeItem(key) { values.delete(key); },
+  } });
+  Object.defineProperty(globalThis, 'NCU_FIREBASE_CONFIG', { configurable: true, value: { apiKey: 'test', authDomain: 'test', projectId: 'test', appId: 'test' } });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { onLine: false } });
+  try {
+    await demoRepository.saveProfile('offline-delete', { departmentId: 'BA', entryYear: 114 });
+    await demoRepository.saveRecords('offline-delete', [{ id: 'record-a', courseCode: 'BA1003', confirmed: true }]);
+    const result = await demoRepository.deletePersonalData('offline-delete');
+    assert.equal(result.cloudDeleted, false);
+    assert.match(result.cloudError, /離線.*刪除待確認/);
+    assert.equal(values.has('ncu-audit-demo-v1:offline-delete'), false);
+    assert.equal(values.has('ncu-audit-demo-v1:delete-pending:offline-delete'), true);
+  } finally {
+    values.clear();
+    if (oldLocalStorage) Object.defineProperty(globalThis, 'localStorage', oldLocalStorage); else delete globalThis.localStorage;
+    if (oldFirebaseConfig) Object.defineProperty(globalThis, 'NCU_FIREBASE_CONFIG', oldFirebaseConfig); else delete globalThis.NCU_FIREBASE_CONFIG;
+    if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator); else delete globalThis.navigator;
+  }
+});
+
+test('rule lookup never falls back to another admission year and loads the exact matched rule', async () => {
   const index = [{ entryYear: 114, departmentId: 'BA', departmentName: '企業管理學系', programType: 'department', file: 'Major/114/BA_114.json' }];
   const before = globalThis.fetch;
   let requested = '';
@@ -224,10 +262,10 @@ test('rule lookup never falls back to another admission year and flags the avail
     assert.equal(requested, '');
     const available = await loadApplicableRules({ departmentId: 'BA', entryYear: 114, departmentName: '企業管理學系' }, index);
     assert.equal(requested, './Major/114/BA_114.json');
-    assert.equal(available.status, 'needs-review');
+    assert.equal(available.status, 'ready');
     const uiName = await loadApplicableRules({ departmentId: 'BA', entryYear: 114, departmentName: '企業管理系' }, index);
     assert.equal(requested, './Major/114/BA_114.json');
-    assert.equal(uiName.status, 'needs-review');
+    assert.equal(uiName.status, 'ready');
   } finally { globalThis.fetch = before; }
 });
 

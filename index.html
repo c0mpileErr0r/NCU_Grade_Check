@@ -68,12 +68,12 @@
             <div id="programList" class="program-list"></div>
             <div class="form-footer"><span>登入帳號不代表已驗證中央大學校籍。</span><button class="button button-primary" type="submit">儲存個人資料 <span>→</span></button></div>
           </form>
-          <article class="panel danger-panel"><div><h3>刪除個人資料</h3><p>刪除本瀏覽器中的個人資料、修課紀錄及排課偏好；此操作無法復原。</p></div><button id="deleteData" class="button button-danger-outline">刪除我的資料</button></article>
+          <article class="panel danger-panel"><div><h3>刪除個人資料</h3><p>刪除此帳號在目前瀏覽器及雲端的個人資料、修課紀錄與排課偏好；此操作無法復原。</p></div><button id="deleteData" class="button button-danger-outline">刪除我的資料</button></article>
         </section>
 
         <section class="page-view" id="page-records" hidden>
-          <div class="page-heading"><div><div class="eyebrow">COURSE RECORDS</div><h1>修課紀錄</h1><p>貼上修課紀錄文字，確認辨識結果後儲存在此瀏覽器，並供修業進度檢核使用。</p></div><span class="status-pill status-info" id="cloudRecordsStatus">讀取儲存狀態中</span></div>
-          <article class="panel privacy-callout"><span class="callout-icon">⌑</span><div><b>確認後的修課紀錄會儲存在此瀏覽器</b><p>貼上的原始文字只在目前頁面暫存；確認後，整理完成的課程清單會保存在此瀏覽器，修業進度會讀取這些資料。若已設定 Firebase，也會同步至雲端。</p></div></article>
+          <div class="page-heading"><div><div class="eyebrow">COURSE RECORDS</div><h1>修課紀錄</h1><p>貼上修課紀錄文字，確認辨識結果後儲存在此瀏覽器；Firebase 設定完成時也會同步到雲端。</p></div><span class="status-pill status-info" id="cloudRecordsStatus">讀取儲存狀態中</span></div>
+          <article class="panel privacy-callout"><span class="callout-icon">⌑</span><div><b>確認後儲存整理完成的修課紀錄</b><p>貼上的原始文字只在目前頁面暫存；確認後，整理完成的課程清單會保存在此瀏覽器，修業進度會讀取這些資料。若已設定 Firebase，也會同步至雲端。</p></div></article>
           <article class="panel paste-panel text-import-panel"><div class="panel-heading"><div><h2>貼上修課紀錄文字</h2><p>支援學年學期標題與課號、班別、課名、學分、成績等表格文字；中英文課名可分行。</p></div></div><label class="form-field" for="transcriptText"><span>修課紀錄文字</span><textarea id="transcriptText" rows="8" placeholder="貼上含學期標題及課號、課名、學分、成績的修課紀錄表格文字"></textarea></label><div class="paste-footer"><span>原始文字只在目前頁面暫存；確認後保存整理完成的課程清單。</span><button id="parseTextButton" class="button button-primary" type="button" disabled>辨識文字 <span>→</span></button></div></article>
           <div id="parseMessage" class="inline-message" hidden></div>
           <section id="importPreview" class="panel import-preview-panel" hidden><div class="panel-heading"><div><h2>辨識結果</h2><p id="importPreviewSummary">請確認辨識內容正確後，儲存在此瀏覽器。</p></div><button id="discardImportPreview" class="text-button" type="button">取消此次匯入</button></div><div id="importPreviewRecords" class="import-preview-records"></div><div class="import-preview-footer"><span id="importCloudSaveHint">確認後會將整理完成的課程清單儲存於此瀏覽器。</span><button id="saveCloudRecords" class="button button-primary" type="button">確認並儲存修課紀錄 <span>→</span></button></div></section>
@@ -114,6 +114,6 @@
       appId: "1:269977769786:web:30482af4e3489c0f77e203"
     };
   </script>
-  <script type="module" src="js/app.js?v=records-offline-save-4"></script>
+  <script type="module" src="js/app.js?v=cloud-user-data-1"></script>
 </body>
 </html>

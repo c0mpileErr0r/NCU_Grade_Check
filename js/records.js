@@ -33,6 +33,7 @@ function cleanTableCell(value = '') {
 
 function parseTableRows(text, offerings, existingRecords) {
   const parsed = [];
+  const currentOfferingTerm = String(offerings.find((item) => item.semester)?.semester ?? '');
   let term = '';
   let columns = null;
   let wrappedRow = null;
@@ -111,8 +112,8 @@ function parseTableRows(text, offerings, existingRecords) {
       id: `draft-${Date.now()}-${parsed.length}-${Math.random().toString(16).slice(2, 6)}`,
       courseCode: courseCode.toUpperCase(), courseName: courseName || (uniqueNames.length === 1 ? uniqueNames[0] : ''),
       term: rowTerm, credits, score: numericScore, gradeLabel: numericScore === '' && gradeLabel !== '-' ? gradeLabel : '', status: parsedStatus || status,
-      parseStatus: duplicate ? '重複課號，請修正' : exactMatches.length === 1 ? '表格欄位自動辨識' : matches.length ? '表格課號配對' : '表格欄位自動辨識',
-      confidence: duplicate ? 'low' : term && credits !== '' && status !== '待確認' ? 'high' : 'medium', originalId: null,
+      parseStatus: duplicate ? '重複課號，請修正' : exactMatches.length === 1 ? '表格欄位自動辨識' : matches.length ? '表格課號配對' : rowTerm === currentOfferingTerm ? '課號未在目前開課資料中，請人工核對' : '表格欄位自動辨識',
+      confidence: duplicate || (rowTerm === currentOfferingTerm && !matches.length) ? 'low' : term && credits !== '' && status !== '待確認' ? 'high' : 'medium', originalId: null,
     });
   }
   return parsed;
@@ -121,6 +122,7 @@ function parseTableRows(text, offerings, existingRecords) {
 export function parseTranscript(text, offerings, existingRecords = []) {
   const tableRecords = parseTableRows(text, offerings, existingRecords);
   if (tableRecords.length) return tableRecords;
+  const currentOfferingTerm = String(offerings.find((item) => item.semester)?.semester ?? '');
   const catalog = new Map();
   for (const offering of offerings) {
     const base = baseCourseCode(offering.courseCode);
@@ -185,7 +187,7 @@ export function parseTranscript(text, offerings, existingRecords = []) {
       : block.matchType === 'ambiguous-name' ? '課名對應不唯一，請補課號'
         : block.matchType === 'name' ? '依唯一課名自動配對'
           : exactMatches.length === 1 ? '課號精確配對'
-            : matches.length ? '依課號配對' : '未在目前開課資料中';
+            : matches.length ? '依課號配對' : term === currentOfferingTerm ? '未在目前開課資料中' : '學期課程資料未收錄';
     return {
       id: `draft-${Date.now()}-${index}-${Math.random().toString(16).slice(2, 6)}`,
       courseCode: code, courseName: name, term,
@@ -211,6 +213,7 @@ export function validateRecord(draft, otherRecords = [], otherCandidates = []) {
   if (scorePresent && !statusFromScore(draft.score)) errors.push('分數需介於 0 至 100');
   if (!statusOptions.slice(0, 5).includes(draft.status)) errors.push('請提供修習狀態或有效分數');
   if (draft.status === '待確認' && !scorePresent) errors.push('請提供修習狀態或有效分數');
+  if (/未在目前開課資料中/.test(String(draft.parseStatus ?? ''))) errors.push('課號未能配對目前開課資料，請人工核對');
   const base = baseCourseCode(code);
   if (otherRecords.some((record) => baseCourseCode(record.courseCode) === base && String(record.term) === String(draft.term) && record.id !== draft.id && record.id !== draft.originalId)) errors.push('已有相同課號與學期紀錄');
   if (otherCandidates.some((item) => item.id !== draft.id && baseCourseCode(item.courseCode) === base && String(item.term) === String(draft.term))) errors.push('清單中有相同課號與學期');
