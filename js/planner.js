@@ -48,6 +48,10 @@ function meetsAvoidSlots(course, avoidSlots) {
   return true;
 }
 
+function isPhysicalEducationCourse(course) {
+  return String(course?.sourceUnit ?? '').trim() === '體育室';
+}
+
 function overlaps(course, slots) {
   for (const meeting of course.meetingSlots ?? []) for (const period of meeting.periods ?? []) if (slots.has(slotKey(meeting, period))) return true;
   return false;
@@ -98,8 +102,10 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
     reasons: plannerExclusionReasons(course, distributionContext, requiredOfferingCodes.has(String(course.courseCode).toUpperCase())),
   })).filter((item) => item.reasons.length);
   const fixedCredits = fixedCourses.reduce((sum, course) => sum + Number(course.credits || 0), 0);
+  const fixedPhysicalEducationCount = fixedCourses.filter(isPhysicalEducationCourse).length;
   const warnings = [];
   const occupied = new Set();
+  if (fixedPhysicalEducationCount > 1) warnings.push(`固定課程已有 ${fixedPhysicalEducationCount} 門體育室開課課程；體育室課程每學期只能修一門，請檢查固定課程。`);
   for (const course of fixedCourses) {
     if (!course.meetingSlots?.length || course.timeStatus && course.timeStatus !== '可解析') warnings.push(`${course.courseCode} 固定課程時段未能解析，暫停產生組合。`);
     if (!meetsAvoidSlots(course, avoid)) warnings.push(`${course.courseCode} 固定課程落在已設定的避開時段，請調整偏好。`);
@@ -143,7 +149,7 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
     if (!fits.length) { mandatoryBlock.add(code); continue; }
   }
   const limit = Number(creditLimit) - fixedCredits;
-  let beam = [{ courses: [], credits: 0, slots: new Set(fixedSlots) }];
+  let beam = [{ courses: [], credits: 0, slots: new Set(fixedSlots), physicalEducationCount: 0 }];
   let visited = 0;
   const beamWidth = 45;
   for (const [code, choices] of orderedGroups) {
@@ -154,11 +160,13 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
       next.push(current);
       if (base.has(code) || mandatoryBlock.has(code)) continue;
       for (const course of choices) {
+        const isPhysicalEducation = isPhysicalEducationCourse(course);
+        if (isPhysicalEducation && fixedPhysicalEducationCount + current.physicalEducationCount >= 1) continue;
         const credits = current.credits + Number(course.credits);
         if (credits > limit || overlaps(course, current.slots)) continue;
         const slots = new Set(current.slots);
         for (const meeting of course.meetingSlots) for (const period of meeting.periods) slots.add(slotKey(meeting, period));
-        next.push({ courses: [...current.courses, course], credits, slots });
+        next.push({ courses: [...current.courses, course], credits, slots, physicalEducationCount: current.physicalEducationCount + Number(isPhysicalEducation) });
       }
     }
     const deduped = new Map();

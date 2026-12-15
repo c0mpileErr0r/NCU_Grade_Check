@@ -49,6 +49,30 @@ test('planner enforces time conflicts, avoided slots, fixed courses, and credit 
   assert.equal(generateSchedules({ offerings: courses, fixedCourses: [openCourse('CSFIX-A', 1, ['1', '2'], 18)], creditLimit: 12 }).plans.length, 0);
 });
 
+test('planner allows at most one course offered by the Office of Physical Education', () => {
+  const physicalEducationCourse = (courseCode, weekday) => ({
+    ...openCourse(courseCode, weekday, ['1'], 0, 'PE'),
+    sourceUnit: '體育室',
+  });
+  const peA = physicalEducationCourse('PE1001-A', 1);
+  const peB = physicalEducationCourse('PE1002-A', 2);
+  const other = openCourse('CS1001-A', 3, ['2'], 3);
+  const offerings = [peA, peB, other];
+  const countPhysicalEducationCourses = (plan) => plan.courses.filter((course) => course.sourceUnit === '體育室').length;
+
+  const result = generateSchedules({ offerings, creditLimit: 9, maxResults: 20 });
+  assert.ok(result.plans.length > 0);
+  assert.ok(result.plans.every((plan) => countPhysicalEducationCourses(plan) <= 1));
+
+  const withFixedPhysicalEducation = generateSchedules({ offerings, fixedCourses: [peA], creditLimit: 9, maxResults: 20 });
+  assert.ok(withFixedPhysicalEducation.plans.length > 0);
+  assert.ok(withFixedPhysicalEducation.plans.every((plan) => countPhysicalEducationCourses(plan) === 1));
+
+  const tooManyFixed = generateSchedules({ offerings, fixedCourses: [peA, peB], creditLimit: 9 });
+  assert.equal(tooManyFixed.plans.length, 0);
+  assert.ok(tooManyFixed.warnings.some((warning) => warning.includes('體育室課程每學期只能修一門')));
+});
+
 test('planner excludes weekend offerings and required-course weekend sections', () => {
   const weekday = openCourse('CS2001-A', 1, ['1'], 3);
   const saturday = openCourse('CS2002-A', 6, ['2'], 3);
