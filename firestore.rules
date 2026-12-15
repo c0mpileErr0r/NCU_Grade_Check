@@ -1,253 +1,94 @@
-// Prototype only: review and test in Firebase Rules Playground before publishing.
-// ===============================================================
-// Assumed Data Model
-// ===============================================================
-//
-// users/{uid}/profile/current
-//   departmentId: string (1-64; required)
-//   departmentName: string (1-120; required)
-//   classSection: string ('' / A / B; required)
-//   entryYear: integer (80-130; required)
-//   updatedAt: ISO-like string (required)
-//
-// users/{uid}/appliedPrograms/{index}
-//   type: minor / micro / expertise / credit
-//   typeName: matching Chinese label; name: string (1-120)
-//
-// users/{uid}/plannerPreferences/{term}
-//   creditLimit: integer (9-50); avoidSlots: allowed timetable slots (max 60)
-//   fixedRecordIds: owned-record IDs (max 15); updatedAt: ISO-like string
-//
-// users/{uid}/courseRecords/{recordId}
-//   id: same as document ID; courseCode, courseName, term, credits, score,
-//   status, confirmed, updatedAt; optional gradeLabel and sourceType.
-//
-// users/{uid}/courseRecordBooks/current
-//   schemaVersion: 1; ownerUid: same as path UID; courseCount: 0-400;
-//   sourceFileName: string; sourcePageCount: integer or null; updatedAt.
-//
-// All records are private to their authenticated owner. No public data,
-// roles, counters, or cross-user references are part of this model.
-//
-// ===============================================================
-// Helpers and validators
-// ===============================================================
+// Prototype: owner-only data under users/{uid}; no public/admin documents.
+// profile/current: department ID/name, class, entry year, updatedAt.
+// appliedPrograms: type/typeName/name; plannerPreferences: limit, slots, fixed IDs.
+// courseRecords: transcript fields; courseRecordBooks/current: schema, UID, count,
+// source file/page count and update time.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAuthenticated() {
-      return request.auth != null;
+    function signedIn() { return request.auth != null; }
+    function owner(uid) { return signedIn() && request.auth.uid == uid; }
+    function docOwner(uid) { return owner(uid) && (!('ownerUid' in resource.data) || resource.data.ownerUid == uid); }
+    function uidUnchanged() { return !('ownerUid' in request.resource.data) || request.resource.data.ownerUid == request.auth.uid; }
+    function uidNotModified() { return !('ownerUid' in request.resource.data) || !('ownerUid' in resource.data) || request.resource.data.ownerUid == resource.data.ownerUid; }
+    function stamp(v) {
+      return v is string && v.size() <= 40 && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.*Z$');
     }
-
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
+    function validProfile(d) {
+      return d is map && d.keys().hasAll(['departmentId','departmentName','classSection','entryYear','updatedAt'])
+        && d.keys().hasOnly(['departmentId','departmentName','classSection','entryYear','updatedAt'])
+        && d.departmentId is string && d.departmentId.size() >= 1 && d.departmentId.size() <= 64 && d.departmentId.matches('^[A-Z0-9_-]+$')
+        && d.departmentName is string && d.departmentName.size() >= 1 && d.departmentName.size() <= 120
+        && d.classSection is string && d.classSection in ['', 'A', 'B']
+        && d.entryYear is int && d.entryYear >= 80 && d.entryYear <= 130 && stamp(d.updatedAt);
     }
-
-    function uidUnchanged() {
-      return !('ownerUid' in request.resource.data)
-        || request.resource.data.ownerUid == request.auth.uid;
+    function validProgram(d) {
+      return d is map && d.keys().hasAll(['type','typeName','name']) && d.keys().hasOnly(['type','typeName','name'])
+        && ((d.type == 'minor' && d.typeName == '輔系') || (d.type == 'micro' && d.typeName == '微學程')
+          || (d.type == 'expertise' && d.typeName == '領域專長') || (d.type == 'credit' && d.typeName == '學分學程'))
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 120;
     }
-
-    function uidNotModified() {
-      return !('ownerUid' in request.resource.data)
-        || !('ownerUid' in resource.data)
-        || request.resource.data.ownerUid == resource.data.ownerUid;
+    function validSlots(x) {
+      return x is list && x.size() <= 60 && x.hasOnly([
+        '1:1','1:2','1:3','1:4','1:5','1:6','1:7','1:8','1:9','1:A','1:B','1:C',
+        '2:1','2:2','2:3','2:4','2:5','2:6','2:7','2:8','2:9','2:A','2:B','2:C',
+        '3:1','3:2','3:3','3:4','3:5','3:6','3:7','3:8','3:9','3:A','3:B','3:C',
+        '4:1','4:2','4:3','4:4','4:5','4:6','4:7','4:8','4:9','4:A','4:B','4:C',
+        '5:1','5:2','5:3','5:4','5:5','5:6','5:7','5:8','5:9','5:A','5:B','5:C'
+      ]);
     }
-
-    function isDocOwner(userId) {
-      return isOwner(userId)
-        && (!('ownerUid' in resource.data) || resource.data.ownerUid == userId);
+    function idAt(x, i) { return x.size() <= i || (x[i] is string && x[i].size() <= 128 && x[i].matches('^[A-Za-z0-9_-]+$')); }
+    function validIds(x) {
+      return x is list && x.size() <= 15 && idAt(x,0) && idAt(x,1) && idAt(x,2) && idAt(x,3) && idAt(x,4)
+        && idAt(x,5) && idAt(x,6) && idAt(x,7) && idAt(x,8) && idAt(x,9) && idAt(x,10) && idAt(x,11) && idAt(x,12) && idAt(x,13) && idAt(x,14);
     }
-
-    function validUpdatedAt(value) {
-      return value is string
-        && value.size() <= 40
-        && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}.*Z$');
+    function validPrefs(d) {
+      return d is map && d.keys().hasAll(['creditLimit','avoidSlots','fixedRecordIds','updatedAt']) && d.keys().hasOnly(['creditLimit','avoidSlots','fixedRecordIds','updatedAt'])
+        && d.creditLimit is int && d.creditLimit >= 9 && d.creditLimit <= 50 && validSlots(d.avoidSlots) && validIds(d.fixedRecordIds) && stamp(d.updatedAt);
     }
-
-    function isValidProfile(data) {
-      return data is map
-        && data.keys().hasAll(['departmentId', 'departmentName', 'classSection', 'entryYear', 'updatedAt'])
-        && data.keys().hasOnly(['departmentId', 'departmentName', 'classSection', 'entryYear', 'updatedAt'])
-        && data.departmentId is string
-        && data.departmentId.size() >= 1 && data.departmentId.size() <= 64
-        && data.departmentId.matches('^[A-Z0-9_-]+$')
-        && data.departmentName is string
-        && data.departmentName.size() >= 1 && data.departmentName.size() <= 120
-        && data.classSection is string && data.classSection in ['', 'A', 'B']
-        && data.entryYear is int && data.entryYear >= 80 && data.entryYear <= 130
-        && validUpdatedAt(data.updatedAt)
-        && uidUnchanged();
+    function numOrBlank(x) { return (x is number && x >= 0 && x <= 100) || (x is string && x == ''); }
+    function validCourse(d, id) {
+      return d is map && d.keys().hasAll(['id','courseCode','courseName','term','credits','score','status','confirmed','updatedAt'])
+        && d.keys().hasOnly(['id','courseCode','courseName','term','credits','score','status','confirmed','updatedAt','gradeLabel','sourceType'])
+        && id.size() >= 1 && id.size() <= 128 && id.matches('^[A-Za-z0-9_-]+$') && d.id == id && d.courseCode is string && d.courseCode.size() <= 16
+        && d.courseCode.matches('^[A-Z]{2,4}[0-9]{3,5}(-[A-Z0-9*]+)?$') && d.courseName is string && d.courseName.size() <= 200
+        && d.term is string && d.term.matches('^[0-9]{4}$')
+        && numOrBlank(d.credits) && numOrBlank(d.score) && d.status in ['已完成','修習中','已選上','未通過','停修','待確認']
+        && d.confirmed is bool && stamp(d.updatedAt)
+        && (!('gradeLabel' in d) || (d.gradeLabel is string && d.gradeLabel.size() <= 60))
+        && (!('sourceType' in d) || d.sourceType in ['pdf-import','text-import']);
     }
-
-    function isValidProgram(data) {
-      return data is map
-        && data.keys().hasAll(['type', 'typeName', 'name'])
-        && data.keys().hasOnly(['type', 'typeName', 'name'])
-        && data.type is string
-        && ((data.type == 'minor' && data.typeName == '輔系')
-          || (data.type == 'micro' && data.typeName == '微學程')
-          || (data.type == 'expertise' && data.typeName == '領域專長')
-          || (data.type == 'credit' && data.typeName == '學分學程'))
-        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120;
+    function validBook(d) {
+      return d is map && d.keys().hasAll(['schemaVersion','ownerUid','courseCount','sourceFileName','sourcePageCount','updatedAt'])
+        && d.keys().hasOnly(['schemaVersion','ownerUid','courseCount','sourceFileName','sourcePageCount','updatedAt'])
+        && d.schemaVersion is int && d.schemaVersion == 1 && d.ownerUid is string && d.ownerUid == request.auth.uid && uidUnchanged()
+        && d.courseCount is int && d.courseCount >= 0 && d.courseCount <= 400
+        && d.sourceFileName is string && d.sourceFileName.size() <= 200
+        && (d.sourcePageCount == null || (d.sourcePageCount is int && d.sourcePageCount >= 1 && d.sourcePageCount <= 1000))
+        && stamp(d.updatedAt);
     }
-
-    function validAvoidSlots(slots) {
-      return slots is list && slots.size() <= 60
-        && slots.hasOnly([
-          '1:1', '1:2', '1:3', '1:4', '1:5', '1:6', '1:7', '1:8', '1:9', '1:A', '1:B', '1:C',
-          '2:1', '2:2', '2:3', '2:4', '2:5', '2:6', '2:7', '2:8', '2:9', '2:A', '2:B', '2:C',
-          '3:1', '3:2', '3:3', '3:4', '3:5', '3:6', '3:7', '3:8', '3:9', '3:A', '3:B', '3:C',
-          '4:1', '4:2', '4:3', '4:4', '4:5', '4:6', '4:7', '4:8', '4:9', '4:A', '4:B', '4:C',
-          '5:1', '5:2', '5:3', '5:4', '5:5', '5:6', '5:7', '5:8', '5:9', '5:A', '5:B', '5:C'
-        ]);
+    match /users/{uid}/profile/{id} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && id == 'current' && validProfile(request.resource.data);
+      allow update: if owner(uid) && id == 'current' && docOwner(uid) && validProfile(request.resource.data) && uidNotModified();
     }
-
-    function validFixedRecordIds(ids) {
-      return ids is list && ids.size() <= 15
-        && (
-      (ids.size() <= 0 || (ids[0] is string && ids[0].size() <= 128 && ids[0].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 1 || (ids[1] is string && ids[1].size() <= 128 && ids[1].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 2 || (ids[2] is string && ids[2].size() <= 128 && ids[2].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 3 || (ids[3] is string && ids[3].size() <= 128 && ids[3].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 4 || (ids[4] is string && ids[4].size() <= 128 && ids[4].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 5 || (ids[5] is string && ids[5].size() <= 128 && ids[5].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 6 || (ids[6] is string && ids[6].size() <= 128 && ids[6].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 7 || (ids[7] is string && ids[7].size() <= 128 && ids[7].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 8 || (ids[8] is string && ids[8].size() <= 128 && ids[8].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 9 || (ids[9] is string && ids[9].size() <= 128 && ids[9].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 10 || (ids[10] is string && ids[10].size() <= 128 && ids[10].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 11 || (ids[11] is string && ids[11].size() <= 128 && ids[11].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 12 || (ids[12] is string && ids[12].size() <= 128 && ids[12].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 13 || (ids[13] is string && ids[13].size() <= 128 && ids[13].matches('^[A-Za-z0-9_-]{1,128}$'))) &&
-      (ids.size() <= 14 || (ids[14] is string && ids[14].size() <= 128 && ids[14].matches('^[A-Za-z0-9_-]{1,128}$')))
-        );
+    match /users/{uid}/appliedPrograms/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && id.matches('^(0|[1-9][0-9]?)$') && validProgram(request.resource.data);
     }
-
-    function isValidPreferences(data) {
-      return data is map
-        && data.keys().hasAll(['creditLimit', 'avoidSlots', 'fixedRecordIds', 'updatedAt'])
-        && data.keys().hasOnly(['creditLimit', 'avoidSlots', 'fixedRecordIds', 'updatedAt'])
-        && data.creditLimit is int && data.creditLimit >= 9 && data.creditLimit <= 50
-        && validAvoidSlots(data.avoidSlots)
-        && validFixedRecordIds(data.fixedRecordIds)
-        && validUpdatedAt(data.updatedAt)
-        && uidUnchanged();
+    match /users/{uid}/plannerPreferences/{term} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && term.matches('^[0-9]{3}[12]$') && validPrefs(request.resource.data);
     }
-
-    function validCourseId(id) {
-      return id is string && id.size() >= 1 && id.size() <= 128
-        && id.matches('^[A-Za-z0-9_-]+$');
+    match /users/{uid}/courseRecords/{id} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validCourse(request.resource.data, id);
     }
-
-    function validCourseValue(value) {
-      return value is number ? value >= 0 && value <= 100
-        : value is string && value == '';
+    match /users/{uid}/courseRecordBooks/{id} {
+      allow read, delete: if owner(uid);
+      allow create: if owner(uid) && id == 'current' && validBook(request.resource.data);
+      allow update: if owner(uid) && id == 'current' && docOwner(uid) && validBook(request.resource.data) && uidNotModified();
     }
-
-    function isValidCourse(data, documentId) {
-      return data is map
-        && data.keys().hasAll([
-          'id', 'courseCode', 'courseName', 'term', 'credits', 'score',
-          'status', 'confirmed', 'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'id', 'courseCode', 'courseName', 'term', 'credits', 'score',
-          'status', 'confirmed', 'updatedAt', 'gradeLabel', 'sourceType'
-        ])
-        && validCourseId(documentId) && data.id == documentId
-        && data.courseCode is string && data.courseCode.size() >= 5 && data.courseCode.size() <= 16
-        && data.courseCode.matches('^[A-Z]{2,4}[0-9]{3,5}(-[A-Z0-9*]+)?$')
-        && data.courseName is string && data.courseName.size() <= 200
-        && data.term is string && data.term.matches('^[0-9]{4}$')
-        && validCourseValue(data.credits)
-        && validCourseValue(data.score)
-        && data.status is string
-        && data.status in ['已完成', '修習中', '已選上', '未通過', '停修', '待確認']
-        && data.confirmed is bool
-        && validUpdatedAt(data.updatedAt)
-        && (!('gradeLabel' in data) || (data.gradeLabel is string && data.gradeLabel.size() <= 60))
-        && (!('sourceType' in data) || data.sourceType in ['pdf-import', 'text-import'])
-        && uidUnchanged();
-    }
-
-    function isValidRecordBook(data) {
-      return data is map
-        && data.keys().hasAll([
-          'schemaVersion', 'ownerUid', 'courseCount', 'sourceFileName',
-          'sourcePageCount', 'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'schemaVersion', 'ownerUid', 'courseCount', 'sourceFileName',
-          'sourcePageCount', 'updatedAt'
-        ])
-        && data.schemaVersion is int && data.schemaVersion == 1
-        && data.ownerUid is string && data.ownerUid == request.auth.uid
-        && data.courseCount is int && data.courseCount >= 0 && data.courseCount <= 400
-        && data.sourceFileName is string && data.sourceFileName.size() <= 200
-        && (data.sourcePageCount == null
-          || (data.sourcePageCount is int && data.sourcePageCount >= 1 && data.sourcePageCount <= 1000))
-        && validUpdatedAt(data.updatedAt)
-        && uidUnchanged();
-    }
-
-    // Owner-only profile data.
-    match /users/{userId}/profile/{documentId} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && documentId == 'current' && isValidProfile(request.resource.data);
-      allow update: if isOwner(userId) && isDocOwner(userId) && documentId == 'current'
-        && isValidProfile(request.resource.data) && uidNotModified();
-      allow delete: if isOwner(userId);
-    }
-
-    // Each applied program is a separate, size-bounded owner-only document.
-    match /users/{userId}/appliedPrograms/{documentId} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && documentId.matches('^(0|[1-9][0-9]?)$')
-        && isValidProgram(request.resource.data);
-      allow update: if isOwner(userId) && documentId.matches('^(0|[1-9][0-9]?)$')
-        && isValidProgram(request.resource.data);
-      allow delete: if isOwner(userId);
-    }
-
-    // Preferences are private and validated on both create and update.
-    match /users/{userId}/plannerPreferences/{term} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && term.matches('^[0-9]{3}[12]$')
-        && isValidPreferences(request.resource.data);
-      allow update: if isOwner(userId) && term.matches('^[0-9]{3}[12]$')
-        && isValidPreferences(request.resource.data);
-      allow delete: if isOwner(userId);
-    }
-
-    // Transcript rows are private to the signed-in owner.
-    match /users/{userId}/courseRecords/{documentId} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && isValidCourse(request.resource.data, documentId);
-      allow update: if isOwner(userId) && isValidCourse(request.resource.data, documentId);
-      allow delete: if isOwner(userId);
-    }
-
-    // Book metadata is separate from the individual course records.
-    match /users/{userId}/courseRecordBooks/{documentId} {
-      allow read: if isOwner(userId);
-      allow create: if isOwner(userId) && documentId == 'current'
-        && isValidRecordBook(request.resource.data);
-      allow update: if isOwner(userId) && isDocOwner(userId) && documentId == 'current'
-        && isValidRecordBook(request.resource.data) && uidNotModified();
-      allow delete: if isOwner(userId);
-    }
-
-    // Default deny for any path not listed above.
-    match /{document=**} {
-      allow read, write: if false;
-    }
-
-    // Static devil's-advocate review (the Firebase emulator/Rules Playground
-    // has not run yet): unauthenticated and other-UID access is denied by
-    // isOwner; forged ownerUid values fail validation; unknown fields and
-    // oversized strings/lists fail the validators; create and update both
-    // validate the resulting document; any unlisted collection is denied.
-    // The owner can still intentionally change their own private data.
+    match /{document=**} { allow read, write: if false; }
   }
 }
