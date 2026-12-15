@@ -206,11 +206,13 @@ export function parseTranscript(text, offerings, existingRecords = []) {
 export function validateRecord(draft, otherRecords = [], otherCandidates = []) {
   const errors = [];
   const code = String(draft.courseCode ?? '').trim().toUpperCase();
-  if (!/^[A-Z]{2,4}\d{3,5}(?:-[A-Z0-9*]+)?$/.test(code)) errors.push('課號格式需修正');
+  if (!/^[A-Z]{2,4}\d{3,5}(?:-[A-Z0-9*]+)?$/.test(code) || code.length > 16) errors.push('課號格式需修正');
   if (!/^\d{4}$/.test(String(draft.term ?? ''))) errors.push('請補四碼學期');
-  if (draft.credits === '' || !Number.isFinite(Number(draft.credits)) || Number(draft.credits) < 0) errors.push('請補有效學分');
+  if (!String(draft.courseName ?? '').trim() || String(draft.courseName).length > 200) errors.push('請補課名（最多 200 字）');
+  if (draft.credits === '' || !Number.isFinite(Number(draft.credits)) || Number(draft.credits) < 0 || Number(draft.credits) > 100) errors.push('請補有效學分（0 至 100）');
   const scorePresent = draft.score !== '' && draft.score !== null && draft.score !== undefined;
   if (scorePresent && !statusFromScore(draft.score)) errors.push('分數需介於 0 至 100');
+  if (typeof draft.gradeLabel === 'string' && draft.gradeLabel.length > 60) errors.push('成績說明最多 60 字');
   if (!statusOptions.slice(0, 5).includes(draft.status)) errors.push('請提供修習狀態或有效分數');
   if (draft.status === '待確認' && !scorePresent) errors.push('請提供修習狀態或有效分數');
   if (/未在目前開課資料中/.test(String(draft.parseStatus ?? ''))) errors.push('課號未能配對目前開課資料，請人工核對');

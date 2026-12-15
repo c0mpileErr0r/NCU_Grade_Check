@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from '../js/planner.js';
-import { explainExclusion, isPlannerEligible } from '../js/course-service.js';
+import { explainExclusion, isPlannerEligible, loadCourseData } from '../js/course-service.js';
 import { parseTranscript, statusFromScore, validateRecord } from '../js/records.js';
 import { evaluateProgress, loadApplicableRules, requiredCoursesForTerm } from '../js/rule-service.js';
-import { demoRepository } from '../js/data-store.js';
+import { demoRepository, shouldSyncLocalRecordBook } from '../js/data-store.js';
 import { buildDepartmentOptions, cleanDepartmentName, parseDepartmentSelection, requiresClassSection, standardizeDepartmentSuffix } from '../js/profile-options.js';
 
 const openCourse = (courseCode, weekday, periods, credits = 3, sourcePrefix = 'CS') => ({
@@ -26,6 +26,26 @@ test('course import keeps source statuses and applies the assumed-open preview s
   assert.ok(data.offerings.filter((course) => course.timeStatus === '可解析').length > 800);
   assert.equal(explainExclusion(data.offerings[0]).includes('不開放初選'), false);
   assert.ok(data.offerings.filter(isPlannerEligible).length > 0);
+});
+
+test('course data load reports missing/network failures and recovers on retry', async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: false, status: 404 });
+    await assert.rejects(loadCourseData(), /課程資料載入失敗（404）/);
+
+    globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); };
+    await assert.rejects(loadCourseData(), /Failed to fetch/);
+
+    const expected = JSON.parse(await readFile(new URL('../data/1152/offerings.json', import.meta.url), 'utf8'));
+    globalThis.fetch = async () => ({ ok: true, json: async () => expected });
+    const recovered = await loadCourseData();
+    assert.equal(recovered.semester, '1152');
+    assert.equal(recovered.offerings.length, 843);
+    assert.equal(recovered.retrievedAt, '2026-12-07');
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('planner enforces time conflicts, avoided slots, fixed courses, and credit limit', () => {
@@ -194,6 +214,21 @@ test('manual records need required fields and duplicate course attempts are flag
   assert.ok(validateRecord(known, [], [known, duplicate]).some((error) => error.includes('相同課號')));
 });
 
+test('record edits enforce field limits, score range, status, and duplicate course-term keys', () => {
+  const valid = {
+    id: 'edit-me', courseCode: 'CS1001-A', courseName: '程式設計', term: '1152',
+    credits: 3, score: 84, status: '已完成', confirmed: true,
+  };
+  assert.deepEqual(validateRecord(valid, [], []), []);
+  assert.ok(validateRecord({ ...valid, courseName: ' ' }, [], []).some((error) => error.includes('課名')));
+  assert.ok(validateRecord({ ...valid, courseCode: `CS${'1'.repeat(20)}` }, [], []).some((error) => error.includes('課號')));
+  assert.ok(validateRecord({ ...valid, credits: 101 }, [], []).some((error) => error.includes('學分')));
+  assert.ok(validateRecord({ ...valid, score: 101 }, [], []).some((error) => error.includes('分數')));
+  assert.ok(validateRecord({ ...valid, status: '待確認', score: '' }, [], []).some((error) => error.includes('修習狀態')));
+  assert.ok(validateRecord(valid, [{ ...valid, id: 'another' }], []).some((error) => error.includes('已有相同課號與學期')));
+  assert.ok(validateRecord(valid, [], [{ ...valid, id: 'preview-copy' }]).some((error) => error.includes('清單中有相同課號與學期')));
+});
+
 test('unknown course codes from the current-term transcript table are held for manual review', () => {
   const offerings = [openCourse('CS1001-A', 1, ['1'], 3)];
   const source = `| 第115學年度第2學期 | | | | | | |\n| 課號 | 班別 | 課名 | 課程屬性 | 學分數 | 成績 | 備註 |\n| ZZZ999 | | 虛構課程 | 選修 | 3 | 85 | - |`;
@@ -269,6 +304,17 @@ test('personal data deletion clears local data immediately and records offline c
     if (oldFirebaseConfig) Object.defineProperty(globalThis, 'NCU_FIREBASE_CONFIG', oldFirebaseConfig); else delete globalThis.NCU_FIREBASE_CONFIG;
     if (oldNavigator) Object.defineProperty(globalThis, 'navigator', oldNavigator); else delete globalThis.navigator;
   }
+});
+
+test('pending local record changes sync only when newer than existing cloud records', () => {
+  const local = { cloudSyncPending: true, recordBook: { updatedAt: '2026-12-15T00:00:02.000Z' } };
+  const newerCloud = { book: { updatedAt: '2026-12-15T00:00:01.000Z' } };
+  const olderCloud = { book: { updatedAt: '2026-12-15T00:00:03.000Z' } };
+  assert.equal(shouldSyncLocalRecordBook(local, newerCloud, true), true);
+  assert.equal(shouldSyncLocalRecordBook(local, olderCloud, true), false);
+  assert.equal(shouldSyncLocalRecordBook(local, {}, false), true);
+  assert.equal(shouldSyncLocalRecordBook({ ...local, cloudSyncPending: false }, {}, false), false);
+  assert.equal(shouldSyncLocalRecordBook({ cloudSyncPending: true }, {}, false), false);
 });
 
 test('rule lookup never falls back to another admission year and loads the exact matched rule', async () => {

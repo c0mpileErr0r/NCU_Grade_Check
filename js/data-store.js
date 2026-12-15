@@ -14,6 +14,14 @@ function pendingDeleteKey(uid) { return `${PREFIX}:delete-pending:${uid}`; }
 function userDoc(sdk, db, uid, collection, id) { return sdk.doc(db, 'users', uid, collection, id); }
 function userCollection(sdk, db, uid, collection) { return sdk.collection(db, 'users', uid, collection); }
 
+export function shouldSyncLocalRecordBook(local, cloud, hasCloudRecords) {
+  if (!local?.cloudSyncPending || !local.recordBook) return false;
+  if (!hasCloudRecords) return true;
+  const localUpdatedAt = Date.parse(local.recordBook.updatedAt ?? '') || 0;
+  const cloudUpdatedAt = Date.parse(cloud?.book?.updatedAt ?? '') || 0;
+  return localUpdatedAt > cloudUpdatedAt;
+}
+
 async function cloudUserRefs(uid) {
   const { db, sdk } = await firestore();
   return {
@@ -222,7 +230,7 @@ export const demoRepository = {
       let recordBook;
       const legacyCloudCourses = Array.isArray(cloud.book?.courses) ? cloud.book.courses : [];
       const hasCloudRecords = cloud.courses.length > 0 || legacyCloudCourses.length > 0 || (cloud.book && !hasDeletionMarker);
-      if (!hasCloudRecords && local.cloudSyncPending && local.recordBook) {
+      if (shouldSyncLocalRecordBook(local, cloud, hasCloudRecords)) {
         recordBook = await writeCloudRecordBook(uid, local.recordBook, cloud);
         records = recordBook.courses ?? localRecords;
       } else {
@@ -265,13 +273,14 @@ export const demoRepository = {
   },
   async saveRecords(uid, records, metadata = {}) {
     const data = readJson(localDataKey(uid), null) ?? { profile: null, records: [], plannerPreferences: {} };
+    const previousUpdatedAt = Date.parse(data.recordBook?.updatedAt ?? '') || 0;
     const recordBook = {
       schemaVersion: 1,
       ownerUid: uid,
       sourceFileName: metadata.sourceFileName ?? '',
       sourcePageCount: metadata.sourcePageCount ?? null,
       courses: records,
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date(Math.max(Date.now(), previousUpdatedAt + 1)).toISOString(),
     };
     const syncToCloud = cloudRecordsConfigured();
     saveLocal(uid, { ...data, records, recordBook, cloudSyncPending: syncToCloud, ...(data.cloudDeletionMarker ? { cloudDeletionReactivation: true } : {}) });

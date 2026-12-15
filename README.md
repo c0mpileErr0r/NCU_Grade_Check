@@ -20,6 +20,22 @@ python -m http.server 8000
 
 不需要安裝 npm 套件。系統以相對路徑載入 JSON 和文字資料，請透過本機伺服器開啟，不支援直接使用 `file://`。未設定 Firebase 時，登入按鈕會使用示範帳號，不會連線至 Google。
 
+## 程式與效能測試
+
+在專案根目錄執行邏輯測試：
+
+```powershell
+node --test tests/logic.test.mjs
+```
+
+使用目前核定的 843 班資料，執行 1152 學期排課效能基準：
+
+```powershell
+node scripts/benchmark-planner.mjs
+```
+
+基準腳本會輸出執行環境、測試條件、最多 5 組結果及多次量測中位數；Node 測量不代表瀏覽器量測。
+
 ## 資料範圍與限制
 
 - `Major/` 收錄 112 至 115 入學年度的系所修業規則；只有找到相同入學年度與系所的規則時才會套用，不會自動以其他年度規則代替。

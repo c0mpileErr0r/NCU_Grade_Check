@@ -7,7 +7,7 @@
   <meta name="description" content="中央大學學生自助修業進度檢核與課程規劃工具">
   <title>中央畢業審查系統</title>
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=4">
-  <link rel="stylesheet" href="styles.css?v=grouped-progress-4">
+  <link rel="stylesheet" href="styles.css?v=record-management-1">
 </head>
 <body>
   <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
@@ -104,6 +104,26 @@
     </div>
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="recordEditDialog" class="record-edit-dialog" aria-labelledby="recordEditTitle" aria-describedby="recordEditHelp">
+    <form id="recordEditForm">
+      <h2 id="recordEditTitle">編輯修課紀錄</h2>
+      <p id="recordEditHelp"></p>
+      <div class="record-edit-fields">
+        <label for="editRecordTerm">學年學期<input id="editRecordTerm" name="term" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" required></label>
+        <label for="editRecordCode">課號<input id="editRecordCode" name="courseCode" maxlength="16" autocomplete="off" required></label>
+        <label class="record-edit-name" for="editRecordName">課名<input id="editRecordName" name="courseName" maxlength="200" required></label>
+        <label for="editRecordCredits">學分<input id="editRecordCredits" name="credits" type="number" min="0" max="100" step="0.1" required></label>
+        <label for="editRecordScore">數字成績<input id="editRecordScore" name="score" type="number" min="0" max="100" step="0.01"></label>
+        <label for="editRecordGradeLabel">成績說明<input id="editRecordGradeLabel" name="gradeLabel" maxlength="60"></label>
+        <label for="editRecordStatus">修習狀態<select id="editRecordStatus" name="status" required></select></label>
+      </div>
+      <p id="recordEditError" class="inline-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="recordEditCancel" class="button button-outline" type="button">取消</button>
+        <button class="button button-primary" type="submit">儲存修正</button>
+      </div>
+    </form>
+  </dialog>
   <dialog id="confirmDialog" class="confirm-dialog"><form method="dialog"><div class="dialog-mark">!</div><h2 id="dialogTitle">請確認</h2><p id="dialogMessage"></p><div class="dialog-actions"><button class="button button-outline" value="cancel">取消</button><button id="dialogConfirm" class="button button-danger" value="confirm">確認刪除</button></div></form></dialog>
   <script>
     globalThis.NCU_FIREBASE_CONFIG = {
@@ -113,6 +133,6 @@
       appId: "1:269977769786:web:30482af4e3489c0f77e203"
     };
   </script>
-  <script type="module" src="js/app.js?v=app-physical-education-1"></script>
+  <script type="module" src="js/app.js?v=app-record-management-1"></script>
 </body>
 </html>

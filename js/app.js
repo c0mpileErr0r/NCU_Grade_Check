@@ -4,7 +4,7 @@ import { baseCourseCode, isPlannerEligible, loadCourseData } from './course-serv
 import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, requiredCoursesForTerm } from './rule-service.js?v=major-departments-on-demand-1';
 import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-physical-education-1';
 import { evaluateDistributionEligibility } from './distribution-service.js?v=distribution-eligibility-1';
-import { parseTranscript, validateRecord } from './records.js?v=tsv-5';
+import { parseTranscript, statusFromScore, statusOptions, validateRecord } from './records.js?v=tsv-6';
 import { buildDepartmentOptions, cleanDepartmentName, parseDepartmentSelection, requiresClassSection, standardizeDepartmentSuffix } from './profile-options.js?v=department-name-1';
 import { loadProgramOptions } from './program-service.js';
 import { loadAppliedProgramProgress } from './program-rules.js?v=applied-program-progress-3';
@@ -19,7 +19,7 @@ const weekdays = [{ id: 1, name: '一' }, { id: 2, name: '二' }, { id: 3, name:
 const timetableWeekdays = weekdays.filter((day) => day.id <= 5);
 const periods = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C'];
 const state = {
-  user: null, profile: null, records: [], recordBook: null, importPreview: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', cloudDataError: '', preferences: {}, programs: [],
+  user: null, profile: null, records: [], recordBook: null, importPreview: null, recordEditor: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', cloudDataError: '', preferences: {}, programs: [],
   programOptions: { minor: [], micro: [], expertise: [], credit: [] },
   page: 'overview', courseData: null, courseError: '', ruleIndex: [], ruleIndexError: '', ruleState: null,
   majorDepartmentsByYear: {}, majorDepartmentErrors: {}, majorDepartmentLoads: new Map(),
@@ -345,10 +345,11 @@ function renderSavedRecords() {
     const status = record.confirmed
       ? (record.status || '待確認')
       : (record.issues?.join('、') || '待確認');
-    return `<div class="import-preview-row"><span>${escapeHtml(record.term || '學期待補')}</span><span>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</span><span>${record.credits === '' || record.credits == null ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${escapeHtml(grade)}</span><span>${escapeHtml(status)}</span></div>`;
+    const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}`;
+    return `<div class="saved-record-row ${record.confirmed ? '' : 'record-incomplete'}"><span>${escapeHtml(record.term || '學期待補')}</span><b>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</b><span>${record.credits === '' || record.credits == null ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${escapeHtml(grade)}</span><span class="record-status">${escapeHtml(status)}</span><div class="saved-record-actions"><button type="button" data-edit-saved="${escapeHtml(record.id)}" aria-label="編輯 ${escapeHtml(label)}">編輯</button><button type="button" class="delete-saved" data-delete-saved="${escapeHtml(record.id)}" aria-label="刪除 ${escapeHtml(label)}">刪除</button></div></div>`;
   }).join('');
   $('#savedRecordsList').innerHTML = records.length
-    ? `<div class="import-preview-row import-preview-head"><span>學期</span><span>課號與課名</span><span>學分</span><span>成績</span><span>狀態／待確認</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；完整紀錄仍會保存並供修業進度計算。</div>' : ''}`
+    ? `<div class="saved-record-row saved-record-head"><span>學期</span><b>課號與課名</b><span>學分</span><span>成績</span><span>狀態</span><span>操作</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；完整紀錄仍會保存並供修業進度計算。</div>' : ''}`
     : '<div class="empty-records">目前尚無已儲存的修課紀錄。</div>';
 }
 
@@ -622,7 +623,7 @@ function syncRecordBookInBackground(uid, recordBook) {
   });
 }
 
-async function persistRecords(records, metadata = {}) {
+async function persistRecords(records, metadata = {}, { syncNow = false } = {}) {
   const uid = state.user.uid;
   const savedBook = await demoRepository.saveRecords(state.user.uid, records, {
     student: metadata.student ?? state.recordBook?.student ?? {},
@@ -638,7 +639,15 @@ async function persistRecords(records, metadata = {}) {
   invalidatePlanResults();
   renderRecords(); renderOverview();
   void refreshRules().then(() => { renderAudit(); renderOverview(); }).catch((error) => console.error(error));
-  if (state.cloudRecordsSyncing) syncRecordBookInBackground(uid, savedBook);
+  if (state.cloudRecordsSyncing && syncNow) {
+    const result = await demoRepository.syncRecords(uid, savedBook);
+    state.cloudRecordsSyncing = false;
+    state.cloudRecordsSyncPending = !result.synced;
+    state.cloudRecordsError = result.cloudError ?? '';
+    if (result.synced) state.recordBook = { ...savedBook, cloudSyncPending: false };
+    renderStorageMode();
+    renderRecords();
+  } else if (state.cloudRecordsSyncing) syncRecordBookInBackground(uid, savedBook);
 }
 
 function renderImportPreview() {
@@ -648,8 +657,132 @@ function renderImportPreview() {
   const { records, sourceLabel } = preview;
   const complete = records.filter((record) => record.confirmed).length;
   $('#importPreviewSummary').textContent = `${sourceLabel} · 辨識 ${records.length} 筆課程，其中 ${complete} 筆欄位完整${records.length - complete ? `，${records.length - complete} 筆待確認` : ''}。`;
-  const rows = records.slice(0, 400).map((record) => `<div class="import-preview-row"><span>${escapeHtml(record.term || '學期待補')}</span><span>${escapeHtml(record.courseCode)} · ${escapeHtml(record.courseName || '課名未辨識')}</span><span>${record.credits === '' ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${record.score === '' ? escapeHtml(record.gradeLabel || record.status) : `${escapeHtml(record.score)} 分`}</span><span>${escapeHtml(record.issues?.join('、') || record.status)}</span></div>`).join('');
-  $('#importPreviewRecords').innerHTML = `<div class="import-preview-row import-preview-head"><span>學期</span><span>課號與課名</span><span>學分</span><span>成績</span><span>狀態／待確認</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；儲存時仍會包含完整資料。</div>' : ''}`;
+  const rows = records.slice(0, 400).map((record) => {
+    const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}`;
+    return `<div class="preview-record-row ${record.confirmed ? '' : 'record-incomplete'}"><span>${escapeHtml(record.term || '學期待補')}</span><b>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</b><span>${record.credits === '' ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${record.score === '' ? escapeHtml(record.gradeLabel || record.status) : `${escapeHtml(record.score)} 分`}</span><span>${escapeHtml(record.issues?.join('、') || record.status)}</span><div class="record-actions"><button type="button" data-edit-preview="${escapeHtml(record.id)}" aria-label="修正 ${escapeHtml(label)}">修正</button><button type="button" class="delete-record" data-delete-preview="${escapeHtml(record.id)}" aria-label="移除 ${escapeHtml(label)}">移除</button></div></div>`;
+  }).join('');
+  $('#importPreviewRecords').innerHTML = `<div class="preview-record-row preview-record-head"><span>學期</span><b>課號與課名</b><span>學分</span><span>成績</span><span>狀態／待確認</span><span>操作</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；儲存時仍會包含完整資料。</div>' : ''}`;
+}
+
+function openRecordEditor(mode, recordId) {
+  const record = mode === 'preview'
+    ? state.importPreview?.records.find((item) => item.id === recordId)
+    : state.records.find((item) => item.id === recordId);
+  if (!record) return;
+  state.recordEditor = { mode, recordId };
+  $('#recordEditTitle').textContent = mode === 'preview' ? '修正辨識結果' : '編輯修課紀錄';
+  $('#recordEditHelp').textContent = mode === 'preview'
+    ? '修正欄位後儲存到辨識預覽；確認並儲存整批紀錄前仍可移除。'
+    : '儲存後更新目前瀏覽器，並同步到 Firebase（若已設定）。';
+  $('#recordEditError').hidden = true;
+  $('#recordEditError').textContent = '';
+  $('#editRecordTerm').value = record.term ?? '';
+  $('#editRecordCode').value = record.courseCode ?? '';
+  $('#editRecordName').value = record.courseName ?? '';
+  $('#editRecordCredits').value = record.credits ?? '';
+  $('#editRecordScore').value = record.score ?? '';
+  $('#editRecordGradeLabel').value = record.gradeLabel ?? '';
+  $('#editRecordStatus').innerHTML = statusOptions.map((status) => `<option value="${escapeHtml(status)}" ${record.status === status ? 'selected' : ''}>${escapeHtml(status)}</option>`).join('');
+  $('#recordEditDialog').showModal();
+  $('#editRecordTerm').focus();
+}
+
+function closeRecordEditor() {
+  const dialog = $('#recordEditDialog');
+  if (dialog.open) dialog.close();
+  state.recordEditor = null;
+}
+
+function editedRecordFromForm(record) {
+  const scoreText = $('#editRecordScore').value.trim();
+  const next = {
+    ...record,
+    term: $('#editRecordTerm').value.trim(),
+    courseCode: $('#editRecordCode').value.trim().toUpperCase(),
+    courseName: $('#editRecordName').value.trim(),
+    credits: $('#editRecordCredits').value === '' ? '' : Number($('#editRecordCredits').value),
+    score: scoreText === '' ? '' : Number(scoreText),
+    gradeLabel: $('#editRecordGradeLabel').value.trim(),
+    status: scoreText === '' ? $('#editRecordStatus').value : (statusFromScore(Number(scoreText)) || $('#editRecordStatus').value),
+    updatedAt: new Date().toISOString(),
+  };
+  if (scoreText !== '') next.gradeLabel = '';
+  if (next.courseCode !== record.courseCode || next.term !== record.term) {
+    const currentTermMatch = next.term === '1152' && state.courseData?.offerings.some((course) => baseCourseCode(course.courseCode) === baseCourseCode(next.courseCode));
+    next.parseStatus = currentTermMatch ? '人工核對課號' : next.term === '1152' ? '課號未在目前開課資料中，請人工核對' : '人工核對歷史學期紀錄';
+  }
+  return next;
+}
+
+async function submitRecordEdit(event) {
+  event.preventDefault();
+  const editor = state.recordEditor;
+  if (!editor) return;
+  const record = editor.mode === 'preview'
+    ? state.importPreview?.records.find((item) => item.id === editor.recordId)
+    : state.records.find((item) => item.id === editor.recordId);
+  if (!record) { closeRecordEditor(); return; }
+  const next = editedRecordFromForm(record);
+  const otherRecords = editor.mode === 'saved'
+    ? state.records.filter((item) => item.id !== record.id)
+    : state.records;
+  const otherCandidates = editor.mode === 'preview'
+    ? state.importPreview.records.filter((item) => item.id !== record.id)
+    : [];
+  const errors = validateRecord(next, otherRecords, otherCandidates);
+  if (errors.length) {
+    $('#recordEditError').textContent = errors.join('；');
+    $('#recordEditError').hidden = false;
+    return;
+  }
+  next.confirmed = true;
+  next.issues = [];
+  const submit = $('#recordEditForm button[type="submit"]');
+  submit.disabled = true;
+  try {
+    if (editor.mode === 'preview') {
+      state.importPreview.records = state.importPreview.records.map((item) => item.id === record.id ? next : item);
+      closeRecordEditor();
+      renderImportPreview();
+      renderRecords();
+      notify('辨識結果已更新');
+      return;
+    }
+    await persistRecords(state.records.map((item) => item.id === record.id ? next : item), {}, { syncNow: true });
+    closeRecordEditor();
+    notify(state.cloudRecordsError ? '修課紀錄已更新；雲端同步待確認' : '修課紀錄已更新');
+  } catch (error) {
+    $('#recordEditError').textContent = error.message || '儲存修正失敗，請重試。';
+    $('#recordEditError').hidden = false;
+  } finally {
+    submit.disabled = false;
+  }
+}
+
+function removePreviewRecord(recordId) {
+  if (!state.importPreview) return;
+  const removed = state.importPreview.records.find((record) => record.id === recordId);
+  state.importPreview.records = state.importPreview.records.filter((record) => record.id !== recordId);
+  if (!state.importPreview.records.length) state.importPreview = null;
+  renderImportPreview();
+  renderRecords();
+  notify(removed ? `已從預覽移除 ${removed.courseCode || '此紀錄'}` : '辨識預覽已更新');
+}
+
+async function removeSavedRecord(recordId) {
+  const record = state.records.find((item) => item.id === recordId);
+  if (!record) return;
+  const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}（${record.term || '學期待補'}）`;
+  const message = state.cloudRecordsConfigured
+    ? `確定刪除「${label}」？此筆紀錄會從此瀏覽器移除，並同步刪除雲端紀錄。`
+    : `確定刪除「${label}」？此筆紀錄會從目前瀏覽器的修課紀錄移除。`;
+  if (!await openConfirmDialog('刪除這筆修課紀錄', message, '刪除紀錄')) return;
+  try {
+    await persistRecords(state.records.filter((item) => item.id !== recordId), {}, { syncNow: true });
+    notify(state.cloudRecordsError ? '紀錄已從此瀏覽器移除；雲端同步待確認' : '修課紀錄已刪除');
+  } catch (error) {
+    notify(error.message || '刪除紀錄失敗，請重試');
+  }
 }
 
 function parsePastedTranscript() {
@@ -692,8 +825,23 @@ function parsePastedTranscript() {
 async function saveImportedRecords() {
   const preview = state.importPreview;
   if (!preview) return;
+  const unresolved = preview.records.filter((record) => record.confirmed !== true);
+  if (unresolved.length) {
+    const message = `還有 ${unresolved.length} 筆待確認。請先修正或移除，全部確認後才能儲存。`;
+    $('#parseMessage').textContent = message;
+    $('#parseMessage').hidden = false;
+    notify(message);
+    return;
+  }
   const existingKeys = new Set(state.records.map((record) => `${baseCourseCode(record.courseCode)}:${record.term}`));
   const incoming = preview.records.filter((record) => !existingKeys.has(`${baseCourseCode(record.courseCode)}:${record.term}`));
+  if (incoming.length !== preview.records.length) {
+    const message = '辨識清單含有已儲存的課號與學期。請移除重複項目或修正後再儲存。';
+    $('#parseMessage').textContent = message;
+    $('#parseMessage').hidden = false;
+    notify(message);
+    return;
+  }
   if (!incoming.length) { notify('此次辨識的課程已全部存在於修課紀錄'); return; }
   const button = $('#saveCloudRecords');
   button.disabled = true;
@@ -787,6 +935,15 @@ async function handleClick(event) {
   if (event.target.closest('#parseTextButton')) { parsePastedTranscript(); return; }
   if (event.target.closest('#saveCloudRecords')) { await saveImportedRecords(); return; }
   if (event.target.closest('#discardImportPreview')) { state.importPreview = null; renderImportPreview(); renderRecords(); return; }
+  const editPreview = event.target.closest('[data-edit-preview]');
+  if (editPreview) { openRecordEditor('preview', editPreview.dataset.editPreview); return; }
+  const deletePreview = event.target.closest('[data-delete-preview]');
+  if (deletePreview) { removePreviewRecord(deletePreview.dataset.deletePreview); return; }
+  const editSaved = event.target.closest('[data-edit-saved]');
+  if (editSaved) { openRecordEditor('saved', editSaved.dataset.editSaved); return; }
+  const deleteSaved = event.target.closest('[data-delete-saved]');
+  if (deleteSaved) { await removeSavedRecord(deleteSaved.dataset.deleteSaved); return; }
+  if (event.target.closest('#recordEditCancel')) { closeRecordEditor(); return; }
   const avoid = event.target.closest('[data-slot]');
   if (avoid) { avoid.classList.toggle('selected'); avoid.setAttribute('aria-pressed', avoid.classList.contains('selected')); await savePlannerPreferences(); state.plans = null; return; }
   if (event.target.closest('#clearAvoid')) { $$('.avoid-cell').forEach((button) => { button.classList.remove('selected'); button.setAttribute('aria-pressed', 'false'); }); await savePlannerPreferences(); invalidatePlanResults(); return; }
@@ -950,6 +1107,14 @@ $('#transcriptText').addEventListener('input', (event) => {
     renderImportPreview();
     renderRecords();
   }
+});
+$('#recordEditForm').addEventListener('submit', submitRecordEdit);
+$('#recordEditCancel').addEventListener('click', closeRecordEditor);
+$('#recordEditDialog').addEventListener('close', () => { state.recordEditor = null; });
+$('#editRecordScore').addEventListener('input', (event) => {
+  if (event.currentTarget.value.trim() === '') return;
+  const status = statusFromScore(Number(event.currentTarget.value));
+  if (status) $('#editRecordStatus').value = status;
 });
 $('#profileForm').addEventListener('submit', handleProfileSubmit);
 $('#signInButton').addEventListener('click', async () => {
