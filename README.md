@@ -2,6 +2,10 @@
 
 本專案是以原生 HTML、CSS 和 JavaScript 製作的前端模擬系統，提供中央大學學生整理修課紀錄、查看修業進度及規劃課表。系統結果僅供自助參考，不等同校方正式畢業審定，也不會代替選課或保留名額。
 
+## 線上體驗
+
+[開啟中央畢業審查系統](https://c0mpileerr0r.github.io/NCU_Grade_Check/)
+
 ## 功能
 
 - **個人資料**：設定入學年度、系所，以及已申請的輔系、微學程、學分學程或領域專長。
@@ -33,9 +37,7 @@ python -m http.server 8000
 
 預設使用瀏覽器 `localStorage` 儲存登入示範狀態、個人資料、修課紀錄及排課偏好。換瀏覽器或清除網站資料後，這些本機資料不會保留。
 
-若要啟用 Firebase，需在載入 `js/app.js` 前提供 Firebase Web App 的 `apiKey`、`authDomain`、`projectId` 和 `appId`。登入使用 Firebase Google Authentication；Firestore 會同步個人資料、已申請學程、排課偏好及分筆修課紀錄，路徑位於 `users/{uid}/...`。使用者只可讀寫自己的 UID 路徑。Firestore 的規則原型放在 `firestore.rules`，部署前需在 Firebase Console 的「規則」分頁檢查並發布。Firebase SDK 透過 CDN 載入，因此啟用時需要網路連線。
-
-建立 Firestore 資料庫本身不會自動同步資料。還需要發布 `firestore.rules`，並把包含 Firebase 設定的版本部署至網站；手機和電腦必須登入同一個 Google 帳號，才會讀取相同 UID 下的資料。Firestore 讀取成功後，以雲端文件為準；沒有雲端資料時不會用舊的本機副本補回，雲端讀取失敗時也不會把本機副本顯示成最新資料。刪除個人資料會清除該 UID 下的個人資料、學程、所有學期排課偏好及修課紀錄，並在 `courseRecordBooks/current` 留一筆空白同步標記，避免其他裝置把舊的本機副本重新上傳。使用者重新儲存修課紀錄後，標記會由新的紀錄簿取代。
+若要啟用 Firebase，需在載入 `js/app.js` 前提供 `globalThis.NCU_FIREBASE_CONFIG`，內容包含 Firebase Web App 的 `apiKey`、`authDomain`、`projectId` 和 `appId`。設定完成後，登入使用 Firebase Google Authentication，修課紀錄同步至 Cloud Firestore 的 `users/{uid}/courseRecordBooks/current`；個人資料和排課偏好仍儲存在目前瀏覽器。請先在 Firebase 專案啟用 Google 登入、加入網站授權網域，並設定只允許使用者存取自己 UID 路徑的 Firestore 規則。Firebase SDK 透過 CDN 載入，因此啟用時需要網路連線。
 
 ## 更新資料
 
