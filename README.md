@@ -36,6 +36,8 @@ node scripts/benchmark-planner.mjs
 
 基準腳本會輸出執行環境、測試條件、最多 5 組結果及多次量測中位數；Node 測量不代表瀏覽器量測。
 
+測試紀錄與驗收結果請見 [`testing/acceptance-report.md`](testing/acceptance-report.md)、[學生操作測試檢核表](testing/學生操作測試檢核表_更新版.csv) 與 [AI 技術檢核表](testing/AI技術檢核表_更新版.csv)。
+
 ## 資料範圍與限制
 
 - `Major/` 收錄 112 至 115 入學年度的系所修業規則；只有找到相同入學年度與系所的規則時才會套用，不會自動以其他年度規則代替。
