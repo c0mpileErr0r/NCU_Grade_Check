@@ -201,39 +201,33 @@ export const demoRepository = {
           cloudDeletionReactivation: false,
         };
       }
-      let profile = cloud.profile ?? local.profile ?? null;
-      let plannerPreferences = { ...(local.plannerPreferences ?? {}) };
+      let profile = cloud.profile ?? null;
+      let plannerPreferences = {};
       let cloudDataError = '';
-      if (local.profileSyncPending && local.profile) {
+      if (!cloud.profile && local.profileSyncPending && local.profile) {
         await saveCloudProfile(uid, local.profile, cloud);
         profile = local.profile;
-      } else if (!cloud.profile && local.profile) {
-        await saveCloudProfile(uid, local.profile, cloud);
       }
 
-      if (local.plannerPreferencesSyncPending) {
-        for (const [term, preferences] of Object.entries(plannerPreferences)) {
+      if (cloud.preferences) {
+        plannerPreferences[CURRENT_TERM] = cloud.preferences;
+      } else if (local.plannerPreferencesSyncPending) {
+        for (const [term, preferences] of Object.entries(local.plannerPreferences ?? {})) {
           await saveCloudPreferences(uid, term, preferences, cloud);
         }
-      } else if (cloud.preferences) {
-        plannerPreferences[CURRENT_TERM] = cloud.preferences;
-      } else if (plannerPreferences[CURRENT_TERM]) {
-        await saveCloudPreferences(uid, CURRENT_TERM, plannerPreferences[CURRENT_TERM], cloud);
+        plannerPreferences = { ...(local.plannerPreferences ?? {}) };
       }
 
       let records;
       let recordBook;
-      if (local.cloudSyncPending && local.recordBook) {
+      const legacyCloudCourses = Array.isArray(cloud.book?.courses) ? cloud.book.courses : [];
+      const hasCloudRecords = cloud.courses.length > 0 || legacyCloudCourses.length > 0 || (cloud.book && !hasDeletionMarker);
+      if (!hasCloudRecords && local.cloudSyncPending && local.recordBook) {
         recordBook = await writeCloudRecordBook(uid, local.recordBook, cloud);
         records = recordBook.courses ?? localRecords;
       } else {
-        const legacyCloudCourses = Array.isArray(cloud.book?.courses) ? cloud.book.courses : [];
-        records = cloud.courses.length ? cloud.courses : legacyCloudCourses.length ? legacyCloudCourses : localRecords;
-        recordBook = cloud.book && !hasDeletionMarker ? { ...cloud.book, courses: records } : local.recordBook ?? null;
-        if (!cloud.courses.length && records.length) {
-          recordBook ??= { schemaVersion: 1, courses: records, updatedAt: new Date().toISOString(), migratedFromLocal: true };
-          recordBook = await writeCloudRecordBook(uid, recordBook, cloud);
-        }
+        records = cloud.courses.length ? cloud.courses : legacyCloudCourses;
+        recordBook = cloud.book && !hasDeletionMarker ? { ...cloud.book, courses: records } : null;
       }
       const data = {
         ...local,
@@ -249,8 +243,8 @@ export const demoRepository = {
       return { ...data, cloudConfigured: true, cloudDataError, cloudSyncPending: false };
     } catch (error) {
       return {
-        ...local, records: localRecords, cloudConfigured: true,
-        cloudDataError: cloudErrorMessage(error, '雲端資料載入或同步失敗；本機資料仍保留。'),
+        profile: null, records: [], recordBook: null, plannerPreferences: {}, cloudConfigured: true,
+        cloudDataError: `雲端資料載入失敗，未顯示本機副本：${error?.message || '請檢查網路或 Firebase 設定。'}`,
       };
     }
   },

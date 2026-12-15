@@ -1,5 +1,5 @@
 import { authService } from './auth.js';
-import { demoRepository } from './data-store.js?v=cloud-user-data-2';
+import { demoRepository } from './data-store.js?v=cloud-user-data-3';
 import { baseCourseCode, isPlannerEligible, loadCourseData } from './course-service.js?v=distribution-eligibility-1';
 import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, requiredCoursesForTerm } from './rule-service.js?v=major-departments-on-demand-1';
 import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-gap-explanations-1';
