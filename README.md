@@ -35,7 +35,7 @@ python -m http.server 8000
 
 若要啟用 Firebase，需在載入 `js/app.js` 前提供 Firebase Web App 的 `apiKey`、`authDomain`、`projectId` 和 `appId`。登入使用 Firebase Google Authentication；Firestore 會同步個人資料、已申請學程、排課偏好及分筆修課紀錄，路徑位於 `users/{uid}/...`。使用者只可讀寫自己的 UID 路徑。Firestore 的規則原型放在 `firestore.rules`，部署前需在 Firebase Console 的「規則」分頁檢查並發布。Firebase SDK 透過 CDN 載入，因此啟用時需要網路連線。
 
-建立 Firestore 資料庫本身不會自動同步資料。還需要發布 `firestore.rules`，並把包含 Firebase 設定的版本部署至網站；手機和電腦必須登入同一個 Google 帳號，才會讀取相同 UID 下的資料。刪除個人資料會清除該 UID 下的個人資料、學程、所有學期排課偏好及修課紀錄。
+建立 Firestore 資料庫本身不會自動同步資料。還需要發布 `firestore.rules`，並把包含 Firebase 設定的版本部署至網站；手機和電腦必須登入同一個 Google 帳號，才會讀取相同 UID 下的資料。刪除個人資料會清除該 UID 下的個人資料、學程、所有學期排課偏好及修課紀錄，並在 `courseRecordBooks/current` 留一筆空白同步標記，避免其他裝置把舊的本機副本重新上傳。使用者重新儲存修課紀錄後，標記會由新的紀錄簿取代。
 
 ## 更新資料
 

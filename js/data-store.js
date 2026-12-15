@@ -2,6 +2,7 @@ import { cloudRecordsConfigured, firestore } from './firebase-client.js';
 
 const PREFIX = 'ncu-audit-demo-v1';
 const CURRENT_TERM = '1152';
+const DELETION_MARKER = '__personal_data_deleted__';
 
 function readJson(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; }
@@ -140,18 +141,29 @@ async function writeCloudRecordBook(uid, recordBook, cloud = null) {
 }
 
 async function deleteCloudPersonalData(uid) {
-  const { db, sdk, programsRef, coursesRef, preferencesCollectionRef } = await cloudUserRefs(uid);
+  const { db, sdk, bookRef, programsRef, coursesRef, preferencesCollectionRef } = await cloudUserRefs(uid);
+  const marker = {
+    schemaVersion: 1,
+    ownerUid: uid,
+    courseCount: 0,
+    sourceFileName: DELETION_MARKER,
+    sourcePageCount: null,
+    updatedAt: new Date().toISOString(),
+  };
+  // Keep a small cloud marker so a different device cannot migrate its stale
+  // local copy back into Firestore after this deletion.
+  await sdk.setDoc(bookRef, marker);
   const [programs, courses, preferences] = await Promise.all([
     sdk.getDocs(programsRef), sdk.getDocs(coursesRef), sdk.getDocs(preferencesCollectionRef),
   ]);
   const refs = [
     userDoc(sdk, db, uid, 'profile', 'current'),
-    userDoc(sdk, db, uid, 'courseRecordBooks', 'current'),
     ...programs.docs.map((snapshot) => snapshot.ref),
     ...courses.docs.map((snapshot) => snapshot.ref),
     ...preferences.docs.map((snapshot) => snapshot.ref),
   ];
   await Promise.all(refs.map((ref) => sdk.deleteDoc(ref)));
+  return marker;
 }
 
 async function retryPendingDelete(uid) {
@@ -167,7 +179,7 @@ async function retryPendingDelete(uid) {
 
 export const demoRepository = {
   async load(uid) {
-    const local = readJson(localDataKey(uid), null) ?? { profile: null, records: [], plannerPreferences: {} };
+    let local = readJson(localDataKey(uid), null) ?? { profile: null, records: [], plannerPreferences: {} };
     if (cloudRecordsConfigured() && readJson(pendingDeleteKey(uid), null)) {
       const deleteError = await retryPendingDelete(uid);
       if (deleteError) return { profile: null, records: [], recordBook: null, plannerPreferences: {}, cloudConfigured: true, cloudDataError: `本機資料已刪除；雲端刪除待確認：${deleteError}` };
@@ -176,6 +188,19 @@ export const demoRepository = {
     if (!cloudRecordsConfigured()) return { ...local, records: localRecords, cloudConfigured: false };
     try {
       const cloud = await loadCloudUserData(uid);
+      const hasDeletionMarker = cloud.book?.sourceFileName === DELETION_MARKER;
+      if (hasDeletionMarker && (local.cloudDeletionMarker !== cloud.book.updatedAt || !local.cloudDeletionReactivation)) {
+        // Clear only this browser's cached personal data. A fresh edit made
+        // after loading the marker is allowed to sync normally.
+        local = {
+          profile: null,
+          records: [],
+          recordBook: null,
+          plannerPreferences: {},
+          cloudDeletionMarker: cloud.book.updatedAt,
+          cloudDeletionReactivation: false,
+        };
+      }
       let profile = cloud.profile ?? local.profile ?? null;
       let plannerPreferences = { ...(local.plannerPreferences ?? {}) };
       let cloudDataError = '';
@@ -204,7 +229,7 @@ export const demoRepository = {
       } else {
         const legacyCloudCourses = Array.isArray(cloud.book?.courses) ? cloud.book.courses : [];
         records = cloud.courses.length ? cloud.courses : legacyCloudCourses.length ? legacyCloudCourses : localRecords;
-        recordBook = cloud.book ? { ...cloud.book, courses: records } : local.recordBook ?? null;
+        recordBook = cloud.book && !hasDeletionMarker ? { ...cloud.book, courses: records } : local.recordBook ?? null;
         if (!cloud.courses.length && records.length) {
           recordBook ??= { schemaVersion: 1, courses: records, updatedAt: new Date().toISOString(), migratedFromLocal: true };
           recordBook = await writeCloudRecordBook(uid, recordBook, cloud);
@@ -231,7 +256,7 @@ export const demoRepository = {
   },
   async saveProfile(uid, profile) {
     const data = readJson(localDataKey(uid), null) ?? { profile: null, records: [], plannerPreferences: {} };
-    const next = { ...data, profile, updatedAt: new Date().toISOString(), profileSyncPending: cloudRecordsConfigured() };
+    const next = { ...data, profile, updatedAt: new Date().toISOString(), profileSyncPending: cloudRecordsConfigured(), ...(data.cloudDeletionMarker ? { cloudDeletionReactivation: true } : {}) };
     saveLocal(uid, next);
     if (!cloudRecordsConfigured()) return { ...next, cloudError: '' };
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return { ...next, cloudError: '目前離線，個人資料已儲存在此瀏覽器；恢復連線後會再同步。' };
@@ -255,7 +280,7 @@ export const demoRepository = {
       updatedAt: new Date().toISOString(),
     };
     const syncToCloud = cloudRecordsConfigured();
-    saveLocal(uid, { ...data, records, recordBook, cloudSyncPending: syncToCloud });
+    saveLocal(uid, { ...data, records, recordBook, cloudSyncPending: syncToCloud, ...(data.cloudDeletionMarker ? { cloudDeletionReactivation: true } : {}) });
     return { ...recordBook, cloudSyncPending: syncToCloud };
   },
   async syncRecords(uid, recordBook) {
@@ -266,7 +291,7 @@ export const demoRepository = {
     try {
       const syncedBook = await writeCloudRecordBook(uid, recordBook);
       const data = readJson(localDataKey(uid), null) ?? { profile: null, records: [], plannerPreferences: {} };
-      if (data.recordBook?.updatedAt === recordBook.updatedAt) saveLocal(uid, { ...data, recordBook: syncedBook, cloudSyncPending: false });
+      if (data.recordBook?.updatedAt === recordBook.updatedAt) saveLocal(uid, { ...data, recordBook: syncedBook, cloudSyncPending: false, cloudDeletionMarker: undefined, cloudDeletionReactivation: undefined });
       return { synced: true, cloudError: '' };
     } catch (error) {
       return { synced: false, cloudError: cloudErrorMessage(error, '雲端同步失敗，資料已保存在此瀏覽器。') };
@@ -294,6 +319,7 @@ export const demoRepository = {
       plannerPreferences: { ...(data.plannerPreferences ?? {}), [term]: preferences },
       updatedAt: new Date().toISOString(),
       plannerPreferencesSyncPending: cloudRecordsConfigured(),
+      ...(data.cloudDeletionMarker ? { cloudDeletionReactivation: true } : {}),
     };
     saveLocal(uid, next);
     if (!cloudRecordsConfigured()) return { ...next, cloudError: '' };
@@ -315,11 +341,12 @@ export const demoRepository = {
       return { cloudDeleted: false, cloudError: '目前離線，雲端個人資料刪除待確認；恢復連線並重新登入後會重試。' };
     }
     try {
-      await Promise.race([
+      const marker = await Promise.race([
         deleteCloudPersonalData(uid),
         new Promise((_, reject) => setTimeout(() => reject(new Error('雲端回應逾時')), 8000)),
       ]);
       localStorage.removeItem(pendingDeleteKey(uid));
+      saveLocal(uid, { profile: null, records: [], recordBook: null, plannerPreferences: {}, cloudDeletionMarker: marker.updatedAt, cloudDeletionReactivation: false });
       return { cloudDeleted: true, cloudError: '' };
     } catch (error) {
       return { cloudDeleted: false, cloudError: `${cloudDeleteErrorMessage(error, '雲端個人資料刪除失敗。')}恢復連線並重新登入後會重試。` };

@@ -1,5 +1,5 @@
 import { authService } from './auth.js';
-import { demoRepository } from './data-store.js?v=cloud-user-data-1';
+import { demoRepository } from './data-store.js?v=cloud-user-data-2';
 import { baseCourseCode, isPlannerEligible, loadCourseData } from './course-service.js?v=distribution-eligibility-1';
 import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, requiredCoursesForTerm } from './rule-service.js?v=major-departments-on-demand-1';
 import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-gap-explanations-1';
@@ -795,7 +795,7 @@ async function handleClick(event) {
   const copyButton = event.target.closest('[data-copy-plan]');
   if (copyButton) { await copyPlan(Number(copyButton.dataset.copyPlan)); return; }
   if (event.target.closest('#deleteData')) {
-    const confirmed = await openConfirmDialog('刪除我的個人資料', '將刪除你的個人資料、修課紀錄與排課偏好，且無法復原。課程和規則資料不受影響。', '確認刪除');
+    const confirmed = await openConfirmDialog('刪除我的個人資料', '將刪除你的個人資料、修課紀錄與排課偏好，且無法復原。雲端會保留一筆空白同步標記，避免其他裝置恢復舊資料。課程和規則資料不受影響。', '確認刪除');
     if (confirmed) {
       const result = await demoRepository.deletePersonalData(state.user.uid);
       state.profile = null; state.records = []; state.recordBook = null; state.preferences = {}; state.plans = null;
