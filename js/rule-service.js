@@ -16,6 +16,16 @@ export async function loadMajorDepartmentIndex(entryYear) {
   return index;
 }
 
+export async function loadSchoolRequiredRules() {
+  const response = await fetch('./Major/校定必修/共同必修_111起.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error('校定共同必修規則無法載入。');
+  const rules = await response.json();
+  if (!Array.isArray(rules.requiredItems) || !Number.isInteger(Number(rules.applicableAdmissionYear))) {
+    throw new Error('校定共同必修規則格式錯誤。');
+  }
+  return rules;
+}
+
 const gradeNumbers = { 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6 };
 
 function ruleTermMatches(value, targetGrade, targetSemester) {
@@ -27,6 +37,158 @@ function ruleTermMatches(value, targetGrade, targetSemester) {
   if (grade !== targetGrade) return false;
   if (targetSemester === 1) return /上學期|第一學期|第1學期/.test(term);
   return /下學期|第二學期|第2學期/.test(term);
+}
+
+function schoolBaseCode(record) {
+  return String(record?.courseCode ?? '').trim().toUpperCase().split('-')[0];
+}
+
+function schoolCourseName(record) {
+  return String(record?.courseName ?? '').normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu, '').toUpperCase();
+}
+
+function uniqueSchoolRecords(records) {
+  const unique = new Map();
+  for (const record of records) {
+    const code = schoolBaseCode(record);
+    if (code && !unique.has(code)) unique.set(code, record);
+  }
+  return [...unique.values()];
+}
+
+function schoolRecordCredits(records, prefixes) {
+  const acceptedPrefixes = prefixes.map((prefix) => String(prefix).toUpperCase());
+  return uniqueSchoolRecords(records.filter((record) => acceptedPrefixes.some((prefix) => schoolBaseCode(record).startsWith(prefix))))
+    .reduce((sum, record) => sum + Number(record.credits || 0), 0);
+}
+
+function completedRequirementStatus(completed, inProgress, target) {
+  if (completed >= target) return '已完成';
+  if (completed + inProgress >= target) return '修習中';
+  if (inProgress > 0) return '修習中';
+  return '尚缺';
+}
+
+function buildSchoolRequirement(item, profile, completed, inProgress) {
+  const base = {
+    name: item.name,
+    credits: Number(item.credits ?? 0),
+    measure: item.measure ?? (item.credits ? `${item.credits} 學分` : '依學期數規定'),
+    group: 'school', schoolPolicy: true,
+    source: `Major/校定必修.pdf；第${item.article}條；國立中央大學共同必修細則`,
+    sourceLink: './Major/校定必修.pdf',
+  };
+  const prefix = String(item.courseCodePrefix ?? '').toUpperCase();
+  if (item.id === 'chinese') {
+    const nameRules = item.courseNameRules ?? [];
+    const matchesRule = (record, rule) => {
+      const name = schoolCourseName(record);
+      return (rule.matchAny ?? []).some((candidate) => name.includes(schoolCourseName({ courseName: candidate })));
+    };
+    const completedCourses = uniqueSchoolRecords(completed);
+    const inProgressCourses = uniqueSchoolRecords(inProgress);
+    const completedLabels = nameRules.filter((rule) => completedCourses.some((record) => matchesRule(record, rule))).map((rule) => rule.label);
+    const pendingLabels = nameRules.filter((rule) => !completedLabels.includes(rule.label)
+      && inProgressCourses.some((record) => matchesRule(record, rule))).map((rule) => rule.label);
+    const missingLabels = nameRules.map((rule) => rule.label).filter((label) => !completedLabels.includes(label));
+    const done = nameRules.length > 0 && missingLabels.length === 0;
+    return {
+      ...base,
+      status: done ? '已完成' : pendingLabels.length ? '修習中' : '尚缺',
+      evidence: done
+        ? `依已確認課程名稱辨識完成：${completedLabels.join('、')}。`
+        : `依已確認課程名稱比對：已完成 ${completedLabels.join('、') || '—'}${pendingLabels.length ? `；修習中 ${pendingLabels.join('、')}` : ''}；尚缺 ${missingLabels.filter((label) => !pendingLabels.includes(label)).join('、') || '—'}。`,
+    };
+  }
+  if (item.id === 'foreign-language') {
+    const doneCredits = schoolRecordCredits(completed, [prefix]);
+    const activeCredits = schoolRecordCredits(inProgress, [prefix]);
+    const status = completedRequirementStatus(doneCredits, activeCredits, Number(item.credits ?? 0));
+    return {
+      ...base, status,
+      evidence: `依課號 ${prefix} 開頭比對：已完成 ${doneCredits} / ${item.credits} 學分${activeCredits ? `，另有 ${activeCredits} 學分修習中／已選上` : ''}。`,
+    };
+  }
+  if (item.id === 'general-education') {
+    const prefixes = item.generalEducationCreditPrefixes ?? ['CC', 'GS'];
+    const corePrefix = String(item.coreCourseCodePrefix ?? 'CC').toUpperCase();
+    const generalCompleted = uniqueSchoolRecords(completed.filter((record) => prefixes.some((value) => schoolBaseCode(record).startsWith(value))));
+    const generalInProgress = uniqueSchoolRecords(inProgress.filter((record) => prefixes.some((value) => schoolBaseCode(record).startsWith(value))));
+    const doneCredits = generalCompleted.reduce((sum, record) => sum + Number(record.credits || 0), 0);
+    const activeCredits = generalInProgress.reduce((sum, record) => sum + Number(record.credits || 0), 0);
+    const domainMap = item.coreCourseDomains ?? {};
+    const areasFor = (record) => domainMap[schoolBaseCode(record)]?.domains ?? [];
+    const completedCore = generalCompleted.filter((record) => schoolBaseCode(record).startsWith(corePrefix));
+    const activeCore = generalInProgress.filter((record) => schoolBaseCode(record).startsWith(corePrefix));
+    const completedAreas = [...new Set(completedCore.flatMap(areasFor))];
+    const activeAreas = [...new Set(activeCore.flatMap(areasFor))];
+    const completedCoreEvidence = completedCore.flatMap((record) => {
+      const syllabus = domainMap[schoolBaseCode(record)];
+      return (syllabus?.domains ?? []).map((area) => `${schoolBaseCode(record)} ${syllabus.courseName ?? record.courseName ?? ''}：${area}`);
+    });
+    const activeCoreEvidence = activeCore.flatMap((record) => {
+      const syllabus = domainMap[schoolBaseCode(record)];
+      return (syllabus?.domains ?? []).map((area) => `${schoolBaseCode(record)} ${syllabus.courseName ?? record.courseName ?? ''}：${area}（修習中）`);
+    });
+    const unknownCoreCodes = [...new Set([...completedCore, ...activeCore].filter((record) => !areasFor(record).length).map(schoolBaseCode))];
+    const areaTarget = Number(item.minimumCoreDomains ?? 1);
+    const areaSatisfied = completedAreas.length >= areaTarget;
+    const areaInProgress = !areaSatisfied && completedAreas.length + activeAreas.filter((area) => !completedAreas.includes(area)).length >= areaTarget;
+    const status = doneCredits >= Number(item.credits ?? 0) && areaSatisfied ? '已完成'
+      : doneCredits + activeCredits >= Number(item.credits ?? 0) && areaInProgress ? '修習中'
+        : unknownCoreCodes.length && completedAreas.length < areaTarget ? '待確認'
+          : activeCredits > 0 ? '修習中' : '尚缺';
+    const areaText = completedCoreEvidence.length ? completedCoreEvidence.join('；') : '尚未由已完成課程證實';
+    const activeAreaText = activeCoreEvidence.length ? `；修習中領域：${activeCoreEvidence.join('；')}` : '';
+    const unknownText = unknownCoreCodes.length ? `；找不到綱要領域資料的 CC 課號：${unknownCoreCodes.join('、')}` : '';
+    return {
+      ...base, status,
+      evidence: `已完成通識學分 ${doneCredits} / ${item.credits}（CC 核心通識與 GS 通識選修）；已完成核心課程領域：${areaText}${activeAreaText}${activeCredits ? `；另有 ${activeCredits} 學分修習中／已選上` : ''}${unknownText}。領域依 ${item.coreCourseDomainsSemester ?? '目前'} 學期課程綱要判讀。`,
+    };
+  }
+  if (item.id === 'physical-education') {
+    const physicalRecords = (source) => source.filter((record) => schoolBaseCode(record).startsWith(prefix));
+    const firstYearRecords = (source) => physicalRecords(source).filter((record) => {
+      const term = String(record.term ?? '');
+      const academicYear = Number(term.slice(0, 3));
+      return /^\d{4}$/.test(term) && academicYear - Number(profile?.entryYear) + 1 === 1;
+    });
+    const asTerms = (source) => new Set(source.map((record) => `${schoolBaseCode(record)}:${record.term}`));
+    const completedTerms = asTerms(firstYearRecords(completed));
+    const inProgressTerms = [...asTerms(firstYearRecords(inProgress))].filter((key) => !completedTerms.has(key));
+    const excludedNames = (item.excludeCourseNameIncludes ?? []).map((name) => schoolCourseName({ courseName: name }));
+    const isExcludedCourseName = (record) => excludedNames.some((name) => schoolCourseName(record).includes(name));
+    const additionalCourseCodes = (source) => new Set(uniqueSchoolRecords(physicalRecords(source).filter((record) => !isExcludedCourseName(record))).map(schoolBaseCode));
+    const additionalCompletedCodes = additionalCourseCodes(completed);
+    const additionalInProgressCodes = [...additionalCourseCodes(inProgress)].filter((code) => !additionalCompletedCodes.has(code));
+    const freshmanTarget = Number(item.requiredFirstYearCourses ?? 2);
+    const additionalTarget = Number(item.additionalCourseCount ?? 3);
+    const freshmanComplete = completedTerms.size >= freshmanTarget;
+    const additionalComplete = additionalCompletedCodes.size >= additionalTarget;
+    const status = freshmanComplete && additionalComplete ? '已完成'
+      : inProgressTerms.length || additionalInProgressCodes.length ? '修習中' : '尚缺';
+    return {
+      ...base, status,
+      evidence: `依課號 ${prefix} 開頭比對：大一期間已完成 ${Math.min(completedTerms.size, freshmanTarget)} / ${freshmanTarget} 門；另已完成 ${Math.min(additionalCompletedCodes.size, additionalTarget)} / ${additionalTarget} 門不同課號的其他體育課（排除課名含「大一體育」者）${inProgressTerms.length ? `；大一課程另有 ${inProgressTerms.length} 門修習中／已選上` : ''}${additionalInProgressCodes.length ? `；其他體育課另有 ${additionalInProgressCodes.length} 個課號修習中／已選上` : ''}。`,
+    };
+  }
+  if (item.id === 'service-learning') {
+    const nameToken = schoolCourseName({ courseName: item.courseNameIncludes ?? '服務學習課程' });
+    const matches = (record) => schoolCourseName(record).includes(nameToken);
+    const completedCodes = new Set(uniqueSchoolRecords(completed.filter(matches)).map(schoolBaseCode));
+    const inProgressCodes = [...new Set(inProgress.filter(matches).map(schoolBaseCode))].filter((code) => !completedCodes.has(code));
+    const target = Number(item.requiredDistinctCourseCodes ?? 2);
+    const status = completedCodes.size >= target ? '已完成'
+      : (completedCodes.size + inProgressCodes.length >= target || inProgressCodes.length > 0) ? '修習中' : '尚缺';
+    return {
+      ...base, status,
+      evidence: `依課程名稱包含「${item.courseNameIncludes ?? '服務學習課程'}」辨識：已完成 ${Math.min(completedCodes.size, target)} / ${target} 個不同課號${inProgressCodes.length ? `；另有 ${inProgressCodes.length} 個課號修習中／已選上` : ''}。${completedCodes.size >= target ? `已完成課號：${[...completedCodes].join('、')}。` : ''}`,
+    };
+  }
+  return {
+    ...base, status: '待確認',
+    evidence: `${item.description} 修課紀錄尚未依此項規則自動判讀，請依正式資料人工核對。`,
+  };
 }
 
 export function requiredCoursesForTerm(rule, entryYear, planningTerm) {
@@ -103,7 +265,7 @@ export async function loadApplicableRules(profile, index) {
   };
 }
 
-export function evaluateProgress(profile, records, ruleState, appliedProgramProgress = []) {
+export function evaluateProgress(profile, records, ruleState, appliedProgramProgress = [], schoolRuleState = null) {
   const completed = records.filter((record) => record.confirmed === true && record.status === '已完成');
   const inProgress = records.filter((record) => record.confirmed === true && ['修習中', '已選上'].includes(record.status));
   const uniqueCompleted = new Map();
@@ -135,11 +297,23 @@ export function evaluateProgress(profile, records, ruleState, appliedProgramProg
       source: programProgress?.sourcePath || '學程規定資料未載入',
     };
   });
+  const schoolRules = schoolRuleState?.rule;
+  const schoolRulesApply = Boolean(schoolRules && Number(profile?.entryYear) >= Number(schoolRules.applicableAdmissionYear));
+  const schoolRequirements = schoolRulesApply ? (schoolRules.requiredItems ?? []).map((item) =>
+    buildSchoolRequirement(item, profile, completed, inProgress))
+    : schoolRuleState?.status === 'unavailable' && Number(profile?.entryYear) >= 111 ? [{
+    name: '校定共同必修規則', credits: 0, measure: '規則待載入', status: '待確認', group: 'school',
+    schoolPolicy: true,
+    evidence: schoolRuleState.message || '校定規則未載入，無法確認共同必修門檻。',
+    source: 'Major/校定必修/共同必修_111起.json',
+    sourceLink: './Major/校定必修/共同必修_111起.json',
+  }] : [];
   if (!ruleState?.rule || !['ready', 'needs-review'].includes(ruleState.status)) {
     return {
       status: '待確認', completedCredits, inProgressCredits,
       requirements: [
         { name: '主系修業規則', group: 'major', credits: 0, status: '待確認', evidence: ruleState?.message ?? '主系修業規則尚未載入。', source: '適用規則版本待確認' },
+        ...schoolRequirements,
         ...programRequirements,
       ],
       ruleState, message: ruleState?.message ?? '修業規則尚未載入。',
@@ -182,11 +356,12 @@ export function evaluateProgress(profile, records, ruleState, appliedProgramProg
     evidence: `已確認已完成 ${completedCredits} 學分${inProgressCredits ? `，另有 ${inProgressCredits} 學分修習中／已選上` : ''}。總學分不代表其他必修與畢業條件已完成。`,
     source: `${rule.source?.originalFile ?? '修業規則'}；creditSummary.minimumGraduationCredits`,
   });
-  for (const item of rule.commonRequirements ?? []) requirements.push({
+  if (!schoolRulesApply) for (const item of rule.commonRequirements ?? []) requirements.push({
     name: item.name, credits: Number(item.credits ?? 0), status: '待確認',
     evidence: '現有規則摘要未提供可安全自動判讀的課號或完整分配條件。',
     source: `${rule.source?.originalFile ?? '修業規則'}；commonRequirements；人工核對必要`,
   });
+  requirements.push(...schoolRequirements);
   for (const item of rule.graduationConditions ?? []) if (item.needsConfirmation) requirements.push({
     name: item.name, credits: Number(item.minimumCredits ?? 0), status: '待確認',
     evidence: item.visibleDetails ?? '規則註記需人工確認，系統不推定已符合。',
