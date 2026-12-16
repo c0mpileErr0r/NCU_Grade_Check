@@ -1,10 +1,10 @@
 import { authService } from './auth.js';
-import { demoRepository } from './data-store.js?v=cloud-user-data-3';
+import { demoRepository } from './data-store.js?v=records-offline-delete-3';
 import { baseCourseCode, isPlannerEligible, loadCourseData } from './course-service.js?v=distribution-eligibility-1';
-import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, requiredCoursesForTerm } from './rule-service.js?v=major-departments-on-demand-1';
-import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-physical-education-1';
+import { evaluateProgress, loadApplicableRules, loadMajorDepartmentIndex, loadRuleIndex, loadSchoolRequiredRules, requiredCoursesForTerm } from './rule-service.js?v=school-common-requirements-3';
+import { findFixedCourses, formatMeetingTime, generateSchedules, offeringsForRequiredCourse } from './planner.js?v=planner-selection-controls-2';
 import { evaluateDistributionEligibility } from './distribution-service.js?v=distribution-eligibility-1';
-import { parseTranscript, statusFromScore, statusOptions, validateRecord } from './records.js?v=tsv-6';
+import { parseTranscript, validateRecord } from './records.js?v=tsv-5';
 import { buildDepartmentOptions, cleanDepartmentName, parseDepartmentSelection, requiresClassSection, standardizeDepartmentSuffix } from './profile-options.js?v=department-name-1';
 import { loadProgramOptions } from './program-service.js';
 import { loadAppliedProgramProgress } from './program-rules.js?v=applied-program-progress-3';
@@ -19,11 +19,11 @@ const weekdays = [{ id: 1, name: '一' }, { id: 2, name: '二' }, { id: 3, name:
 const timetableWeekdays = weekdays.filter((day) => day.id <= 5);
 const periods = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C'];
 const state = {
-  user: null, profile: null, records: [], recordBook: null, importPreview: null, recordEditor: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', cloudDataError: '', preferences: {}, programs: [],
+  user: null, profile: null, records: [], recordBook: null, importPreview: null, cloudRecordsConfigured: false, cloudRecordsSyncing: false, cloudRecordsSyncPending: false, cloudRecordsError: '', preferences: {}, programs: [],
   programOptions: { minor: [], micro: [], expertise: [], credit: [] },
   page: 'overview', courseData: null, courseError: '', ruleIndex: [], ruleIndexError: '', ruleState: null,
-  majorDepartmentsByYear: {}, majorDepartmentErrors: {}, majorDepartmentLoads: new Map(),
-  evaluation: null, plans: null, selectedFixedIds: null, toastTimer: null,
+  majorDepartmentsByYear: {}, majorDepartmentErrors: {}, majorDepartmentLoads: new Map(), schoolRuleState: null,
+  evaluation: null, plans: null, selectedFixedIds: null, showManualCoursePicker: false, toastTimer: null,
   programProgress: [],
 };
 
@@ -52,10 +52,10 @@ function showLogin() {
 }
 
 function renderStorageMode() {
-  $('#storageMode').textContent = state.cloudDataError || state.cloudRecordsError
+  $('#storageMode').textContent = state.cloudRecordsError
     ? '此瀏覽器已儲存・雲端待同步'
     : state.cloudRecordsSyncing ? '此瀏覽器已儲存・雲端同步中'
-    : state.cloudRecordsConfigured ? '個人資料、修課紀錄與排課偏好可同步雲端' : '資料儲存在此瀏覽器';
+    : state.cloudRecordsConfigured ? '修課紀錄可同步雲端・個人資料與偏好僅此瀏覽器' : '資料儲存在此瀏覽器';
 }
 
 async function loadDataForUser() {
@@ -72,7 +72,6 @@ async function loadDataForUser() {
   state.cloudRecordsSyncing = false;
   state.cloudRecordsSyncPending = saved.cloudSyncPending === true;
   state.cloudRecordsError = saved.cloudError ?? '';
-  state.cloudDataError = saved.cloudDataError ?? '';
   renderStorageMode();
   state.preferences = saved.plannerPreferences ?? {};
   state.courseError = storageError;
@@ -97,19 +96,21 @@ async function loadDataForUser() {
 
 async function refreshRules() {
   state.programProgress = await loadAppliedProgramProgress(state.profile?.appliedPrograms ?? [], state.records);
+  try { state.schoolRuleState = { status: 'ready', rule: await loadSchoolRequiredRules() }; }
+  catch (error) { state.schoolRuleState = { status: 'unavailable', rule: null, message: error.message || '校定共同必修規則無法載入。' }; }
   if (!state.profile) {
     state.ruleState = { status: 'missing-profile', rule: null, message: '請先完成系所與入學學年設定。' };
-    state.evaluation = evaluateProgress(null, state.records, state.ruleState, state.programProgress);
+    state.evaluation = evaluateProgress(null, state.records, state.ruleState, state.programProgress, state.schoolRuleState);
     return;
   }
   if (state.ruleIndexError) {
     state.ruleState = { status: 'unavailable', rule: null, message: state.ruleIndexError };
-    state.evaluation = evaluateProgress(state.profile, state.records, state.ruleState, state.programProgress);
+    state.evaluation = evaluateProgress(state.profile, state.records, state.ruleState, state.programProgress, state.schoolRuleState);
     return;
   }
   try { state.ruleState = await loadApplicableRules(state.profile, state.ruleIndex); }
   catch (error) { state.ruleState = { status: 'unavailable', rule: null, message: error.message }; }
-  state.evaluation = evaluateProgress(state.profile, state.records, state.ruleState, state.programProgress);
+  state.evaluation = evaluateProgress(state.profile, state.records, state.ruleState, state.programProgress, state.schoolRuleState);
 }
 
 function setPage(page) {
@@ -345,11 +346,10 @@ function renderSavedRecords() {
     const status = record.confirmed
       ? (record.status || '待確認')
       : (record.issues?.join('、') || '待確認');
-    const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}`;
-    return `<div class="saved-record-row ${record.confirmed ? '' : 'record-incomplete'}"><span>${escapeHtml(record.term || '學期待補')}</span><b>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</b><span>${record.credits === '' || record.credits == null ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${escapeHtml(grade)}</span><span class="record-status">${escapeHtml(status)}</span><div class="saved-record-actions"><button type="button" data-edit-saved="${escapeHtml(record.id)}" aria-label="編輯 ${escapeHtml(label)}">編輯</button><button type="button" class="delete-saved" data-delete-saved="${escapeHtml(record.id)}" aria-label="刪除 ${escapeHtml(label)}">刪除</button></div></div>`;
+    return `<div class="import-preview-row"><span>${escapeHtml(record.term || '學期待補')}</span><span>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</span><span>${record.credits === '' || record.credits == null ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${escapeHtml(grade)}</span><span>${escapeHtml(status)}</span></div>`;
   }).join('');
   $('#savedRecordsList').innerHTML = records.length
-    ? `<div class="saved-record-row saved-record-head"><span>學期</span><b>課號與課名</b><span>學分</span><span>成績</span><span>狀態</span><span>操作</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；完整紀錄仍會保存並供修業進度計算。</div>' : ''}`
+    ? `<div class="import-preview-row import-preview-head"><span>學期</span><span>課號與課名</span><span>學分</span><span>成績</span><span>狀態／待確認</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；完整紀錄仍會保存並供修業進度計算。</div>' : ''}`
     : '<div class="empty-records">目前尚無已儲存的修課紀錄。</div>';
 }
 
@@ -388,10 +388,11 @@ function renderAudit() {
   $('#requirementCount').textContent = `${requirements.length} 項`;
   const renderRequirement = (item) => {
     const statusClass = item.status === '已完成' ? 'req-complete' : item.status === '修習中' ? 'req-progress' : item.status === '尚缺' ? 'req-missing' : 'req-pending';
-    return `<div class="requirement-item"><div class="requirement-head"><span class="requirement-status ${statusClass}">${escapeHtml(item.status)}</span><strong>${escapeHtml(item.name)}</strong><span class="req-credit">${item.credits ? `${Number(item.credits)} 學分` : '—'}</span></div></div>`;
+    const measure = item.measure ?? (item.credits ? `${Number(item.credits)} 學分` : '—');
+    return `<div class="requirement-item"><div class="requirement-head"><span class="requirement-status ${statusClass}">${escapeHtml(item.status)}</span><strong>${escapeHtml(item.name)}</strong><span class="req-credit">${escapeHtml(measure)}</span></div></div>`;
   };
-  const groupOrder = ['major', 'minor', 'credit', 'micro', 'expertise'];
-  const groupNames = { major: '主系', ...programTypes };
+  const groupOrder = ['major', 'school', 'minor', 'credit', 'micro', 'expertise'];
+  const groupNames = { major: '主系', school: '校定共同必修', ...programTypes };
   const grouped = new Map(groupOrder.map((key) => [key, []]));
   for (const item of requirements) {
     const key = grouped.has(item.group) ? item.group : 'major';
@@ -406,7 +407,7 @@ function renderAudit() {
   $('#requirementList').innerHTML = groupOrder.filter((key) => grouped.get(key).length).map((key) => {
     const items = grouped.get(key);
     const title = groupNames[key] ?? '學程';
-    if (key === 'major') {
+    if (key === 'major' || key === 'school') {
       return `<section class="requirement-group"><div class="requirement-group-heading"><h3>${title}</h3><span>${renderProgressSummary(items)}</span></div><div class="requirement-list">${items.map(renderRequirement).join('')}</div></section>`;
     }
     const programs = new Map();
@@ -442,23 +443,64 @@ function renderAvoidGrid() {
   host.innerHTML = `<div class="avoid-period-label">節次／星期</div>${timetableWeekdays.map((day) => `<div class="avoid-period-label">${day.name}</div>`).join('')}` + periods.map((period) => `<div class="avoid-period-label">${period}</div>${timetableWeekdays.map((day) => { const key = `${day.id}:${period}`; return `<button type="button" class="avoid-cell ${selected.has(key) ? 'selected' : ''}" data-slot="${key}" aria-pressed="${selected.has(key)}" aria-label="星期${day.name}第${period}節${selected.has(key) ? '，已避開' : ''}"></button>`; }).join('')}`).join('');
 }
 
+function getManualFixedCourses(term, recordFixed = []) {
+  if (!state.courseData) return [];
+  const prefs = state.preferences[term] ?? {};
+  const recordFixedBases = new Set(recordFixed.map((course) => baseCourseCode(course.courseCode)));
+  return [...new Set(prefs.manualFixedCourseCodes ?? [])]
+    .map((code) => state.courseData.offerings.find((course) => course.courseCode.toUpperCase() === String(code).toUpperCase()))
+    .filter((course) => course && !recordFixedBases.has(baseCourseCode(course.courseCode)))
+    .map((course) => ({ ...course, manualPlannerFixed: true }));
+}
+
 function renderFixedList() {
   if (!state.courseData) { $('#fixedList').innerHTML = '<div class="fixed-empty">課程資料未載入，無法確認固定時段。</div>'; return { issues: [] }; }
   const prefs = state.preferences['1152'] ?? {};
   const records = state.records.filter((record) => record.confirmed && record.term === '1152' && ['已選上', '修習中'].includes(record.status));
   const selectedIds = Array.isArray(prefs.fixedRecordIds) ? prefs.fixedRecordIds : records.map((record) => record.id);
   state.selectedFixedIds = selectedIds;
-  const result = findFixedCourses(state.records, state.courseData.offerings, '1152', selectedIds);
+  const recordResult = findFixedCourses(state.records, state.courseData.offerings, '1152', selectedIds);
+  const manualCourses = getManualFixedCourses('1152', recordResult.fixed);
+  const result = { ...recordResult, fixed: [...recordResult.fixed, ...manualCourses] };
+  $('#fixedCoursePicker').hidden = !state.showManualCoursePicker;
+  $('#addFixedCourse').setAttribute('aria-expanded', String(state.showManualCoursePicker));
+  $('#addFixedCourse').textContent = state.showManualCoursePicker ? '收合' : '＋ 加入';
   $('#fixedCount').textContent = `${result.fixed.length} 門`;
-  $('#fixedList').innerHTML = records.length ? records.map((record) => {
+  const recordRows = records.map((record) => {
     const code = record.courseCode.toUpperCase();
     const match = state.courseData.offerings.find((course) => course.courseCode.toUpperCase() === code);
     const checked = selectedIds.includes(record.id);
     return `<label class="fixed-row"><input type="checkbox" data-fixed-id="${record.id}" ${checked ? 'checked' : ''}><b>${escapeHtml(record.courseCode)} · ${escapeHtml(record.courseName)}</b><small>${match?.meetingSlots?.map((slot) => `${weekdays.find((day) => day.id === slot.weekday)?.name ?? '?'}${slot.periods.join('')}`).join('、') ?? '時段待確認'}</small></label>`;
-  }).join('') : '<div class="fixed-empty">沒有符合條件的 1152 學期已選上或修習中紀錄。</div>';
+  });
+  const manualRows = manualCourses.map((course) => `<div class="fixed-row fixed-manual-row"><span class="fixed-manual-tag">試排</span><b>${escapeHtml(course.courseCode)} · ${escapeHtml(course.courseNameZh)}</b><small>${escapeHtml(formatMeetingTime(course))}</small><button class="text-button fixed-remove-button" type="button" data-remove-manual-fixed="${escapeHtml(course.courseCode)}" aria-label="移除 ${escapeHtml(course.courseCode)}">移除</button></div>`);
+  const fixedRows = [...recordRows, ...manualRows];
+  $('#fixedList').innerHTML = fixedRows.length ? fixedRows.join('') : '<div class="fixed-empty">沒有固定課程；可按「加入」挑選課程試排。</div>';
+  if (state.showManualCoursePicker) renderFixedCourseMatches($('#fixedCourseSearch').value);
   if (result.issues.length) $('#plannerSaveNote').textContent = result.issues.join(' ');
   else $('#plannerSaveNote').textContent = '條件會儲存在目前瀏覽器。';
   return result;
+}
+
+function renderFixedCourseMatches(query = '') {
+  const host = $('#fixedCourseMatches');
+  if (!state.courseData) { host.innerHTML = '<div class="fixed-course-empty">開課資料尚未載入。</div>'; return; }
+  const term = String(query).trim().toLocaleLowerCase();
+  if (!term) { host.innerHTML = '<div class="fixed-course-empty">輸入課號、課名或開課單位開始搜尋。</div>'; return; }
+  const offerings = state.courseData.offerings.filter((course) => [course.courseCode, course.courseNameZh, course.sourceUnit, course.section]
+    .some((value) => String(value ?? '').toLocaleLowerCase().includes(term))).slice(0, 30);
+  if (!offerings.length) { host.innerHTML = '<div class="fixed-course-empty">找不到符合的開課班次。</div>'; return; }
+  const prefs = state.preferences['1152'] ?? {};
+  const manualBases = new Set((prefs.manualFixedCourseCodes ?? []).map(baseCourseCode));
+  const activeRecordBases = new Set(findFixedCourses(state.records, state.courseData.offerings, '1152', state.selectedFixedIds)
+    .fixed.map((course) => baseCourseCode(course.courseCode)));
+  host.innerHTML = offerings.map((course) => {
+    const base = baseCourseCode(course.courseCode);
+    const alreadyFixed = manualBases.has(base) || activeRecordBases.has(base);
+    const section = String(course.section ?? course.courseCode.split('-')[1] ?? '').toUpperCase();
+    const details = [course.sourceUnit, `${Number(course.credits) || 0} 學分`, section && section !== '*' ? `${section} 班` : '', formatMeetingTime(course)]
+      .filter(Boolean).join(' · ');
+    return `<div class="fixed-course-match"><div class="fixed-course-match-copy"><b>${escapeHtml(course.courseCode)}</b><span>${escapeHtml(course.courseNameZh)}</span><small>${escapeHtml(details)}</small></div><button class="button button-outline button-small" type="button" data-add-offering="${escapeHtml(course.courseCode)}" ${alreadyFixed ? 'disabled' : ''}>${alreadyFixed ? '已固定' : '加入'}</button></div>`;
+  }).join('');
 }
 
 function renderTermRequiredCourses() {
@@ -470,11 +512,16 @@ function renderTermRequiredCourses() {
   const academicYear = Number(term.slice(0, 3));
   const semester = Number(term.slice(3));
   const grade = academicYear - year + 1;
+  const activeRecordCodes = new Set(state.records.filter((record) => record.confirmed && ['已完成', '修習中', '已選上'].includes(record.status))
+    .map((record) => baseCourseCode(record.courseCode)));
   const courses = requiredCoursesForTerm(state.ruleState.rule, year, term)
+    .filter((course) => !activeRecordCodes.has(baseCourseCode(course.courseCode)))
     .sort((a, b) => Number(b.category === '系必修') - Number(a.category === '系必修') || a.courseCode.localeCompare(b.courseCode));
+  const excludedRequired = new Set((state.preferences[term]?.excludedTermRequiredCourseCodes ?? []).map(baseCourseCode));
+  const selectedRequiredCount = courses.filter((course) => !excludedRequired.has(baseCourseCode(course.courseCode))).length;
   const classText = state.profile.classSection ? `${state.profile.classSection} 班` : '此系規則未區分班別';
   $('#termRequiredCaption').textContent = `${grade} 年級${semester === 1 ? '上' : '下'}學期 · ${classText} · 系定必修優先（系、院必修不套用分發條件）`;
-  $('#termRequiredCount').textContent = `${courses.length} 門`;
+  $('#termRequiredCount').textContent = `${selectedRequiredCount}/${courses.length} 已勾選`;
   $('#termRequiredList').innerHTML = courses.length ? courses.map((course) => {
     const allOfferings = state.courseData?.offerings.filter((offering) => baseCourseCode(offering.courseCode) === course.courseCode) ?? [];
     const chosenOfferings = offeringsForRequiredCourse(course.courseCode, allOfferings, state.profile.classSection);
@@ -484,7 +531,8 @@ function renderTermRequiredCourses() {
         return `${section && section !== '*' ? `${section}班：` : ''}${formatMeetingTime(offering)}`;
       }).join('；')
         : allOfferings.length ? `未找到${state.profile.classSection || ''}班時段` : '本學期未開設';
-    return `<div class="term-required-row"><b>${escapeHtml(course.courseCode)}</b><span>${escapeHtml(course.courseName)}</span><small>${escapeHtml(course.category)} · ${escapeHtml(course.term)} · ${Number(course.credits)} 學分</small><span class="term-required-time">${escapeHtml(timeText)}</span></div>`;
+    const checked = !excludedRequired.has(baseCourseCode(course.courseCode));
+    return `<div class="term-required-row"><b>${escapeHtml(course.courseCode)}</b><span>${escapeHtml(course.courseName)}</span><small>${escapeHtml(course.category)} · ${escapeHtml(course.term)} · ${Number(course.credits)} 學分</small><span class="term-required-time">${escapeHtml(timeText)}</span><label class="term-required-toggle"><input type="checkbox" data-term-required-code="${escapeHtml(course.courseCode)}" ${checked ? 'checked' : ''}><span>納入排課</span></label></div>`;
   }).join('') : '<div class="fixed-empty">此年度規則尚未整理出可對應本學期的必修課號。</div>';
   panel.hidden = false;
   return courses;
@@ -499,7 +547,7 @@ function renderPlanner() {
     $('#plannerDataSummary').textContent = '1152 學期 · 開課資料尚未載入';
     $('#plannerFileCount').textContent = '資料未載入';
     $('#retryCourseData').hidden = false;
-    $('#eligibleCount').textContent = '—'; $('#notOpenCount').textContent = '—'; $('#uncertainCount').textContent = '—';
+    $('#eligibleCount').textContent = '—'; $('#uncertainCount').textContent = '—';
     $('#courseDataMessage').textContent = state.courseError || '課程資料無法載入。';
     $('#courseDataMessage').hidden = false;
   } else {
@@ -510,11 +558,12 @@ function renderPlanner() {
     $('#plannerFileCount').textContent = `${formatCount(state.courseData.files.length)} 份檔案`;
     const distributionContext = getDistributionContext();
     $('#eligibleCount').textContent = String(courses.filter((course) => isPlannerEligible(course, distributionContext)).length);
-    $('#notOpenCount').textContent = String(courses.filter((course) => course.offeringStatus === '不開放初選').length);
+
     $('#uncertainCount').textContent = String(courses.filter((course) => course.timeStatus !== '可解析'
       || evaluateDistributionEligibility(course, distributionContext).status === 'unknown'
       || course.offeringStatus === '開課狀態待確認').length);
   }
+  $('#addFixedCourse').disabled = !state.courseData;
   renderAvoidGrid();
   renderFixedList();
   const profileCheck = plannerProfileCheck();
@@ -555,24 +604,28 @@ function renderPlanResult() {
   const result = state.plans;
   $('#planCount').textContent = `${result.plans.length} 組`;
   const snapshot = state.courseData?.retrievedAt ?? '—';
-  $('#planResultCaption').textContent = `${result.plans.length ? '依序優先涵蓋系定必修、本學期應修必修與已申請學程尚缺項目，再安排其他課程。' : '目前資料與條件下沒有可輸出的組合。'} 資料版本：1152-${snapshot}。`;
+  $('#planResultCaption').textContent = `${result.plans.length ? '依序優先涵蓋已勾選的系定必修、本學期應修必修與已申請學程尚缺項目，再安排其他課程。' : '目前資料與條件下沒有可輸出的組合。'} 資料版本：1152-${snapshot}。`;
   $('#plannerDisclaimer').textContent = `資料擷取自 ${snapshot}，靜態資料不代表目前開課、剩餘名額或保證選上。`;
-  $('#excludedCount').textContent = `${result.excluded.length} 班`;
+  const programGapCourseCount = new Set(result.excluded.filter((item) => item.programReasons?.length)
+    .map((item) => baseCourseCode(item.course.courseCode))).size;
+  $('#excludedCount').textContent = `${result.excluded.length} 項`;
+  $('#excludedPriorityCount').textContent = `學程尚缺 ${programGapCourseCount} 門課`;
   if (!result.plans.length) {
     const summary = new Map();
+    for (const item of result.excluded) for (const reason of item.programReasons ?? []) summary.set(reason, (summary.get(reason) ?? 0) + 1);
     for (const item of result.excluded) for (const reason of item.reasons) summary.set(reason, (summary.get(reason) ?? 0) + 1);
     const reasonRows = [...summary.entries()].map(([reason, count]) => `<li>${escapeHtml(reason)}：${count} 班</li>`).join('');
     const messages = [...result.warnings];
     if (state.courseError) messages.unshift(state.courseError);
     $('#planList').innerHTML = `<div class="plan-empty"><div class="plan-empty-icon">!</div><h3>${messages.some((message) => message.includes('超過')) ? '目前固定課程超過學分上限' : '目前沒有可行排課組合'}</h3><p>${escapeHtml(messages.join(' ') || '資料中的班次未符合自動排課條件；系統不會把未確認班次當成可選課程。')}</p>${reasonRows ? `<ul>${reasonRows}</ul>` : ''}<p>你可以調整學分上限或避開時段，再重新計算。名額與選課資格請以校方系統為準。</p></div>`;
   } else {
-    $('#planList').innerHTML = result.plans.map((plan, index) => `<article class="plan-card"><div class="plan-card-head"><h3>建議組合 ${index + 1}</h3><span class="mini-badge badge-ok">系定必修 ${plan.departmentRequiredCovered}/${plan.departmentRequiredTotal}</span></div><div class="plan-card-meta"><span>本學期應修必修 <b>${plan.requiredCovered}/${plan.requiredTotal}</b></span>${plan.programRequiredTotal ? `<span>學程待修項目 <b>${plan.programRequiredCovered}/${plan.programRequiredTotal}</b></span>` : ''}<span>總學分 <b>${plan.credits}</b></span><span>課程 <b>${plan.courses.length}</b> 門</span><span>資料擷取日 <b>${escapeHtml(snapshot)}</b></span></div><div class="week-grid">${renderWeekGrid(plan.courses)}</div><div class="plan-courses">${plan.courses.map((course) => `<div class="plan-course"><b>${escapeHtml(course.courseNameZh)}</b><span>${escapeHtml(course.credits)} 學分 · 週${course.meetingSlots.map((slot) => `${weekdays.find((day) => day.id === slot.weekday)?.name ?? '?'} ${slot.periods.join('')}`).join('、週')}</span><small class="course-gap-note">${(course.gapReasons ?? []).map(escapeHtml).join('；')}</small></div>`).join('')}</div><div class="plan-actions"><button data-copy-plan="${index}">複製課號／班次</button><a class="external-selection-link" href="https://cis.ncu.edu.tw/Course/main/news/announce" target="_blank" rel="noopener noreferrer">前往校方選課系統 ↗</a></div></article>`).join('');
+    $('#planList').innerHTML = result.plans.map((plan, index) => `<article class="plan-card"><div class="plan-card-head"><h3>建議組合 ${index + 1}</h3><span class="mini-badge badge-ok">已勾選系定必修 ${plan.departmentRequiredCovered}/${plan.departmentRequiredTotal}</span></div><div class="plan-card-meta"><span>已勾選應修必修 <b>${plan.requiredCovered}/${plan.requiredTotal}</b></span>${plan.programRequiredTotal ? `<span>學程待修項目 <b>${plan.programRequiredCovered}/${plan.programRequiredTotal}</b></span>` : ''}<span>總學分 <b>${plan.credits}</b></span><span>課程 <b>${plan.courses.length}</b> 門</span><span>資料擷取日 ${escapeHtml(snapshot)}</span></div><div class="week-grid">${renderWeekGrid(plan.courses)}</div><div class="plan-courses">${plan.courses.map((course) => `<div class="plan-course"><b>${escapeHtml(course.courseNameZh)}</b><span>${escapeHtml(course.credits)} 學分 · 週${course.meetingSlots.map((slot) => `${weekdays.find((day) => day.id === slot.weekday)?.name ?? '?'} ${slot.periods.join('')}`).join('、週')}</span><small class="course-gap-note">${(course.gapReasons ?? []).map(escapeHtml).join('；')}</small></div>`).join('')}</div><div class="plan-actions"><button data-copy-plan="${index}">複製課號／班次</button><a class="external-selection-link" href="https://course.ncu.edu.tw/" target="_blank" rel="noopener noreferrer">前往校方選課系統 ↗</a></div></article>`).join('');
   }
   const preview = result.excluded.slice(0, 50);
-  $('#excludedList').innerHTML = preview.map(({ course, reasons }) => {
+  $('#excludedList').innerHTML = preview.map(({ course, reasons, programReasons = [] }) => {
     const distributionText = String(course.distributionConditionText ?? '').trim();
-    const explanation = `${reasons.join('、')}${distributionText ? `；分發條件：${distributionText}` : ''}`;
-    return `<div class="excluded-row"><b>${escapeHtml(course.courseCode)}</b><span>${escapeHtml(course.courseNameZh)}</span><span>${escapeHtml(explanation)}</span></div>`;
+    const explanation = `${programReasons.length ? `${programReasons.join('、')}；` : ''}${reasons.join('、')}${distributionText ? `；分發條件：${distributionText}` : ''}`;
+    return `<div class="excluded-row${programReasons.length ? ' is-program-gap' : ''}"><b>${escapeHtml(course.courseCode)}${programReasons.length ? `<small>${course.noOffering ? '本學期無開課' : '學程尚缺'}</small>` : ''}</b><span>${escapeHtml(course.courseNameZh)}</span><span>${escapeHtml(explanation)}</span></div>`;
   }).join('') + (result.excluded.length > preview.length ? `<div class="excluded-row"><b>其餘 ${result.excluded.length - preview.length} 班</b><span>已省略預覽；共 ${result.excluded.length} 班</span><span>依相同規則排除</span></div>` : '');
 }
 
@@ -596,11 +649,9 @@ async function savePlannerPreferences(showMessage = false) {
   const fixedRecordIds = [...$$('[data-fixed-id]:checked')].map((input) => input.dataset.fixedId);
   const preferences = { ...old, creditLimit, avoidSlots, fixedRecordIds, updatedAt: new Date().toISOString() };
   state.preferences['1152'] = preferences;
-  const saved = await demoRepository.savePlannerPreferences(state.user.uid, '1152', preferences);
-  state.cloudDataError = saved.cloudError ?? '';
-  renderStorageMode();
+  await demoRepository.savePlannerPreferences(state.user.uid, '1152', preferences);
   invalidatePlanResults();
-  if (showMessage) notify(state.cloudDataError ? '排課條件已儲存於此瀏覽器；雲端同步待確認' : '排課條件已儲存');
+  if (showMessage) notify('排課條件已儲存');
 }
 
 function syncRecordBookInBackground(uid, recordBook) {
@@ -623,7 +674,7 @@ function syncRecordBookInBackground(uid, recordBook) {
   });
 }
 
-async function persistRecords(records, metadata = {}, { syncNow = false } = {}) {
+async function persistRecords(records, metadata = {}) {
   const uid = state.user.uid;
   const savedBook = await demoRepository.saveRecords(state.user.uid, records, {
     student: metadata.student ?? state.recordBook?.student ?? {},
@@ -639,15 +690,7 @@ async function persistRecords(records, metadata = {}, { syncNow = false } = {}) 
   invalidatePlanResults();
   renderRecords(); renderOverview();
   void refreshRules().then(() => { renderAudit(); renderOverview(); }).catch((error) => console.error(error));
-  if (state.cloudRecordsSyncing && syncNow) {
-    const result = await demoRepository.syncRecords(uid, savedBook);
-    state.cloudRecordsSyncing = false;
-    state.cloudRecordsSyncPending = !result.synced;
-    state.cloudRecordsError = result.cloudError ?? '';
-    if (result.synced) state.recordBook = { ...savedBook, cloudSyncPending: false };
-    renderStorageMode();
-    renderRecords();
-  } else if (state.cloudRecordsSyncing) syncRecordBookInBackground(uid, savedBook);
+  if (state.cloudRecordsSyncing) syncRecordBookInBackground(uid, savedBook);
 }
 
 function renderImportPreview() {
@@ -657,132 +700,8 @@ function renderImportPreview() {
   const { records, sourceLabel } = preview;
   const complete = records.filter((record) => record.confirmed).length;
   $('#importPreviewSummary').textContent = `${sourceLabel} · 辨識 ${records.length} 筆課程，其中 ${complete} 筆欄位完整${records.length - complete ? `，${records.length - complete} 筆待確認` : ''}。`;
-  const rows = records.slice(0, 400).map((record) => {
-    const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}`;
-    return `<div class="preview-record-row ${record.confirmed ? '' : 'record-incomplete'}"><span>${escapeHtml(record.term || '學期待補')}</span><b>${escapeHtml(record.courseCode || '課號待確認')} · ${escapeHtml(record.courseName || '課名未辨識')}</b><span>${record.credits === '' ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${record.score === '' ? escapeHtml(record.gradeLabel || record.status) : `${escapeHtml(record.score)} 分`}</span><span>${escapeHtml(record.issues?.join('、') || record.status)}</span><div class="record-actions"><button type="button" data-edit-preview="${escapeHtml(record.id)}" aria-label="修正 ${escapeHtml(label)}">修正</button><button type="button" class="delete-record" data-delete-preview="${escapeHtml(record.id)}" aria-label="移除 ${escapeHtml(label)}">移除</button></div></div>`;
-  }).join('');
-  $('#importPreviewRecords').innerHTML = `<div class="preview-record-row preview-record-head"><span>學期</span><b>課號與課名</b><span>學分</span><span>成績</span><span>狀態／待確認</span><span>操作</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；儲存時仍會包含完整資料。</div>' : ''}`;
-}
-
-function openRecordEditor(mode, recordId) {
-  const record = mode === 'preview'
-    ? state.importPreview?.records.find((item) => item.id === recordId)
-    : state.records.find((item) => item.id === recordId);
-  if (!record) return;
-  state.recordEditor = { mode, recordId };
-  $('#recordEditTitle').textContent = mode === 'preview' ? '修正辨識結果' : '編輯修課紀錄';
-  $('#recordEditHelp').textContent = mode === 'preview'
-    ? '修正欄位後儲存到辨識預覽；確認並儲存整批紀錄前仍可移除。'
-    : '儲存後更新目前瀏覽器，並同步到 Firebase（若已設定）。';
-  $('#recordEditError').hidden = true;
-  $('#recordEditError').textContent = '';
-  $('#editRecordTerm').value = record.term ?? '';
-  $('#editRecordCode').value = record.courseCode ?? '';
-  $('#editRecordName').value = record.courseName ?? '';
-  $('#editRecordCredits').value = record.credits ?? '';
-  $('#editRecordScore').value = record.score ?? '';
-  $('#editRecordGradeLabel').value = record.gradeLabel ?? '';
-  $('#editRecordStatus').innerHTML = statusOptions.map((status) => `<option value="${escapeHtml(status)}" ${record.status === status ? 'selected' : ''}>${escapeHtml(status)}</option>`).join('');
-  $('#recordEditDialog').showModal();
-  $('#editRecordTerm').focus();
-}
-
-function closeRecordEditor() {
-  const dialog = $('#recordEditDialog');
-  if (dialog.open) dialog.close();
-  state.recordEditor = null;
-}
-
-function editedRecordFromForm(record) {
-  const scoreText = $('#editRecordScore').value.trim();
-  const next = {
-    ...record,
-    term: $('#editRecordTerm').value.trim(),
-    courseCode: $('#editRecordCode').value.trim().toUpperCase(),
-    courseName: $('#editRecordName').value.trim(),
-    credits: $('#editRecordCredits').value === '' ? '' : Number($('#editRecordCredits').value),
-    score: scoreText === '' ? '' : Number(scoreText),
-    gradeLabel: $('#editRecordGradeLabel').value.trim(),
-    status: scoreText === '' ? $('#editRecordStatus').value : (statusFromScore(Number(scoreText)) || $('#editRecordStatus').value),
-    updatedAt: new Date().toISOString(),
-  };
-  if (scoreText !== '') next.gradeLabel = '';
-  if (next.courseCode !== record.courseCode || next.term !== record.term) {
-    const currentTermMatch = next.term === '1152' && state.courseData?.offerings.some((course) => baseCourseCode(course.courseCode) === baseCourseCode(next.courseCode));
-    next.parseStatus = currentTermMatch ? '人工核對課號' : next.term === '1152' ? '課號未在目前開課資料中，請人工核對' : '人工核對歷史學期紀錄';
-  }
-  return next;
-}
-
-async function submitRecordEdit(event) {
-  event.preventDefault();
-  const editor = state.recordEditor;
-  if (!editor) return;
-  const record = editor.mode === 'preview'
-    ? state.importPreview?.records.find((item) => item.id === editor.recordId)
-    : state.records.find((item) => item.id === editor.recordId);
-  if (!record) { closeRecordEditor(); return; }
-  const next = editedRecordFromForm(record);
-  const otherRecords = editor.mode === 'saved'
-    ? state.records.filter((item) => item.id !== record.id)
-    : state.records;
-  const otherCandidates = editor.mode === 'preview'
-    ? state.importPreview.records.filter((item) => item.id !== record.id)
-    : [];
-  const errors = validateRecord(next, otherRecords, otherCandidates);
-  if (errors.length) {
-    $('#recordEditError').textContent = errors.join('；');
-    $('#recordEditError').hidden = false;
-    return;
-  }
-  next.confirmed = true;
-  next.issues = [];
-  const submit = $('#recordEditForm button[type="submit"]');
-  submit.disabled = true;
-  try {
-    if (editor.mode === 'preview') {
-      state.importPreview.records = state.importPreview.records.map((item) => item.id === record.id ? next : item);
-      closeRecordEditor();
-      renderImportPreview();
-      renderRecords();
-      notify('辨識結果已更新');
-      return;
-    }
-    await persistRecords(state.records.map((item) => item.id === record.id ? next : item), {}, { syncNow: true });
-    closeRecordEditor();
-    notify(state.cloudRecordsError ? '修課紀錄已更新；雲端同步待確認' : '修課紀錄已更新');
-  } catch (error) {
-    $('#recordEditError').textContent = error.message || '儲存修正失敗，請重試。';
-    $('#recordEditError').hidden = false;
-  } finally {
-    submit.disabled = false;
-  }
-}
-
-function removePreviewRecord(recordId) {
-  if (!state.importPreview) return;
-  const removed = state.importPreview.records.find((record) => record.id === recordId);
-  state.importPreview.records = state.importPreview.records.filter((record) => record.id !== recordId);
-  if (!state.importPreview.records.length) state.importPreview = null;
-  renderImportPreview();
-  renderRecords();
-  notify(removed ? `已從預覽移除 ${removed.courseCode || '此紀錄'}` : '辨識預覽已更新');
-}
-
-async function removeSavedRecord(recordId) {
-  const record = state.records.find((item) => item.id === recordId);
-  if (!record) return;
-  const label = `${record.courseCode || '課號待確認'} ${record.courseName || '課名未辨識'}（${record.term || '學期待補'}）`;
-  const message = state.cloudRecordsConfigured
-    ? `確定刪除「${label}」？此筆紀錄會從此瀏覽器移除，並同步刪除雲端紀錄。`
-    : `確定刪除「${label}」？此筆紀錄會從目前瀏覽器的修課紀錄移除。`;
-  if (!await openConfirmDialog('刪除這筆修課紀錄', message, '刪除紀錄')) return;
-  try {
-    await persistRecords(state.records.filter((item) => item.id !== recordId), {}, { syncNow: true });
-    notify(state.cloudRecordsError ? '紀錄已從此瀏覽器移除；雲端同步待確認' : '修課紀錄已刪除');
-  } catch (error) {
-    notify(error.message || '刪除紀錄失敗，請重試');
-  }
+  const rows = records.slice(0, 400).map((record) => `<div class="import-preview-row"><span>${escapeHtml(record.term || '學期待補')}</span><span>${escapeHtml(record.courseCode)} · ${escapeHtml(record.courseName || '課名未辨識')}</span><span>${record.credits === '' ? '待補' : `${escapeHtml(record.credits)} 學分`}</span><span>${record.score === '' ? escapeHtml(record.gradeLabel || record.status) : `${escapeHtml(record.score)} 分`}</span><span>${escapeHtml(record.issues?.join('、') || record.status)}</span></div>`).join('');
+  $('#importPreviewRecords').innerHTML = `<div class="import-preview-row import-preview-head"><span>學期</span><span>課號與課名</span><span>學分</span><span>成績</span><span>狀態／待確認</span></div>${rows}${records.length > 400 ? '<div class="import-preview-note">畫面最多顯示 400 筆；儲存時仍會包含完整資料。</div>' : ''}`;
 }
 
 function parsePastedTranscript() {
@@ -825,23 +744,8 @@ function parsePastedTranscript() {
 async function saveImportedRecords() {
   const preview = state.importPreview;
   if (!preview) return;
-  const unresolved = preview.records.filter((record) => record.confirmed !== true);
-  if (unresolved.length) {
-    const message = `還有 ${unresolved.length} 筆待確認。請先修正或移除，全部確認後才能儲存。`;
-    $('#parseMessage').textContent = message;
-    $('#parseMessage').hidden = false;
-    notify(message);
-    return;
-  }
   const existingKeys = new Set(state.records.map((record) => `${baseCourseCode(record.courseCode)}:${record.term}`));
   const incoming = preview.records.filter((record) => !existingKeys.has(`${baseCourseCode(record.courseCode)}:${record.term}`));
-  if (incoming.length !== preview.records.length) {
-    const message = '辨識清單含有已儲存的課號與學期。請移除重複項目或修正後再儲存。';
-    $('#parseMessage').textContent = message;
-    $('#parseMessage').hidden = false;
-    notify(message);
-    return;
-  }
   if (!incoming.length) { notify('此次辨識的課程已全部存在於修課紀錄'); return; }
   const button = $('#saveCloudRecords');
   button.disabled = true;
@@ -871,18 +775,26 @@ async function generatePlans() {
   await savePlannerPreferences(false);
   const preferences = state.preferences['1152'];
   const fixedResult = findFixedCourses(state.records, state.courseData.offerings, '1152', preferences.fixedRecordIds);
+  fixedResult.fixed.push(...getManualFixedCourses(planningTerm, fixedResult.fixed));
   const activeRecordCodes = new Set(state.records.filter((record) => record.confirmed && ['已完成', '修習中', '已選上'].includes(record.status)).map((record) => baseCourseCode(record.courseCode)));
+  const termPreferences = state.preferences[planningTerm] ?? {};
+  const excludedTermRequiredCodes = new Set((termPreferences.excludedTermRequiredCourseCodes ?? []).map(baseCourseCode));
   const termRequiredCourses = requiredCoursesForTerm(state.ruleState?.rule, state.profile?.entryYear, planningTerm)
-    .filter((item) => !activeRecordCodes.has(baseCourseCode(item.courseCode)));
+    .filter((item) => !activeRecordCodes.has(baseCourseCode(item.courseCode))
+      && !excludedTermRequiredCodes.has(baseCourseCode(item.courseCode)));
   const required = termRequiredCourses.map((item) => item.courseCode);
   const departmentRequired = termRequiredCourses.filter((item) => item.category === '系必修').map((item) => item.courseCode);
   const programRequirementGroups = (state.programProgress ?? []).flatMap((program) => (program.remainingCourseGroups ?? [])
     .map((group) => {
       const courses = Array.isArray(group) ? group : Array.isArray(group.courses) ? group.courses : [];
+      const remainingCourses = courses.map((course) => typeof course === 'string'
+        ? { code: course, name: course, credits: 0 }
+        : { code: course.code, name: course.name || course.code, credits: Number(course.credits) || 0 })
+        .filter((course) => course.code && !activeRecordCodes.has(baseCourseCode(course.code)));
       return {
         programName: [program.programName, group.name].filter(Boolean).join(' · '),
-        courseCodes: courses.map((course) => typeof course === 'string' ? course : course.code)
-          .filter((code) => code && !activeRecordCodes.has(baseCourseCode(code))),
+        courseCodes: remainingCourses.map((course) => course.code),
+        courses: remainingCourses,
       };
     }))
     .filter((group) => group.courseCodes.length);
@@ -929,21 +841,54 @@ async function handleClick(event) {
   if (event.target.closest('#topProfile')) { setPage('profile'); return; }
   if (event.target.closest('#sideSignOut')) { await authService.signOut(); state.user = null; showLogin(); return; }
   if (event.target.closest('#mobileMenu')) { $('#appShell').classList.toggle('menu-open'); return; }
+  if (event.target.closest('#addFixedCourse')) {
+    state.showManualCoursePicker = !state.showManualCoursePicker;
+    renderFixedList();
+    if (state.showManualCoursePicker) $('#fixedCourseSearch').focus();
+    return;
+  }
+  const addOffering = event.target.closest('[data-add-offering]');
+  if (addOffering) {
+    const offering = state.courseData?.offerings.find((course) => course.courseCode.toUpperCase() === addOffering.dataset.addOffering.toUpperCase());
+    if (!offering) { notify('找不到所選開課班次'); return; }
+    const term = $('#plannerTerm').value || '1152';
+    const prefs = state.preferences[term] ?? {};
+    const manualCodes = [...new Set(prefs.manualFixedCourseCodes ?? [])];
+    const recordFixed = findFixedCourses(state.records, state.courseData.offerings, term, prefs.fixedRecordIds).fixed;
+    const recordBases = new Set(recordFixed.map((course) => baseCourseCode(course.courseCode)));
+    if (manualCodes.some((code) => baseCourseCode(code) === baseCourseCode(offering.courseCode))
+      || recordBases.has(baseCourseCode(offering.courseCode))) { notify('這門課已列為固定課程'); return; }
+    manualCodes.push(offering.courseCode);
+    state.preferences[term] = { ...prefs, manualFixedCourseCodes: manualCodes };
+    await savePlannerPreferences();
+    invalidatePlanResults();
+    renderFixedList();
+    renderFixedCourseMatches($('#fixedCourseSearch').value);
+    notify('已加入試排固定課程');
+    return;
+  }
+  const removeManualFixed = event.target.closest('[data-remove-manual-fixed]');
+  if (removeManualFixed) {
+    const term = $('#plannerTerm').value || '1152';
+    const prefs = state.preferences[term] ?? {};
+    const code = removeManualFixed.dataset.removeManualFixed.toUpperCase();
+    state.preferences[term] = {
+      ...prefs,
+      manualFixedCourseCodes: (prefs.manualFixedCourseCodes ?? []).filter((item) => String(item).toUpperCase() !== code),
+    };
+    await savePlannerPreferences();
+    invalidatePlanResults();
+    renderFixedList();
+    renderFixedCourseMatches($('#fixedCourseSearch').value);
+    notify('已從試排固定課程移除');
+    return;
+  }
   if (event.target.closest('#addProgram')) { state.programs.push({ type: 'minor', name: '' }); renderProgramRows(); return; }
   const removeProgram = event.target.closest('[data-remove-program]');
   if (removeProgram) { state.programs.splice(Number(removeProgram.dataset.removeProgram), 1); renderProgramRows(); return; }
   if (event.target.closest('#parseTextButton')) { parsePastedTranscript(); return; }
   if (event.target.closest('#saveCloudRecords')) { await saveImportedRecords(); return; }
   if (event.target.closest('#discardImportPreview')) { state.importPreview = null; renderImportPreview(); renderRecords(); return; }
-  const editPreview = event.target.closest('[data-edit-preview]');
-  if (editPreview) { openRecordEditor('preview', editPreview.dataset.editPreview); return; }
-  const deletePreview = event.target.closest('[data-delete-preview]');
-  if (deletePreview) { removePreviewRecord(deletePreview.dataset.deletePreview); return; }
-  const editSaved = event.target.closest('[data-edit-saved]');
-  if (editSaved) { openRecordEditor('saved', editSaved.dataset.editSaved); return; }
-  const deleteSaved = event.target.closest('[data-delete-saved]');
-  if (deleteSaved) { await removeSavedRecord(deleteSaved.dataset.deleteSaved); return; }
-  if (event.target.closest('#recordEditCancel')) { closeRecordEditor(); return; }
   const avoid = event.target.closest('[data-slot]');
   if (avoid) { avoid.classList.toggle('selected'); avoid.setAttribute('aria-pressed', avoid.classList.contains('selected')); await savePlannerPreferences(); state.plans = null; return; }
   if (event.target.closest('#clearAvoid')) { $$('.avoid-cell').forEach((button) => { button.classList.remove('selected'); button.setAttribute('aria-pressed', 'false'); }); await savePlannerPreferences(); invalidatePlanResults(); return; }
@@ -952,12 +897,11 @@ async function handleClick(event) {
   const copyButton = event.target.closest('[data-copy-plan]');
   if (copyButton) { await copyPlan(Number(copyButton.dataset.copyPlan)); return; }
   if (event.target.closest('#deleteData')) {
-    const confirmed = await openConfirmDialog('刪除我的個人資料', '將刪除你的個人資料、修課紀錄與排課偏好，且無法復原。雲端會保留一筆空白同步標記，避免其他裝置恢復舊資料。課程和規則資料不受影響。', '確認刪除');
+    const confirmed = await openConfirmDialog('刪除我的個人資料', '將刪除你的個人資料、修課紀錄與排課偏好，且無法復原。課程和規則資料不受影響。', '確認刪除');
     if (confirmed) {
       const result = await demoRepository.deletePersonalData(state.user.uid);
       state.profile = null; state.records = []; state.recordBook = null; state.preferences = {}; state.plans = null;
       state.cloudRecordsError = result.cloudError || '';
-      state.cloudDataError = result.cloudError || '';
       state.cloudRecordsSyncPending = false; state.cloudRecordsSyncing = false;
       renderStorageMode();
       await refreshRules(); renderAll();
@@ -1041,6 +985,18 @@ async function handleChange(event) {
     invalidatePlanResults();
     renderFixedList();
   }
+  if (event.target.matches('[data-term-required-code]')) {
+    const term = $('#plannerTerm').value || '1152';
+    const code = baseCourseCode(event.target.dataset.termRequiredCode);
+    const prefs = state.preferences[term] ?? {};
+    const excluded = new Set((prefs.excludedTermRequiredCourseCodes ?? []).map(baseCourseCode));
+    if (event.target.checked) excluded.delete(code);
+    else excluded.add(code);
+    state.preferences[term] = { ...prefs, excludedTermRequiredCourseCodes: [...excluded] };
+    await savePlannerPreferences();
+    invalidatePlanResults();
+    renderTermRequiredCourses();
+  }
   if (event.target.id === 'creditLimit') { await savePlannerPreferences(); invalidatePlanResults(); }
 }
 
@@ -1058,18 +1014,15 @@ async function handleProfileSubmit(event) {
   const departmentName = departmentId === 'OTHER' ? $('#otherDepartmentName').value.trim() : option?.name || cleanDepartmentName(entry?.departmentName) || departmentId;
   if (departmentId === 'OTHER' && !departmentName) { notify('請填寫系所名稱'); $('#otherDepartmentName').focus(); return; }
   const appliedPrograms = state.programs.map((program) => ({ type: program.type, typeName: programTypes[program.type] ?? '學程', name: String(program.name ?? '').trim() }));
-  if (appliedPrograms.length > 100) { notify('已申請學程最多同步 100 項'); return; }
   if (appliedPrograms.some((program) => !program.name)) { notify('請補齊已申請學程名稱，或移除空白欄位'); return; }
   const updated = { departmentId, departmentName, classSection, entryYear, appliedPrograms, updatedAt: new Date().toISOString() };
   try {
-    const saved = await demoRepository.saveProfile(state.user.uid, updated);
+    await demoRepository.saveProfile(state.user.uid, updated);
     state.profile = updated;
-    state.cloudDataError = saved.cloudError ?? '';
-    renderStorageMode();
     invalidatePlanResults();
     await refreshRules();
     renderAll();
-    notify(state.cloudDataError ? '個人資料已儲存於此瀏覽器；雲端同步待確認' : '個人資料已儲存');
+    notify('個人資料已儲存');
   } catch { notify('資料儲存失敗，請稍後重試'); }
 }
 
@@ -1083,21 +1036,14 @@ function renderAll() {
 
 document.addEventListener('click', (event) => { handleClick(event).catch((error) => { console.error(error); notify('操作失敗，請重試'); }); });
 document.addEventListener('change', (event) => { handleChange(event).catch((error) => { console.error(error); notify('設定儲存失敗'); }); });
+$('#fixedCourseSearch').addEventListener('input', (event) => renderFixedCourseMatches(event.currentTarget.value));
 window.addEventListener('online', () => {
-  if (!state.user) return;
-  const uid = state.user.uid;
-  void demoRepository.syncPendingUserData(uid).then((result) => {
-    if (state.user?.uid !== uid) return;
-    state.cloudDataError = result.cloudError ?? '';
-    renderStorageMode();
-  });
-  if (state.cloudRecordsSyncPending && !state.cloudRecordsSyncing) {
-    state.cloudRecordsSyncing = true;
-    state.cloudRecordsError = '';
-    renderStorageMode();
-    renderRecords();
-    syncRecordBookInBackground(uid, state.recordBook);
-  }
+  if (!state.user || !state.cloudRecordsSyncPending || state.cloudRecordsSyncing) return;
+  state.cloudRecordsSyncing = true;
+  state.cloudRecordsError = '';
+  renderStorageMode();
+  renderRecords();
+  syncRecordBookInBackground(state.user.uid, state.recordBook);
 });
 $('#transcriptText').addEventListener('input', (event) => {
   $('#parseTextButton').disabled = !event.currentTarget.value.trim();
@@ -1107,14 +1053,6 @@ $('#transcriptText').addEventListener('input', (event) => {
     renderImportPreview();
     renderRecords();
   }
-});
-$('#recordEditForm').addEventListener('submit', submitRecordEdit);
-$('#recordEditCancel').addEventListener('click', closeRecordEditor);
-$('#recordEditDialog').addEventListener('close', () => { state.recordEditor = null; });
-$('#editRecordScore').addEventListener('input', (event) => {
-  if (event.currentTarget.value.trim() === '') return;
-  const status = statusFromScore(Number(event.currentTarget.value));
-  if (status) $('#editRecordStatus').value = status;
 });
 $('#profileForm').addEventListener('submit', handleProfileSubmit);
 $('#signInButton').addEventListener('click', async () => {
