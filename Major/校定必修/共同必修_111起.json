@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0",
+  "name": "國立中央大學共同必修科目選修辦法",
+  "applicableAdmissionYear": 111,
+  "appliesTo": "大學部學士班",
+  "source": {
+    "originalFile": "Major/校定必修.pdf",
+    "latestListedRevision": "111.01.12 教務會議修正通過",
+    "article": "本辦法第八條：自111學年度起入學學生適用。"
+  },
+  "creditSummary": {
+    "chinese": 5,
+    "foreignLanguage": 4,
+    "physicalEducation": 0,
+    "serviceLearning": 0,
+    "generalEducation": 14,
+    "total": 23
+  },
+  "requiredItems": [
+    {
+      "id": "chinese",
+      "name": "國文",
+      "credits": 5,
+      "measure": "5 學分",
+      "description": "5學分，由大一國文3學分及中文寫作2學分組成。",
+      "courseNameRules": [
+        { "id": "freshman-chinese", "label": "大一國文", "matchAny": ["大一國文", "國文A"] },
+        { "id": "chinese-writing", "label": "中文寫作", "matchAny": ["中文寫作"] }
+      ],
+      "article": 3
+    },
+    {
+      "id": "foreign-language",
+      "name": "外文",
+      "credits": 4,
+      "measure": "4 學分",
+      "description": "課號以 LN 開頭的已完成課程均列入外文學分，至少4學分。",
+      "courseCodePrefix": "LN",
+      "article": 4
+    },
+    {
+      "id": "general-education",
+      "name": "通識課程",
+      "credits": 14,
+      "measure": "14 學分",
+      "description": "通識課程至少14學分；課號 CC 開頭的核心通識依該課程綱要所列課程領域分類，四大領域至少修習一領域。",
+      "generalEducationCreditPrefixes": ["CC", "GS"],
+      "coreCourseCodePrefix": "CC",
+      "minimumCoreDomains": 1,
+      "coreCourseDomainsRetrievedAt": "2026-12-16",
+      "coreCourseDomainsSemester": "1152",
+      "coreCourseDomains": {
+        "CC0130": { "courseName": "台灣文明變遷", "domains": ["人文與思想領域"], "syllabusSerialNo": "07001" },
+        "CC0136": { "courseName": "台灣電影史", "domains": ["人文與思想領域"], "syllabusSerialNo": "07002" },
+        "CC0137": { "courseName": "哲學概論", "domains": ["人文與思想領域", "社會思潮與現象領域"], "syllabusSerialNo": "07003" },
+        "CC0138": { "courseName": "宗教哲學", "domains": ["人文與思想領域"], "syllabusSerialNo": "07004" },
+        "CC0141": { "courseName": "邏輯與批判思考", "domains": ["人文與思想領域"], "syllabusSerialNo": "07005" },
+        "CC0201": { "courseName": "腦與學習", "domains": ["自然科學領域"], "syllabusSerialNo": "07006" },
+        "CC0204": { "courseName": "認識地球", "domains": ["自然科學領域"], "syllabusSerialNo": "07008" },
+        "CC0217": { "courseName": "普通心理學", "domains": ["人文與思想領域", "自然科學領域"], "syllabusSerialNo": "07009" },
+        "CC0301": { "courseName": "工程與文明", "domains": ["應用科學領域"], "syllabusSerialNo": "07011" },
+        "CC0310": { "courseName": "光電科技與生活", "domains": ["應用科學領域"], "syllabusSerialNo": "07012" },
+        "CC0314": { "courseName": "生活中的物理學", "domains": ["應用科學領域"], "syllabusSerialNo": "07013" },
+        "CC0325": { "courseName": "人工智慧與Python", "domains": ["應用科學領域"], "syllabusSerialNo": "07014" },
+        "CC0326": { "courseName": "通訊概論", "domains": ["應用科學領域"], "syllabusSerialNo": "07015" },
+        "CC0414": { "courseName": "管理學", "domains": ["社會思潮與現象領域"], "syllabusSerialNo": "07017" },
+        "CC0415": { "courseName": "性別社會學", "domains": ["社會思潮與現象領域"], "syllabusSerialNo": "07018" },
+        "CC0416": { "courseName": "法律的世界", "domains": ["人文與思想領域"], "syllabusSerialNo": "07019" },
+        "CC0417": { "courseName": "社會學的想像", "domains": ["社會思潮與現象領域"], "syllabusSerialNo": "07020" },
+        "CC0418": { "courseName": "當代政治分析", "domains": ["社會思潮與現象領域"], "syllabusSerialNo": "07021" }
+      },
+      "article": 7
+    },
+    {
+      "id": "physical-education",
+      "name": "體育課程",
+      "credits": 0,
+      "measure": "大一 2 門＋其他 PE 課 3 門",
+      "description": "大一期間修習並通過兩門課號以 PE 開頭的體育課程；另須修習三門不同課號、且非「大一體育」的 PE 開頭課程。",
+      "courseCodePrefix": "PE",
+      "requiredFirstYearCourses": 2,
+      "additionalCourseCount": 3,
+      "excludeCourseNameIncludes": ["大一體育"],
+      "article": 5
+    },
+    {
+      "id": "service-learning",
+      "name": "服務學習課程",
+      "credits": 0,
+      "measure": "2 門（不同課號）",
+      "description": "依課程名稱辨識「服務學習課程」，須完成兩門不同課號的課程。",
+      "courseNameIncludes": "服務學習課程",
+      "requiredDistinctCourseCodes": 2,
+      "article": 6
+    }
+  ],
+  "articles": [
+    { "article": 1, "description": "本辦法旨在培養本校學生博雅素養及達成通才教育目標。" },
+    { "article": 2, "description": "修業進度採用共同必修細則：國文5、外文4、通識14學分；體育5學期、服務學習2學期。" },
+    { "article": 3, "description": "國文修習方式及僑生、外籍生規定。" },
+    { "article": 4, "description": "外文依學系規定選擇大一英文、英文系其他英文課程或初級第二外語課程。" },
+    { "article": 5, "description": "體育課程修習學期數、選課限制及特定學生規定。" },
+    { "article": 6, "description": "服務學習課程必修二學期，課號不得重複。" },
+    { "article": 7, "description": "通識課程修習、領域分布、學分抵充、跨領域選修、免修及自主學習微課程規定。" },
+    { "article": 8, "description": "本辦法適用111學年度起入學學生。" },
+    { "article": 9, "description": "本辦法經教務會議通過後公布實施，修正時亦同。" }
+  ],
+  "auditLimitations": [
+    "國文依課程名稱、外文與體育依課號前綴及修課學年判讀；通識領域依1152學期課程綱要整理。",
+    "尚未整理領域資料的 CC 課程仍需人工確認；檢核結果僅供自助參考。"
+  ]
+}
