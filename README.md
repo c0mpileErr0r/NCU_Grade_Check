@@ -66,7 +66,7 @@ node scripts/build-requirements-index.mjs
 ├── index.html                     # 系統頁面
 ├── styles.css                     # 版面與樣式
 ├── js/                             # 登入、資料、規則、匯入及排課邏輯
-├── assets/                         # 圖示等靜態資源
+├── logo/                           # Logo 圖檔
 ├── data/1152/                      # 開課來源檔及整理後的開課資料
 ├── data/requirements-index.json    # 修業規則索引
 ├── Major/{入學年度}/               # 各年度系所修業規則
