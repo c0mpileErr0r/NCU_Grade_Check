@@ -48,10 +48,6 @@ function meetsAvoidSlots(course, avoidSlots) {
   return true;
 }
 
-function isPhysicalEducationCourse(course) {
-  return String(course?.sourceUnit ?? '').trim() === '體育室';
-}
-
 function overlaps(course, slots) {
   for (const meeting of course.meetingSlots ?? []) for (const period of meeting.periods ?? []) if (slots.has(slotKey(meeting, period))) return true;
   return false;
@@ -89,6 +85,10 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
   const programRequirementDetails = programRequirementGroups.map((group) => ({
     programName: group.programName,
     courseCodes: new Set((group.courseCodes ?? []).map(baseCourseCode)),
+    courses: (group.courses ?? []).map((course) => typeof course === 'string'
+      ? { code: course, name: course, credits: 0 }
+      : { code: course.code, name: course.name || course.code, credits: Number(course.credits) || 0 })
+      .filter((course) => course.code),
   })).filter((group) => group.courseCodes.size);
   const programRequiredCodes = new Set(programRequiredGroups.flat());
   const requiredOfferingCodes = new Set();
@@ -97,15 +97,42 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
       requiredOfferingCodes.add(String(offering.courseCode).toUpperCase());
     }
   }
-  const excluded = offerings.map((course) => ({
-    course,
-    reasons: plannerExclusionReasons(course, distributionContext, requiredOfferingCodes.has(String(course.courseCode).toUpperCase())),
-  })).filter((item) => item.reasons.length);
+  const excluded = offerings.map((course) => {
+    const code = baseCourseCode(course.courseCode);
+    const programReasons = programRequirementDetails.filter((group) => group.courseCodes.has(code))
+      .map((group) => `學程待修：${group.programName}`);
+    return {
+      course,
+      programReasons,
+      reasons: plannerExclusionReasons(course, distributionContext, requiredOfferingCodes.has(String(course.courseCode).toUpperCase())),
+    };
+  }).filter((item) => item.reasons.length)
+    .sort((a, b) => Number(b.programReasons.length > 0) - Number(a.programReasons.length > 0)
+      || a.course.courseCode.localeCompare(b.course.courseCode, 'en'));
+  const offeredProgramCodes = new Set(offerings.map((course) => baseCourseCode(course.courseCode)));
+  const missingOfferings = new Map();
+  for (const group of programRequirementDetails) for (const course of group.courses) {
+    const code = baseCourseCode(course.code);
+    if (!group.courseCodes.has(code) || offeredProgramCodes.has(code)) continue;
+    if (!missingOfferings.has(code)) missingOfferings.set(code, { course, programReasons: new Set() });
+    missingOfferings.get(code).programReasons.add(`學程待修：${group.programName}`);
+  }
+  for (const [code, item] of missingOfferings) excluded.push({
+    course: {
+      courseCode: code,
+      courseNameZh: item.course.name || code,
+      credits: item.course.credits,
+      noOffering: true,
+    },
+    programReasons: [...item.programReasons],
+    reasons: ['本學期沒有開課班次'],
+  });
+  excluded.sort((a, b) => Number(b.programReasons.length > 0) - Number(a.programReasons.length)
+    || Number(Boolean(b.course.noOffering)) - Number(Boolean(a.course.noOffering))
+    || a.course.courseCode.localeCompare(b.course.courseCode, 'en'));
   const fixedCredits = fixedCourses.reduce((sum, course) => sum + Number(course.credits || 0), 0);
-  const fixedPhysicalEducationCount = fixedCourses.filter(isPhysicalEducationCourse).length;
   const warnings = [];
   const occupied = new Set();
-  if (fixedPhysicalEducationCount > 1) warnings.push(`固定課程已有 ${fixedPhysicalEducationCount} 門體育室開課課程；體育室課程每學期只能修一門，請檢查固定課程。`);
   for (const course of fixedCourses) {
     if (!course.meetingSlots?.length || course.timeStatus && course.timeStatus !== '可解析') warnings.push(`${course.courseCode} 固定課程時段未能解析，暫停產生組合。`);
     if (!meetsAvoidSlots(course, avoid)) warnings.push(`${course.courseCode} 固定課程落在已設定的避開時段，請調整偏好。`);
@@ -149,7 +176,7 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
     if (!fits.length) { mandatoryBlock.add(code); continue; }
   }
   const limit = Number(creditLimit) - fixedCredits;
-  let beam = [{ courses: [], credits: 0, slots: new Set(fixedSlots), physicalEducationCount: 0 }];
+  let beam = [{ courses: [], credits: 0, slots: new Set(fixedSlots) }];
   let visited = 0;
   const beamWidth = 45;
   for (const [code, choices] of orderedGroups) {
@@ -160,13 +187,11 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
       next.push(current);
       if (base.has(code) || mandatoryBlock.has(code)) continue;
       for (const course of choices) {
-        const isPhysicalEducation = isPhysicalEducationCourse(course);
-        if (isPhysicalEducation && fixedPhysicalEducationCount + current.physicalEducationCount >= 1) continue;
         const credits = current.credits + Number(course.credits);
         if (credits > limit || overlaps(course, current.slots)) continue;
         const slots = new Set(current.slots);
         for (const meeting of course.meetingSlots) for (const period of meeting.periods) slots.add(slotKey(meeting, period));
-        next.push({ courses: [...current.courses, course], credits, slots, physicalEducationCount: current.physicalEducationCount + Number(isPhysicalEducation) });
+        next.push({ courses: [...current.courses, course], credits, slots });
       }
     }
     const deduped = new Map();
@@ -183,7 +208,7 @@ export function generateSchedules({ offerings, fixedCourses = [], avoidSlots = [
       const termRequirement = termRequirementByCode.get(courseCode);
       if (termRequirement) gapReasons.push(`本學期${termRequirement.category === '系必修' ? '系定' : '院定'}必修：${termRequirement.courseName}`);
       for (const group of programRequirementDetails) if (group.courseCodes.has(courseCode)) gapReasons.push(`已申請學程待修：${group.programName}`);
-      if (!gapReasons.length) gapReasons.push(course.fixedRecord ? '固定課程（已選上／修習中）' : '一般候選課程，計入修課學分');
+      if (!gapReasons.length) gapReasons.push(course.manualPlannerFixed ? '手動加入的試排固定課程' : course.fixedRecord ? '固定課程（已選上／修習中）' : '一般候選課程，計入修課學分');
       return { ...course, gapReasons: [...new Set(gapReasons)] };
     });
     const codes = courses.map((course) => course.courseCode).sort().join(',');
